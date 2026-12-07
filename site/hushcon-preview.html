@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>SSH — HushCon Preview</title>
+<title>Hanshowned — HushCon 2026</title>
 <style>
   :root {
     --bg:        #060d06;
@@ -235,8 +235,8 @@
     color: var(--green); font-size: 0.9em;
   }
 
-  #s1 { border: 1px solid var(--green-dim); }
-  #s1::after {
+  #s0 { border: 1px solid var(--green-dim); }
+  #s0::after {
     content: ''; position: absolute; inset: 0;
     box-shadow: inset 0 0 70px rgba(63,185,80,0.06);
     pointer-events: none;
@@ -263,38 +263,10 @@
 <div id="deck">
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 0: WELCOME / HANG OUT
+       SLIDE 0: TITLE
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide active" id="s0">
-    <div class="eyebrow">Snohomish Sasquatch Hackers &middot; Nov 28</div>
-    <div style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;">
-      <img src="images/bigfoot.svg" alt="" aria-hidden="true"
-           style="height:min(55vh,420px);width:auto;filter:drop-shadow(0 0 12px rgba(63,185,80,.35));">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
-        <div class="big-title glow" style="font-size:clamp(42px,6vw,80px);text-align:center;">
-          Welcome!
-        </div>
-        <div style="font-size:clamp(18px,2.2vw,26px);color:var(--amber);text-align:center;max-width:420px;line-height:1.5;">
-          Grab a seat &amp; settle in.<br>We&rsquo;ll get started shortly.
-        </div>
-        <div style="background:#fff;padding:12px;width:min(22vw,220px);aspect-ratio:1;box-shadow:0 0 24px rgba(63,185,80,.25);margin-top:8px;">
-          <img src="signal-qr.svg" alt="QR code — join the SSH Signal group" style="width:100%;height:100%;display:block;">
-        </div>
-        <div class="muted" style="font-size:clamp(14px,1.4vw,18px);text-align:center;line-height:1.5;">
-          Scan to join the Signal group
-        </div>
-        <div class="dim" style="font-size:clamp(14px,1.3vw,17px);text-align:center;margin-top:4px;letter-spacing:0.06em;">
-          Monroe Public Library &middot; 1&ndash;3 PM &middot; sasquatch.sh
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 1: TITLE
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s1">
-    <div class="eyebrow">SSH 2026 &nbsp;&middot;&nbsp; HushCon Preview &nbsp;&middot;&nbsp; 12/12</div>
+    <div class="eyebrow">HushCon 2026 &nbsp;&middot;&nbsp; December 12</div>
     <div class="big-title glow" style="margin-bottom:8px; text-align:center;">
       Every Price Has<br>a Frequency
     </div>
@@ -315,9 +287,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 2: WHO WE ARE
+       SLIDE 1: WHO WE ARE
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s2">
+  <div class="slide" id="s1">
     <div class="eyebrow">Who We Are</div>
     <div class="slide-title">The Team</div>
 
@@ -354,10 +326,67 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 2: LIVE DEMO
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s2">
+    <div class="phase-label">Live Demo</div>
+    <div class="slide-title">Shelf to SDR</div>
+
+    <div class="two-col" style="max-width:920px;align-items:start;">
+      <div class="card card-green">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">DEMO 1 &mdash; NFC TRIGGERED</div>
+        <ol style="list-style:none;font-size:18px;line-height:1.9;color:var(--text);">
+          <li><strong class="amber">1.</strong> Flipper Zero taps the tag (NFC provisioning)</li>
+          <li><strong class="amber">2.</strong> NFC bind triggers RF uplink bursts</li>
+          <li><strong class="amber">3.</strong> Rogue AP catches &amp; echo-acks within 51 ms</li>
+          <li><strong class="amber">4.</strong> Commission exchange &mdash; tag accepts our PAN</li>
+          <li><strong class="amber">5.</strong> Display refresh &mdash; we own the price tag</li>
+        </ol>
+      </div>
+      <div class="card card-amber">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">DEMO 2 &mdash; RF IMAGE PUSH</div>
+        <ol style="list-style:none;font-size:18px;line-height:1.9;color:var(--text);">
+          <li><strong class="green">1.</strong> Pick any image from the web portal</li>
+          <li><strong class="green">2.</strong> BWRY encoder &rarr; GZIP TLV payload</li>
+          <li><strong class="green">3.</strong> Multi-pass OTA push over 2.4 GHz GFSK</li>
+          <li><strong class="green">4.</strong> Pure RF &mdash; no NFC, no server, no cloud</li>
+          <li><strong class="green">5.</strong> Any image on any in-range ESL</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="two-col" style="max-width:920px;margin-top:14px;align-items:start;">
+      <div class="card card-green">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">HANSHOWNED AP &mdash; WEB PORTAL</div>
+        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
+          <li>&gt; <strong class="green">ESP32-C3</strong> Wi-Fi &harr; TLSR8258 RF bridge</li>
+          <li>&gt; Tag fleet dashboard &mdash; live status, RSSI, battery, temp</li>
+          <li>&gt; In-browser BWRY image encoder with dithering preview</li>
+          <li>&gt; 1 Hz superframe beacon for sleeping tag acquisition</li>
+          <li>&gt; Job queue &amp; live RF console via WebSocket</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;">HARDWARE</div>
+        <dl class="kv" style="font-size:17px;">
+          <dt>NFC</dt><dd>Flipper Zero + APDU Runner scripts</dd>
+          <dt>RF</dt><dd>TLSR8258 &mdash; custom rogue AP firmware</dd>
+          <dt>Portal</dt><dd>ESP32-C3 &mdash; Wi-Fi AP + web server</dd>
+          <dt>Target</dt><dd>Hanshow Nebular Pro-266Q-N</dd>
+        </dl>
+        <div class="divider"></div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.5;text-align:center;">
+          All running against our own lab hardware &mdash; no store networks involved
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
        SLIDE 3: WHAT ARE ESLs
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s3">
-    <div class="eyebrow">Background</div>
+    <div class="eyebrow">How We Got Here</div>
     <div class="slide-title">What the Hell Are Electronic Shelf Labels?</div>
 
     <div class="two-col" style="max-width:900px;align-items:start;">
@@ -557,54 +586,39 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 8: SHOPWEB & AP ADMIN — WHAT'S INSIDE
+       SLIDE 8: TARGET HARDWARE
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s8">
-    <div class="eyebrow">Recon &mdash; Running the Stack</div>
-    <div class="slide-title">ShopWeb &amp; AP Admin</div>
+    <div class="eyebrow">The Lab</div>
+    <div class="slide-title">Target Hardware</div>
 
-    <p class="mission">
-      We spun up the Docker stack locally and logged into the real AP.
-      These are the management interfaces that control every label in a store.
-    </p>
-
-    <div class="two-col" style="max-width:920px;align-items:start;">
-
-      <!-- ShopWeb -->
-      <div>
-        <div class="shot-wrap" style="height:auto;max-height:300px;">
-          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb Store Data Report dashboard — ESL Statistics, Goods Statistics, System Status showing ESL-Working Offline">
-        </div>
-        <div class="shot-cap">ShopWeb &mdash; Store Data Report (<code>:8080/shopweb</code>)</div>
-        <div class="card" style="margin-top:8px;">
-          <dl class="kv" style="font-size:16px;">
-            <dt>Default login</dt><dd><code>admin / admin</code></dd>
-            <dt>Manages</dt><dd>labels, templates, firmware, store&nbsp;config</dd>
-            <dt>License key</dt><dd>hardcoded &mdash; <code>Validterm2026-12-31</code></dd>
-          </dl>
-        </div>
+    <div class="two-col" style="max-width:900px;align-items:start;">
+      <div class="card">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">HANSHOW NEBULAR PRO-266Q-N</div>
+        <dl class="kv" style="font-size:19px;">
+          <dt>SoC</dt><dd>Telink TLSR8359 (TC32)</dd>
+          <dt>Display</dt><dd>296 &times; 152 px, 4-color BWRY e-paper</dd>
+          <dt>RF</dt><dd>2.4 GHz GFSK, 500 kbps, proprietary</dd>
+          <dt>NFC</dt><dd>ISO 14443-4A, private protocol</dd>
+          <dt>Auth</dt><dd>AES-128-ECB, default key 0xFF &times; 16</dd>
+        </dl>
       </div>
-
-      <!-- AP admin -->
-      <div>
-        <div class="shot-wrap" style="height:auto;max-height:300px;">
-          <img class="shot" src="images/ap-admin-config.png" alt="Hanshow AP config page — Network, ESL-Working address, Reboot AP, Change admin password, Upgrade firmware">
-        </div>
-        <div class="shot-cap">AP Admin &mdash; <code>192.168.50.45/config</code></div>
-        <div class="card" style="margin-top:8px;">
-          <dl class="kv" style="font-size:16px;">
-            <dt>Root cred</dt><dd><code>root / hanshow-imx6</code></dd>
-            <dt>ESL-Working addr</dt><dd>points to <code>aldi-sued-prd.hanshowcloud.net</code></dd>
-            <dt>SSL</dt><dd>optional &mdash; <strong class="amber">off by default</strong></dd>
-          </dl>
-        </div>
+      <div class="card">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;">OUR LAB</div>
+        <dl class="kv" style="font-size:19px;">
+          <dt>Tags</dt><dd>8 &times; Pro-266Q-N</dd>
+          <dt>AP</dt><dd>HS-C09959 (4 &times; CC2640)</dd>
+          <dt>NFC</dt><dd>Flipper Zero + APDU Runner</dd>
+          <dt>UART</dt><dd>RP2040 PIO bridge, 921600 baud</dd>
+          <dt>Responder</dt><dd>Repurposed Pro-266Q-N</dd>
+        </dl>
       </div>
-
     </div>
 
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-      <span class="pill pill-red">Same root password across 8+ production tenants</span>
-      <span class="pill pill-amber">AP points directly at customer cloud &mdash; repoint it anywhere</span>
+    <div class="card" style="max-width:900px;margin-top:12px;text-align:center;">
+      <span style="font-size:18px;color:var(--muted);">
+        All testing against our own isolated lab hardware &mdash; no production systems touched
+      </span>
     </div>
   </div>
 
@@ -612,7 +626,7 @@
        SLIDE 9: THE AP — HS-C09959 / ELINKER
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s9">
-    <div class="eyebrow">Recon &mdash; The Access Point</div>
+    <div class="eyebrow">Reverse Engineering</div>
     <div class="slide-title">Inside the HS-C09959</div>
 
     <div class="two-col" style="max-width:920px;align-items:start;">
@@ -676,7 +690,7 @@
        SLIDE 10: DECOMPILATION
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s10">
-    <div class="eyebrow">Recon &mdash; Phase 4</div>
+    <div class="eyebrow">Reverse Engineering</div>
     <div class="slide-title">Decompilation</div>
 
     <p class="mission">
@@ -712,86 +726,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 11: SERVER-SIDE FINDINGS
+       SLIDE 11: THE RF PROTOCOL — OFF-THE-SHELF "PROPRIETARY"
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s11">
-    <div class="eyebrow">Server Side</div>
-    <div class="slide-title">Backend Attack Surface</div>
-
-    <div class="two-col" style="max-width:900px;align-items:start;">
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">API SURFACE</div>
-        <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
-          <li>&gt; Zero authentication on the entire XML-RPC/REST API</li>
-          <li>&gt; Label management, firmware push, cipher reset &mdash; all unauthenticated</li>
-          <li>&gt; Path traversal in firmware upload endpoint</li>
-          <li>&gt; Unauthenticated SQLi-shaped endpoint</li>
-          <li>&gt; UDP discovery beacon responds to any inbound packet</li>
-        </ul>
-      </div>
-      <div class="card card-amber">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CRYPTO FAILURES</div>
-        <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
-          <li>&gt; AES-128-ECB &mdash; no IV, no MAC</li>
-          <li>&gt; Cipher is optional and <strong class="amber">off by default</strong></li>
-          <li>&gt; Master key &ldquo;encrypted&rdquo; with key from <code>timestamp &gt;&gt; 3</code></li>
-          <li>&gt; Timestamp stored next to the ciphertext</li>
-          <li>&gt; Integrity check: MD5 &rarr; CRC32</li>
-          <li>&gt; No signature verification on firmware OTA</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card" style="max-width:900px;margin-top:12px;text-align:center;">
-      <span style="font-size:19px;color:var(--text);">
-        Systematic grep for <code>Signature</code>, <code>RSA</code>, <code>ECDSA</code>,
-        <code>PublicKey</code>, <code>.verify()</code> across ~1,900 classes &mdash;
-        <strong class="red">zero matches</strong>
-      </span>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 12: TARGET HARDWARE
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s12">
-    <div class="eyebrow">The Lab</div>
-    <div class="slide-title">Target Hardware</div>
-
-    <div class="two-col" style="max-width:900px;align-items:start;">
-      <div class="card">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">HANSHOW NEBULAR PRO-266Q-N</div>
-        <dl class="kv" style="font-size:19px;">
-          <dt>SoC</dt><dd>Telink TLSR8359 (TC32)</dd>
-          <dt>Display</dt><dd>296 &times; 152 px, 4-color BWRY e-paper</dd>
-          <dt>RF</dt><dd>2.4 GHz GFSK, 500 kbps, proprietary</dd>
-          <dt>NFC</dt><dd>ISO 14443-4A, private protocol</dd>
-          <dt>Auth</dt><dd>AES-128-ECB, default key 0xFF &times; 16</dd>
-        </dl>
-      </div>
-      <div class="card">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;">OUR LAB</div>
-        <dl class="kv" style="font-size:19px;">
-          <dt>Tags</dt><dd>8 &times; Pro-266Q-N</dd>
-          <dt>AP</dt><dd>HS-C09959 (4 &times; CC2640)</dd>
-          <dt>NFC</dt><dd>Flipper Zero + APDU Runner</dd>
-          <dt>UART</dt><dd>RP2040 PIO bridge, 921600 baud</dd>
-          <dt>Responder</dt><dd>Repurposed Pro-266Q-N</dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="card" style="max-width:900px;margin-top:12px;text-align:center;">
-      <span style="font-size:18px;color:var(--muted);">
-        All testing against our own isolated lab hardware &mdash; no production systems touched
-      </span>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 13: THE RF PROTOCOL — OFF-THE-SHELF "PROPRIETARY"
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s13">
     <div class="eyebrow">The Protocol</div>
     <div class="slide-title">Off-the-Shelf &ldquo;Proprietary&rdquo;</div>
 
@@ -851,49 +788,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 14: ATTACK CHAIN OVERVIEW
+       SLIDE 12: PHASE 0 — NFC HANDSHAKE
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s14">
-    <div class="eyebrow">The Attack</div>
-    <div class="slide-title">The Attack Chain</div>
-
-    <div class="chain">
-      <div class="chain-step active">Phase 0<br><span class="dim" style="font-size:13px;">NFC<br>Handshake</span></div>
-      <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 1<br><span class="dim" style="font-size:13px;">TLV<br>Provisioning</span></div>
-      <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 2<br><span class="dim" style="font-size:13px;">NFC Bind<br>Trigger</span></div>
-      <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 3<br><span class="dim" style="font-size:13px;">Echo-Ack<br>Response</span></div>
-      <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 4<br><span class="dim" style="font-size:13px;">RF<br>Commission</span></div>
-      <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 5<br><span class="dim" style="font-size:13px;">Content<br>Push</span></div>
-    </div>
-
-    <div class="two-col" style="max-width:900px;align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">THE CRITICAL INSIGHT</div>
-        <p style="font-size:18px;line-height:1.6;color:var(--text);">
-          An unprovisioned tag ignores ctrl=0x93 entirely. Phase 1 sets a readiness flag
-          at SRAM 0x8432d0 that gates the commission handler. Without it, the tag never replies.
-        </p>
-      </div>
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">ATTACK SURFACE</div>
-        <p style="font-size:18px;line-height:1.6;color:var(--text);">
-          NFC: no authentication &mdash; CRC-16 only, no MAC/HMAC.
-          RF: AES-128-ECB optional, default key 0xFF &times; 16.
-          Firmware: no signature verification.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 15: PHASE 0 — NFC HANDSHAKE
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s15">
+  <div class="slide" id="s12">
     <div class="phase-label">Phase 0</div>
     <div class="slide-title">NFC Handshake</div>
 
@@ -929,9 +826,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 16: PHASE 1 — THE BREAKTHROUGH
+       SLIDE 13: PHASE 1 — THE BREAKTHROUGH
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s16">
+  <div class="slide" id="s13">
     <div class="phase-label">Phase 1 &mdash; The Breakthrough</div>
     <div class="slide-title">Finding the Gate</div>
 
@@ -974,9 +871,49 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 17: PHASE 2 & 3 — NFC TRIGGER + ECHO-ACK
+       SLIDE 14: ATTACK CHAIN OVERVIEW
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s17">
+  <div class="slide" id="s14">
+    <div class="eyebrow">The Attack</div>
+    <div class="slide-title">The Attack Chain</div>
+
+    <div class="chain">
+      <div class="chain-step active">Phase 0<br><span class="dim" style="font-size:13px;">NFC<br>Handshake</span></div>
+      <div class="chain-arrow">&rarr;</div>
+      <div class="chain-step active">Phase 1<br><span class="dim" style="font-size:13px;">TLV<br>Provisioning</span></div>
+      <div class="chain-arrow">&rarr;</div>
+      <div class="chain-step active">Phase 2<br><span class="dim" style="font-size:13px;">NFC Bind<br>Trigger</span></div>
+      <div class="chain-arrow">&rarr;</div>
+      <div class="chain-step active">Phase 3<br><span class="dim" style="font-size:13px;">Echo-Ack<br>Response</span></div>
+      <div class="chain-arrow">&rarr;</div>
+      <div class="chain-step active">Phase 4<br><span class="dim" style="font-size:13px;">RF<br>Commission</span></div>
+      <div class="chain-arrow">&rarr;</div>
+      <div class="chain-step active">Phase 5<br><span class="dim" style="font-size:13px;">Content<br>Push</span></div>
+    </div>
+
+    <div class="two-col" style="max-width:900px;align-items:start;">
+      <div class="card card-green">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">THE CRITICAL INSIGHT</div>
+        <p style="font-size:18px;line-height:1.6;color:var(--text);">
+          An unprovisioned tag ignores ctrl=0x93 entirely. Phase 1 sets a readiness flag
+          at SRAM 0x8432d0 that gates the commission handler. Without it, the tag never replies.
+        </p>
+      </div>
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">ATTACK SURFACE</div>
+        <p style="font-size:18px;line-height:1.6;color:var(--text);">
+          NFC: no authentication &mdash; CRC-16 only, no MAC/HMAC.
+          RF: AES-128-ECB optional, default key 0xFF &times; 16.
+          Firmware: no signature verification.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 15: PHASE 2 & 3 — NFC TRIGGER + ECHO-ACK
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s15">
     <div class="phase-label">Phases 2 &amp; 3</div>
     <div class="slide-title">RF Uplink &amp; Echo-Ack</div>
 
@@ -1087,9 +1024,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 18: PHASE 4 & 5 — COMMISSION + CONTENT
+       SLIDE 16: PHASE 4 & 5 — COMMISSION + CONTENT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s18">
+  <div class="slide" id="s16">
     <div class="phase-label">Phases 4 &amp; 5</div>
     <div class="slide-title">Commission &amp; Content Push</div>
 
@@ -1118,13 +1055,13 @@
         </div>
       </div>
       <div class="card">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CONTENT PUSH</div>
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CONTENT PUSH (ctrl=0x61)</div>
         <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
           <li><span class="green">&check;</span> Flash framebuffer encoder (confirmed round-trip)</li>
           <li><span class="green">&check;</span> EPDV3DataFrame RF builder + decoder</li>
           <li><span class="green">&check;</span> Live display refresh confirmed post-commission</li>
-          <li><span class="amber">?</span> RF content delivery mechanism</li>
-          <li><span class="amber">?</span> Multi-fragment sequencing protocol</li>
+          <li><span class="green">&check;</span> 14-bit fragment index, 0xC0 last-frag flag</li>
+          <li><span class="green">&check;</span> Session: 0x67 &rarr; 0x62 &rarr; 0x61 frame chain</li>
         </ul>
         <div class="divider"></div>
         <p style="font-size:17px;color:var(--text);line-height:1.5;">
@@ -1132,6 +1069,98 @@
           <strong class="green">all controlled by the attacker</strong>.
         </p>
       </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 17: SHOPWEB & AP ADMIN — WHAT'S INSIDE
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s17">
+    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
+    <div class="slide-title">ShopWeb &amp; AP Admin</div>
+
+    <p class="mission">
+      We spun up the Docker stack locally and logged into the real AP.
+      These are the management interfaces that control every label in a store.
+    </p>
+
+    <div class="two-col" style="max-width:920px;align-items:start;">
+
+      <!-- ShopWeb -->
+      <div>
+        <div class="shot-wrap" style="height:auto;max-height:300px;">
+          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb Store Data Report dashboard — ESL Statistics, Goods Statistics, System Status showing ESL-Working Offline">
+        </div>
+        <div class="shot-cap">ShopWeb &mdash; Store Data Report (<code>:8080/shopweb</code>)</div>
+        <div class="card" style="margin-top:8px;">
+          <dl class="kv" style="font-size:16px;">
+            <dt>Default login</dt><dd><code>admin / admin</code></dd>
+            <dt>Manages</dt><dd>labels, templates, firmware, store&nbsp;config</dd>
+            <dt>License key</dt><dd>hardcoded &mdash; <code>Validterm2026-12-31</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- AP admin -->
+      <div>
+        <div class="shot-wrap" style="height:auto;max-height:300px;">
+          <img class="shot" src="images/ap-admin-config.png" alt="Hanshow AP config page — Network, ESL-Working address, Reboot AP, Change admin password, Upgrade firmware">
+        </div>
+        <div class="shot-cap">AP Admin &mdash; <code>192.168.50.45/config</code></div>
+        <div class="card" style="margin-top:8px;">
+          <dl class="kv" style="font-size:16px;">
+            <dt>Root cred</dt><dd><code>root / hanshow-imx6</code></dd>
+            <dt>ESL-Working addr</dt><dd>points to <code>aldi-sued-prd.hanshowcloud.net</code></dd>
+            <dt>SSL</dt><dd>optional &mdash; <strong class="amber">off by default</strong></dd>
+          </dl>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
+      <span class="pill pill-red">Same root password across 8+ production tenants</span>
+      <span class="pill pill-amber">AP points directly at customer cloud &mdash; repoint it anywhere</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 18: SERVER-SIDE FINDINGS
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s18">
+    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
+    <div class="slide-title">Backend Attack Surface</div>
+
+    <div class="two-col" style="max-width:900px;align-items:start;">
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">API SURFACE</div>
+        <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+          <li>&gt; Zero authentication on the entire XML-RPC/REST API</li>
+          <li>&gt; Label management, firmware push, cipher reset &mdash; all unauthenticated</li>
+          <li>&gt; Path traversal in firmware upload endpoint</li>
+          <li>&gt; Unauthenticated SQLi-shaped endpoint</li>
+          <li>&gt; UDP discovery beacon responds to any inbound packet</li>
+        </ul>
+      </div>
+      <div class="card card-amber">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CRYPTO FAILURES</div>
+        <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+          <li>&gt; AES-128-ECB &mdash; no IV, no MAC</li>
+          <li>&gt; Cipher is optional and <strong class="amber">off by default</strong></li>
+          <li>&gt; Master key &ldquo;encrypted&rdquo; with key from <code>timestamp &gt;&gt; 3</code></li>
+          <li>&gt; Timestamp stored next to the ciphertext</li>
+          <li>&gt; Integrity check: MD5 &rarr; CRC32</li>
+          <li>&gt; No signature verification on firmware OTA</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:900px;margin-top:12px;text-align:center;">
+      <span style="font-size:19px;color:var(--text);">
+        Systematic grep for <code>Signature</code>, <code>RSA</code>, <code>ECDSA</code>,
+        <code>PublicKey</code>, <code>.verify()</code> across ~1,900 classes &mdash;
+        <strong class="red">zero matches</strong>
+      </span>
     </div>
   </div>
 
@@ -1180,43 +1209,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 20: LIVE DEMO
+       SLIDE 20: SOURCES / CITATIONS
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s20">
-    <div class="phase-label">Live Demo</div>
-    <div class="slide-title">Shelf to SDR</div>
-
-    <div class="two-col" style="max-width:900px;align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT YOU&rsquo;LL SEE</div>
-        <ol style="list-style:none;font-size:19px;line-height:2;color:var(--text);">
-          <li><strong class="amber">1.</strong> Flipper Zero taps the tag (NFC provisioning)</li>
-          <li><strong class="amber">2.</strong> NFC bind triggers RF uplink bursts</li>
-          <li><strong class="amber">3.</strong> Responder catches &amp; echo-acks within 51 ms</li>
-          <li><strong class="amber">4.</strong> Commission exchange &mdash; tag accepts our PAN</li>
-          <li><strong class="amber">5.</strong> Display refresh &mdash; we own the price tag</li>
-        </ol>
-      </div>
-      <div class="card">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;">LAB SETUP</div>
-        <dl class="kv" style="font-size:19px;">
-          <dt>NFC</dt><dd>Flipper Zero + APDU Runner scripts</dd>
-          <dt>RF</dt><dd>TLSR8359 dev board, custom responder</dd>
-          <dt>Monitor</dt><dd>RP2040 PIO + UART @ 921600 baud</dd>
-          <dt>Target</dt><dd>Hanshow Nebular Pro-266Q-N</dd>
-        </dl>
-        <div class="divider"></div>
-        <div style="font-size:17px;color:var(--muted);line-height:1.5;">
-          All running against our own lab hardware &mdash; no store networks involved
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 21: SOURCES / CITATIONS
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s21">
     <div class="eyebrow">Acknowledgments</div>
     <div class="slide-title">Sources &amp; Research Citations</div>
 
@@ -1251,9 +1246,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 22: QUESTIONS
+       SLIDE 21: QUESTIONS
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s22">
+  <div class="slide" id="s21">
     <div class="eyebrow">Let&rsquo;s Talk</div>
     <div class="big-title glow" style="margin-bottom:16px;text-align:center;">Questions?</div>
     <div class="green" style="font-size:clamp(20px,2.6vw,28px);margin-bottom:24px;text-align:center;letter-spacing:0.04em;">
@@ -1267,14 +1262,14 @@
     </div>
 
     <div class="dim" style="font-size:19px;letter-spacing:0.06em;">
-      SSH 2026 &nbsp;&middot;&nbsp; HushCon 12/12/2026
+      HushCon &nbsp;&middot;&nbsp; December 12, 2026
     </div>
   </div>
 
 </div><!-- /#deck -->
 
 <div id="progress-bar"></div>
-<div id="counter">1 / 21</div>
+<div id="counter">1 / 22</div>
 <div id="nav-hint">&larr; &rarr; or click to navigate</div>
 
 <div id="prev-zone" onclick="go(-1)"></div>
