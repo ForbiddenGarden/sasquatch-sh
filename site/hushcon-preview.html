@@ -609,8 +609,8 @@
           <dt>Tags</dt><dd>8 &times; Pro-266Q-N</dd>
           <dt>AP</dt><dd>HS-C09959 (4 &times; CC2640)</dd>
           <dt>NFC</dt><dd>Flipper Zero + APDU Runner</dd>
+          <dt>Rogue AP</dt><dd>TLSR8258 + ESP32-C3 (HanshownedAP)</dd>
           <dt>UART</dt><dd>RP2040 PIO bridge, 921600 baud</dd>
-          <dt>Responder</dt><dd>Repurposed Pro-266Q-N</dd>
         </dl>
       </div>
     </div>
@@ -733,9 +733,9 @@
     <div class="slide-title">Off-the-Shelf &ldquo;Proprietary&rdquo;</div>
 
     <p class="mission">
-      Hanshow&rsquo;s RF protocol isn&rsquo;t proprietary engineering &mdash; it&rsquo;s a turnkey ESL
-      reference design from Telink, configured and shipped. The chip, the radio, and the protocol are
-      all commercially available.
+      Hanshow brands it <strong class="green">HiLPC</strong> (High-density Low Power Cellular Network) &mdash;
+      but it&rsquo;s a turnkey ESL reference design from Telink, configured and shipped. The chip,
+      the radio, and the protocol are all commercially available.
     </p>
 
     <div class="two-col" style="max-width:920px;align-items:start;">
@@ -1034,9 +1034,9 @@
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">RF COMMISSION EXCHANGE</div>
         <div style="font-size:17px;color:var(--text);line-height:1.6;margin-bottom:10px;">
-          Responder &rarr; Tag: ctrl=0x93 (commission)<br>
-          Tag &rarr; Responder: confirm (0x94/0x51/0x97)<br>
-          Responder &rarr; Tag: ctrl=0x51 (NVRAM commit)
+          Rogue AP &rarr; Tag: ctrl=0x93/0x96/0x97 (commission)<br>
+          Tag &rarr; Rogue AP: confirm (0x94/0x51)<br>
+          Rogue AP &rarr; Tag: ctrl=0x51 (NVRAM commit)
         </div>
         <p style="font-size:17px;color:var(--text);line-height:1.5;margin-bottom:10px;">
           ctrl=0x51 must follow within a <strong class="amber">tight ms-scale window</strong>.
@@ -1055,13 +1055,13 @@
         </div>
       </div>
       <div class="card">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CONTENT PUSH (ctrl=0x61)</div>
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CONTENT PUSH (OTA IMAGE UPLOAD)</div>
         <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
-          <li><span class="green">&check;</span> Flash framebuffer encoder (confirmed round-trip)</li>
-          <li><span class="green">&check;</span> EPDV3DataFrame RF builder + decoder</li>
-          <li><span class="green">&check;</span> Live display refresh confirmed post-commission</li>
-          <li><span class="green">&check;</span> 14-bit fragment index, 0xC0 last-frag flag</li>
-          <li><span class="green">&check;</span> Session: 0x67 &rarr; 0x62 &rarr; 0x61 frame chain</li>
+          <li><span class="green">&check;</span> BWRY image &rarr; GZIP TLV payload encoder</li>
+          <li><span class="green">&check;</span> 20-byte chunks, multi-pass redundant delivery</li>
+          <li><span class="green">&check;</span> Commit + end-of-data frames trigger display refresh</li>
+          <li><span class="green">&check;</span> Pass count scales with image size for RF resilience</li>
+          <li><span class="green">&check;</span> Full end-to-end pipeline: PNG &rarr; tag e-paper</li>
         </ul>
         <div class="divider"></div>
         <p style="font-size:17px;color:var(--text);line-height:1.5;">
@@ -1205,6 +1205,16 @@
           <li>&gt; All credentials hardcoded/default across deployments</li>
         </ul>
       </div>
+    </div>
+
+    <div class="card card-amber" style="max-width:900px;margin-top:12px;">
+      <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">THEY KNOW</div>
+      <p style="font-size:17px;color:var(--text);line-height:1.6;">
+        Hanshow&rsquo;s March 2025 IPO prospectus lists R&amp;D project #8 &mdash; &ldquo;5th-gen ESL
+        communication system&rdquo; (&#165;26M budget) &mdash; with <strong class="amber">&ldquo;security
+        and NFC enhancement&rdquo;</strong> as explicit development targets.
+        The vulnerabilities in this talk exist in the <em>current</em> production generation.
+      </p>
     </div>
   </div>
 
