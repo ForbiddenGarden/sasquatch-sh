@@ -656,48 +656,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 10: DECOMPILATION
+       SLIDE 10: THE RF PROTOCOL
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s9">
-    <div class="eyebrow">Reverse Engineering</div>
-    <div class="slide-title">Decompilation</div>
-
-    <p class="mission">
-      With the full Docker stack running in an isolated lab, we pulled the JARs and
-      started decompiling. The Java middleware told us everything about how the
-      system actually works.
-    </p>
-
-    <div class="two-col" style="max-width:900px;align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT WE DECOMPILED</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; <code>eslworking-2.5.3.jar</code></li>
-          <li>&gt; <code>shopweb-core-1.7.5-rc14.jar</code></li>
-          <li>&gt; ~1,900 decompiled classes</li>
-          <li>&gt; Spring + MyBatis + Jetty/Netty</li>
-          <li>&gt; AP&harr;server wire protocol</li>
-          <li>&gt; RF command framing &amp; dispatch</li>
-        </ul>
-      </div>
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">WHAT FELL OUT</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; Hardcoded DB creds: <code>hanshow/000000</code></li>
-          <li>&gt; FTP creds: <code>hanshow/hanshow</code></li>
-          <li>&gt; TLS keystores open with <code>changeit</code></li>
-          <li>&gt; Static RF access codes in cleartext</li>
-          <li>&gt; Zero authentication on the XML-RPC API</li>
-          <li>&gt; The entire RF wire-format specification</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 11: THE RF PROTOCOL
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s10">
     <div class="eyebrow">The Protocol</div>
     <div class="slide-title">Off-the-Shelf &ldquo;Proprietary&rdquo;</div>
 
@@ -749,6 +710,45 @@
       <span class="pill pill-red">Not ARM &mdash; TC32 core avoids licensing</span>
       <span class="pill pill-red">Not Nordic &mdash; ShockBurst architecture reimplemented</span>
       <span class="pill pill-green">Telink ESL ref design = complete turnkey product</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 11: DECOMPILATION
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s10">
+    <div class="eyebrow">Reverse Engineering</div>
+    <div class="slide-title">Decompilation</div>
+
+    <p class="mission">
+      With the full Docker stack running in an isolated lab, we pulled the JARs and
+      started decompiling. The Java middleware told us everything about how the
+      system actually works.
+    </p>
+
+    <div class="two-col" style="max-width:900px;align-items:start;">
+      <div class="card card-green">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT WE DECOMPILED</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
+          <li>&gt; <code>eslworking-2.5.3.jar</code></li>
+          <li>&gt; <code>shopweb-core-1.7.5-rc14.jar</code></li>
+          <li>&gt; ~1,900 decompiled classes</li>
+          <li>&gt; Spring + MyBatis + Jetty/Netty</li>
+          <li>&gt; AP&harr;server wire protocol</li>
+          <li>&gt; RF command framing &amp; dispatch</li>
+        </ul>
+      </div>
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">WHAT FELL OUT</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
+          <li>&gt; Hardcoded DB creds: <code>hanshow/000000</code></li>
+          <li>&gt; FTP creds: <code>hanshow/hanshow</code></li>
+          <li>&gt; TLS keystores open with <code>changeit</code></li>
+          <li>&gt; Static RF access codes in cleartext</li>
+          <li>&gt; Zero authentication on the XML-RPC API</li>
+          <li>&gt; The entire RF wire-format specification</li>
+        </ul>
+      </div>
     </div>
   </div>
 
