@@ -326,9 +326,66 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 2: LIVE DEMO (absorbs Target Hardware)
+       SLIDE 2: DISCLAIMER (placeholder — needs exact HushCon text)
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s2">
+    <div class="slide-title" style="color:var(--red);">Exponential Threat Con Disclaimer</div>
+    <div class="card card-red" style="max-width:800px;text-align:center;">
+      <p style="font-size:20px;color:var(--red);line-height:1.6;font-weight:bold;margin-bottom:12px;">
+        [ PLACEHOLDER &mdash; INSERT EXACT HUSHCON DISCLAIMER TEXT HERE ]
+      </p>
+      <p style="font-size:17px;color:var(--text);line-height:1.6;">
+        This slide must contain the official Exponential Threat Con disclaimer,
+        100% unmodified, no exceptions.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 3: AGENDA
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s3">
+    <div class="eyebrow">Roadmap</div>
+    <div class="slide-title">What We&rsquo;ll Cover</div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:740px;width:100%;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="pill pill-green" style="min-width:36px;text-align:center;font-size:16px;">1</span>
+        <span style="font-size:20px;color:var(--green);font-weight:bold;">Live Demo</span>
+        <span style="font-size:17px;color:var(--muted);">&mdash; NFC trigger + RF image push on real hardware</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="pill pill-amber" style="min-width:36px;text-align:center;font-size:16px;">2</span>
+        <span style="font-size:20px;color:var(--amber);font-weight:bold;">Context</span>
+        <span style="font-size:17px;color:var(--muted);">&mdash; ESLs, the origin story, FCC/OSINT recon</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="pill pill-amber" style="min-width:36px;text-align:center;font-size:16px;">3</span>
+        <span style="font-size:20px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
+        <span style="font-size:17px;color:var(--muted);">&mdash; AP teardown, decompilation, protocol RE</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="pill pill-red" style="min-width:36px;text-align:center;font-size:16px;">4</span>
+        <span style="font-size:20px;color:var(--red);font-weight:bold;">Attack Chains</span>
+        <span style="font-size:17px;color:var(--muted);">&mdash; NFC gate, RF uplink, commission, RF takeover</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="pill pill-red" style="min-width:36px;text-align:center;font-size:16px;">5</span>
+        <span style="font-size:20px;color:var(--red);font-weight:bold;">Stack &amp; Impact</span>
+        <span style="font-size:17px;color:var(--muted);">&mdash; server findings, crypto failures, what it means</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="pill pill-green" style="min-width:36px;text-align:center;font-size:16px;">6</span>
+        <span style="font-size:20px;color:var(--green);font-weight:bold;">Summary &amp; Q&amp;A</span>
+        <span style="font-size:17px;color:var(--muted);">&mdash; takeaways, future research, questions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 4: LIVE DEMO (absorbs Target Hardware)
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s4">
     <div class="phase-label">Live Demo</div>
     <div class="slide-title">Shelf to SDR</div>
 
@@ -387,7 +444,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 3: WHAT ARE ESLs
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s3">
+  <div class="slide" id="s5">
     <div class="eyebrow">How We Got Here</div>
     <div class="slide-title">What the Hell Are Electronic Shelf Labels?</div>
 
@@ -429,9 +486,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 4: THE ORIGIN STORY
+       SLIDE 6: THE ORIGIN STORY
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s4">
+  <div class="slide" id="s6">
     <div class="eyebrow">How It Started</div>
     <div class="slide-title">A Photo in Signal</div>
 
@@ -473,9 +530,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 5: DOWN THE RABBIT HOLE (merged FCC + Infrastructure)
+       SLIDE 7: DOWN THE RABBIT HOLE (merged FCC + Infrastructure)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s5">
+  <div class="slide" id="s7">
     <div class="eyebrow">Recon</div>
     <div class="slide-title">Down the Rabbit Hole</div>
 
@@ -517,9 +574,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 6: DOCKER HUB JACKPOT (trimmed to 3 cards)
+       SLIDE 8: DOCKER HUB JACKPOT (trimmed to 3 cards)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s6">
+  <div class="slide" id="s8">
     <div class="eyebrow">Recon</div>
     <div class="slide-title">The Docker Hub Jackpot</div>
 
@@ -552,9 +609,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 7: THE AP — HS-C09959 / ELINKER
+       SLIDE 9: THE AP — HS-C09959 / ELINKER
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7">
+  <div class="slide" id="s9">
     <div class="eyebrow">Reverse Engineering</div>
     <div class="slide-title">Inside the HS-C09959</div>
 
@@ -615,9 +672,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 8: DECOMPILATION
+       SLIDE 10: DECOMPILATION
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s8">
+  <div class="slide" id="s10">
     <div class="eyebrow">Reverse Engineering</div>
     <div class="slide-title">Decompilation</div>
 
@@ -654,9 +711,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 9: THE RF PROTOCOL
+       SLIDE 11: THE RF PROTOCOL
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s9">
+  <div class="slide" id="s11">
     <div class="eyebrow">The Protocol</div>
     <div class="slide-title">Off-the-Shelf &ldquo;Proprietary&rdquo;</div>
 
@@ -712,9 +769,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 10: NFC — THE GATE (merged Handshake + Finding the Gate)
+       SLIDE 12: NFC — THE GATE (merged Handshake + Finding the Gate)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s10">
+  <div class="slide" id="s12">
     <div class="phase-label">Phase 0 &amp; 1</div>
     <div class="slide-title">NFC &mdash; The Gate</div>
 
@@ -772,9 +829,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 11: ATTACK CHAIN OVERVIEW
+       SLIDE 13: ATTACK CHAIN OVERVIEW
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s11">
+  <div class="slide" id="s13">
     <div class="eyebrow">The Attack</div>
     <div class="slide-title">The Attack Chain</div>
 
@@ -812,9 +869,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 12: PHASE 2 & 3 — NFC TRIGGER + ECHO-ACK
+       SLIDE 14: PHASE 2 & 3 — NFC TRIGGER + ECHO-ACK
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s12">
+  <div class="slide" id="s14">
     <div class="phase-label">Phases 2 &amp; 3</div>
     <div class="slide-title">RF Uplink &amp; Echo-Ack</div>
 
@@ -915,9 +972,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 13: PHASE 4 & 5 — COMMISSION + CONTENT
+       SLIDE 15: PHASE 4 & 5 — COMMISSION + CONTENT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s13">
+  <div class="slide" id="s15">
     <div class="phase-label">Phases 4 &amp; 5</div>
     <div class="slide-title">Commission &amp; Content Push</div>
 
@@ -961,9 +1018,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 14: THE RF TAKEOVER (new — from 0xD34D)
+       SLIDE 16: THE RF TAKEOVER (from 0xD34D)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s14">
+  <div class="slide" id="s16">
     <div class="eyebrow">Over-the-Air Attack Flow</div>
     <div class="slide-title">The RF Takeover</div>
 
@@ -1039,9 +1096,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 15: STACK FINDINGS (merged ShopWeb + Backend)
+       SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s15">
+  <div class="slide" id="s17">
     <div class="eyebrow">ESL-Working / Hanshow Stack</div>
     <div class="slide-title">Stack Findings</div>
 
@@ -1087,9 +1144,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 16: IMPACT
+       SLIDE 18: IMPACT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s16">
+  <div class="slide" id="s18">
     <div class="eyebrow">So What</div>
     <div class="slide-title">Impact</div>
 
@@ -1141,9 +1198,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 17: SOURCES / CITATIONS
+       SLIDE 19: SOURCES / CITATIONS
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s17">
+  <div class="slide" id="s19">
     <div class="eyebrow">Acknowledgments</div>
     <div class="slide-title">Sources &amp; Research Citations</div>
 
@@ -1178,9 +1235,53 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 18: QUESTIONS
+       SLIDE 20: SUMMARY & CALL TO ACTION
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s18">
+  <div class="slide" id="s20">
+    <div class="eyebrow">Takeaways</div>
+    <div class="slide-title">Summary &amp; Call to Action</div>
+
+    <div class="three-col" style="max-width:920px;align-items:start;">
+      <div class="card card-red">
+        <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THREE ATTACK VECTORS</div>
+        <ul style="list-style:none;font-size:16px;line-height:1.7;color:var(--text);">
+          <li>&gt; <strong class="red">NFC</strong> &mdash; tap to provision, bind, and commission any tag</li>
+          <li>&gt; <strong class="red">RF steering</strong> &mdash; pure over-the-air hijack of unlocked tags</li>
+          <li>&gt; <strong class="red">Network</strong> &mdash; unauth API, firmware push, path traversal</li>
+        </ul>
+      </div>
+      <div class="card card-amber">
+        <div style="font-size:17px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">WHAT NEEDS TO CHANGE</div>
+        <ul style="list-style:none;font-size:16px;line-height:1.7;color:var(--text);">
+          <li>&gt; Per-tag NFC keys &mdash; not 0xFF &times; 16 everywhere</li>
+          <li>&gt; RF authentication &mdash; MAC/HMAC on all control frames</li>
+          <li>&gt; Firmware signing &mdash; actual signature verification</li>
+          <li>&gt; API authentication &mdash; on every endpoint</li>
+        </ul>
+      </div>
+      <div class="card card-green">
+        <div style="font-size:17px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">FUTURE RESEARCH</div>
+        <ul style="list-style:none;font-size:16px;line-height:1.7;color:var(--text);">
+          <li>&gt; Forced desync attacks on locked tags</li>
+          <li>&gt; OTA firmware persistence via dual-bank mechanism</li>
+          <li>&gt; Cross-vendor ESL protocol comparison</li>
+          <li>&gt; Hanshow V5.0 &ldquo;security enhancement&rdquo; analysis</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:920px;margin-top:14px;text-align:center;">
+      <span style="font-size:19px;color:var(--text);">
+        <strong class="amber">1 billion+ labels deployed</strong> on infrastructure where
+        security was not a design constraint &mdash; it was a checkbox on a roadmap.
+      </span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 21: QUESTIONS
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s21">
     <div class="eyebrow">Let&rsquo;s Talk</div>
     <div class="big-title glow" style="margin-bottom:16px;text-align:center;">Questions?</div>
     <div class="green" style="font-size:clamp(20px,2.6vw,28px);margin-bottom:24px;text-align:center;letter-spacing:0.04em;">
@@ -1201,7 +1302,7 @@
 </div><!-- /#deck -->
 
 <div id="progress-bar"></div>
-<div id="counter">1 / 19</div>
+<div id="counter">1 / 22</div>
 <div id="nav-hint">&larr; &rarr; or click to navigate</div>
 
 <div id="prev-zone" onclick="go(-1)"></div>
