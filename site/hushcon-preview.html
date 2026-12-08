@@ -593,9 +593,96 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 9: THE AP — HS-C09959 / ELINKER
+       SLIDE 11: DECOMPILATION
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s8">
+    <div class="eyebrow">Reverse Engineering</div>
+    <div class="slide-title">Decompilation</div>
+
+    <p class="mission">
+      With the full Docker stack running in an isolated lab, we pulled the JARs and
+      started decompiling. The Java middleware told us everything about how the
+      system actually works.
+    </p>
+
+    <div class="two-col" style="max-width:900px;align-items:start;">
+      <div class="card card-green">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT WE DECOMPILED</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
+          <li>&gt; <code>eslworking-2.5.3.jar</code></li>
+          <li>&gt; <code>shopweb-core-1.7.5-rc14.jar</code></li>
+          <li>&gt; ~1,900 decompiled classes</li>
+          <li>&gt; Spring + MyBatis + Jetty/Netty</li>
+          <li>&gt; AP&harr;server wire protocol</li>
+          <li>&gt; RF command framing &amp; dispatch</li>
+        </ul>
+      </div>
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">WHAT FELL OUT</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
+          <li>&gt; Hardcoded DB creds: <code>hanshow/000000</code></li>
+          <li>&gt; FTP creds: <code>hanshow/hanshow</code></li>
+          <li>&gt; TLS keystores open with <code>changeit</code></li>
+          <li>&gt; Static RF access codes in cleartext</li>
+          <li>&gt; Zero authentication on the XML-RPC API</li>
+          <li>&gt; The entire RF wire-format specification</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s9">
+    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
+    <div class="slide-title">Stack Findings</div>
+
+    <p class="mission">
+      We spun up the Docker stack locally and logged into the real AP.
+      Default credentials everywhere, zero authentication on the API surface.
+    </p>
+
+    <div class="two-col" style="max-width:920px;align-items:start;">
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">API &amp; CREDENTIALS</div>
+        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
+          <li>&gt; Zero auth on the entire XML-RPC/REST API</li>
+          <li>&gt; Label mgmt, firmware push, cipher reset &mdash; all unauthenticated</li>
+          <li>&gt; Path traversal in firmware upload endpoint</li>
+          <li>&gt; ShopWeb: <code>admin / admin</code></li>
+          <li>&gt; AP root: <code class="red" style="color:var(--red);">root / hanshow-imx6</code></li>
+          <li>&gt; DB: <code>hanshow / 000000</code> &bull; FTP: <code>hanshow / hanshow</code></li>
+          <li>&gt; Same root password across <strong class="red">8+ production tenants</strong></li>
+        </ul>
+      </div>
+      <div class="card card-amber">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CRYPTO FAILURES</div>
+        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
+          <li>&gt; AES-128-ECB &mdash; no IV, no MAC</li>
+          <li>&gt; Cipher is optional and <strong class="amber">off by default</strong></li>
+          <li>&gt; Master key &ldquo;encrypted&rdquo; with key from <code>timestamp &gt;&gt; 3</code></li>
+          <li>&gt; Timestamp stored next to the ciphertext</li>
+          <li>&gt; Integrity check: MD5 &rarr; CRC32</li>
+          <li>&gt; No signature verification on firmware OTA</li>
+          <li>&gt; AP SSL opt-in &mdash; <strong class="amber">off by default</strong>, OpenSSL 1.0.2d</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:920px;margin-top:12px;text-align:center;">
+      <span style="font-size:19px;color:var(--text);">
+        Systematic grep for <code>Signature</code>, <code>RSA</code>, <code>ECDSA</code>,
+        <code>PublicKey</code>, <code>.verify()</code> across ~1,900 classes &mdash;
+        <strong class="red">zero matches</strong>
+      </span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 9: THE AP — HS-C09959 / ELINKER
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s10">
     <div class="eyebrow">Reverse Engineering</div>
     <div class="slide-title">Inside the HS-C09959</div>
 
@@ -658,7 +745,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 10: THE RF PROTOCOL
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s9">
+  <div class="slide" id="s11">
     <div class="eyebrow">The Protocol</div>
     <div class="slide-title">Off-the-Shelf &ldquo;Proprietary&rdquo;</div>
 
@@ -714,48 +801,9 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 11: DECOMPILATION
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s10">
-    <div class="eyebrow">Reverse Engineering</div>
-    <div class="slide-title">Decompilation</div>
-
-    <p class="mission">
-      With the full Docker stack running in an isolated lab, we pulled the JARs and
-      started decompiling. The Java middleware told us everything about how the
-      system actually works.
-    </p>
-
-    <div class="two-col" style="max-width:900px;align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT WE DECOMPILED</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; <code>eslworking-2.5.3.jar</code></li>
-          <li>&gt; <code>shopweb-core-1.7.5-rc14.jar</code></li>
-          <li>&gt; ~1,900 decompiled classes</li>
-          <li>&gt; Spring + MyBatis + Jetty/Netty</li>
-          <li>&gt; AP&harr;server wire protocol</li>
-          <li>&gt; RF command framing &amp; dispatch</li>
-        </ul>
-      </div>
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">WHAT FELL OUT</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; Hardcoded DB creds: <code>hanshow/000000</code></li>
-          <li>&gt; FTP creds: <code>hanshow/hanshow</code></li>
-          <li>&gt; TLS keystores open with <code>changeit</code></li>
-          <li>&gt; Static RF access codes in cleartext</li>
-          <li>&gt; Zero authentication on the XML-RPC API</li>
-          <li>&gt; The entire RF wire-format specification</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
        SLIDE 12: NFC — BROKEN BY DEFAULT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s11">
+  <div class="slide" id="s12">
     <div class="eyebrow">The NFC Surface</div>
     <div class="slide-title">NFC &mdash; Broken by Default</div>
 
@@ -810,7 +858,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 13: HANDYLINK — THE OWNER'S MANUAL
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s12">
+  <div class="slide" id="s13">
     <div class="eyebrow">Source Intelligence</div>
     <div class="slide-title">HandyLink &mdash; The Owner&rsquo;s Manual</div>
 
@@ -860,7 +908,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 14: ATTACK CHAIN OVERVIEW
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s13">
+  <div class="slide" id="s14">
     <div class="eyebrow">The Attack</div>
     <div class="slide-title">The Attack Chain</div>
 
@@ -900,7 +948,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 14: PHASE 2 & 3 — NFC TRIGGER + ECHO-ACK
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s14">
+  <div class="slide" id="s15">
     <div class="phase-label">Phases 2 &amp; 3</div>
     <div class="slide-title">RF Uplink &amp; Echo-Ack</div>
 
@@ -1003,7 +1051,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 15: PHASE 4 & 5 — COMMISSION + CONTENT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s15">
+  <div class="slide" id="s16">
     <div class="phase-label">Phases 4 &amp; 5</div>
     <div class="slide-title">Commission &amp; Content Push</div>
 
@@ -1049,7 +1097,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 16: THE RF TAKEOVER (from 0xD34D)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s16">
+  <div class="slide" id="s17">
     <div class="eyebrow">Over-the-Air Attack Flow</div>
     <div class="slide-title">The RF Takeover</div>
 
@@ -1121,54 +1169,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s17">
-    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
-    <div class="slide-title">Stack Findings</div>
-
-    <p class="mission">
-      We spun up the Docker stack locally and logged into the real AP.
-      Default credentials everywhere, zero authentication on the API surface.
-    </p>
-
-    <div class="two-col" style="max-width:920px;align-items:start;">
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">API &amp; CREDENTIALS</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
-          <li>&gt; Zero auth on the entire XML-RPC/REST API</li>
-          <li>&gt; Label mgmt, firmware push, cipher reset &mdash; all unauthenticated</li>
-          <li>&gt; Path traversal in firmware upload endpoint</li>
-          <li>&gt; ShopWeb: <code>admin / admin</code></li>
-          <li>&gt; AP root: <code class="red" style="color:var(--red);">root / hanshow-imx6</code></li>
-          <li>&gt; DB: <code>hanshow / 000000</code> &bull; FTP: <code>hanshow / hanshow</code></li>
-          <li>&gt; Same root password across <strong class="red">8+ production tenants</strong></li>
-        </ul>
-      </div>
-      <div class="card card-amber">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CRYPTO FAILURES</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
-          <li>&gt; AES-128-ECB &mdash; no IV, no MAC</li>
-          <li>&gt; Cipher is optional and <strong class="amber">off by default</strong></li>
-          <li>&gt; Master key &ldquo;encrypted&rdquo; with key from <code>timestamp &gt;&gt; 3</code></li>
-          <li>&gt; Timestamp stored next to the ciphertext</li>
-          <li>&gt; Integrity check: MD5 &rarr; CRC32</li>
-          <li>&gt; No signature verification on firmware OTA</li>
-          <li>&gt; AP SSL opt-in &mdash; <strong class="amber">off by default</strong>, OpenSSL 1.0.2d</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card" style="max-width:920px;margin-top:12px;text-align:center;">
-      <span style="font-size:19px;color:var(--text);">
-        Systematic grep for <code>Signature</code>, <code>RSA</code>, <code>ECDSA</code>,
-        <code>PublicKey</code>, <code>.verify()</code> across ~1,900 classes &mdash;
-        <strong class="red">zero matches</strong>
-      </span>
     </div>
   </div>
 
