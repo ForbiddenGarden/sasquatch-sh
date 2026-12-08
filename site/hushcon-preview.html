@@ -753,69 +753,114 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 12: NFC — THE GATE (merged Handshake + Finding the Gate)
+       SLIDE 12: NFC — BROKEN BY DEFAULT
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s11">
-    <div class="phase-label">Phase 0 &amp; 1</div>
-    <div class="slide-title">NFC &mdash; The Gate</div>
+    <div class="eyebrow">The NFC Surface</div>
+    <div class="slide-title">NFC &mdash; Broken by Default</div>
+
+    <p class="mission">
+      The tags use AES-128 encryption for NFC authentication &mdash; but
+      <strong class="red">every tag ships with the same default key</strong>:
+      <code>0xFF &times; 16</code>. We confirmed this across all 8 test tags spanning
+      three screen sizes. The &ldquo;encryption&rdquo; is authentication theater.
+    </p>
 
     <div class="two-col" style="max-width:920px;align-items:start;">
-      <div class="card">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;">NFC HANDSHAKE</div>
-        <p style="font-size:16px;line-height:1.5;color:var(--text);margin-bottom:10px;">
-          Private protocol over ISO 14443-4A. Two-step handshake opens the session gate.
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THE &ldquo;SECURITY&rdquo; MODEL</div>
+        <dl class="kv" style="font-size:17px;">
+          <dt>Transport</dt><dd>ISO 14443-4A (NFC-A, 13.56 MHz)</dd>
+          <dt>Auth</dt><dd>AES-128-ECB challenge-response</dd>
+          <dt>Key</dt><dd><strong class="red">0xFF &times; 16</strong> &mdash; factory default, never rotated</dd>
+          <dt>Integrity</dt><dd>CRC-16/XMODEM only &mdash; <strong class="red">no MAC, no HMAC</strong></dd>
+          <dt>Key rotation</dt><dd>Supported (reqtype 0x02) &mdash; <strong class="red">never used in practice</strong></dd>
+        </dl>
+        <div class="divider"></div>
+        <p style="font-size:16px;color:var(--text);line-height:1.5;">
+          Two APDUs to authenticate. After that, the tag accepts
+          <strong class="red">any command byte</strong> &mdash; provisioning, binding,
+          content push, page switch, AES key reset, firmware triggers.
         </p>
-        <ol style="list-style:none;font-size:17px;line-height:1.9;color:var(--text);">
-          <li><strong class="amber">1.</strong> <code>getRandom</code> (0x02) &mdash; send challenge, get 16-byte nonce</li>
-          <li><strong class="amber">2.</strong> <code>getSendRandom</code> (0x08) &mdash; encrypt nonce back, get 9000</li>
-        </ol>
-        <div class="divider" style="margin:10px 0;"></div>
-        <div style="font-size:16px;color:var(--text);line-height:1.4;">
-          All 8 tags share the same default key: <strong class="red">0xFF &times; 16</strong>
-        </div>
-        <div style="font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4;">
-          Frame: <code>[00] [C0] [00] [len] [reqtype] [content] [crc16]</code><br>
-          CRC-16/XMODEM (poly 0x1021, init 0x0000)
-        </div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <div class="card card-red" style="padding:16px 20px;">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">THE DEAD END</div>
-          <ul style="list-style:none;font-size:16px;line-height:1.7;color:var(--text);">
-            <li>&gt; Tags receive ctrl=0x93 commission frames&hellip;</li>
-            <li>&gt; But handler checks flag at <strong class="red">0x8432d0</strong></li>
-            <li>&gt; Flag is <strong class="red">zero from BSS init</strong></li>
-            <li>&gt; Weeks of silence &mdash; nothing we sent got a reply</li>
-          </ul>
-        </div>
-        <div class="card card-green" style="padding:16px 20px;">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE KEY</div>
-          <ul style="list-style:none;font-size:16px;line-height:1.7;color:var(--text);">
-            <li>&gt; Only <strong class="green">one code path</strong> in 512 KB writes to 0x8432d0</li>
-            <li>&gt; TLV sub-record 0x35 via NFC opcode 0x11</li>
-            <li>&gt; Normally sent by the server during initial setup</li>
-            <li>&gt; <strong class="green">We can send it ourselves via Flipper Zero</strong></li>
-          </ul>
-        </div>
+      <div class="card card-green">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT THE OPEN GATE GIVES YOU</div>
+        <ul style="list-style:none;font-size:17px;line-height:1.8;color:var(--text);">
+          <li><span class="green">&check;</span> <code>0x11</code> &mdash; TLV provisioning (sets readiness flag)</li>
+          <li><span class="green">&check;</span> <code>0x81</code> &mdash; NFC bind &rarr; triggers RF uplink burst</li>
+          <li><span class="green">&check;</span> <code>0x0F</code> &mdash; Direct image push over NFC</li>
+          <li><span class="green">&check;</span> <code>0x32</code> &mdash; Page switch (display slot control)</li>
+          <li><span class="green">&check;</span> <code>0x02</code> &mdash; AES key rewrite (lock out the vendor)</li>
+          <li><span class="green">&check;</span> <code>0x05</code> / <code>0x17</code> &mdash; OTA firmware triggers</li>
+        </ul>
+        <div class="divider"></div>
+        <p style="font-size:15px;color:var(--text);line-height:1.4;">
+          No per-command authorization. The handshake is the <em>only</em> gate.
+        </p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
+      <span class="pill pill-red">Same key on every tag we tested</span>
+      <span class="pill pill-red">No command-level access control</span>
+      <span class="pill pill-green">Full command set documented via HandyLink RE</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 13: HANDYLINK — THE OWNER'S MANUAL
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s12">
+    <div class="eyebrow">Source Intelligence</div>
+    <div class="slide-title">HandyLink &mdash; The Owner&rsquo;s Manual</div>
+
+    <p class="mission">
+      <strong class="green">HandyLink</strong> is Hanshow&rsquo;s Android app for in-store tag deployment.
+      We found its source on GitHub &mdash; the complete NFC protocol implementation,
+      unobfuscated, with every command, response, and TLV record structure documented in code.
+    </p>
+
+    <div class="two-col" style="max-width:920px;align-items:start;">
+      <div class="card card-green">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT THE SOURCE REVEALED</div>
+        <ul style="list-style:none;font-size:17px;line-height:1.8;color:var(--text);">
+          <li>&gt; Full NFC APDU command set (reqtypes 0x00&ndash;0x35+)</li>
+          <li>&gt; TLV sub-record definitions &amp; encoding</li>
+          <li>&gt; AES key management &mdash; default key hardcoded</li>
+          <li>&gt; CRC-16/XMODEM framing &amp; packet structure</li>
+          <li>&gt; Tag configuration read/write protocol</li>
+          <li>&gt; XModem-based firmware update flow</li>
+        </ul>
+      </div>
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">HANDYLINK&rsquo;S OWN FINDINGS</div>
+        <ul style="list-style:none;font-size:17px;line-height:1.8;color:var(--text);">
+          <li>&gt; <strong class="red">AES key in cleartext</strong> in source &amp; shared prefs</li>
+          <li>&gt; No certificate pinning on API calls</li>
+          <li>&gt; Hardcoded server endpoints for Hanshow cloud</li>
+          <li>&gt; Tag binding tokens stored unprotected</li>
+          <li>&gt; Debug/QC reqtypes (0x0B, 0x11) left enabled</li>
+          <li>&gt; APK signs NFC sessions with <strong class="red">no server auth</strong></li>
+        </ul>
       </div>
     </div>
 
     <div class="card" style="max-width:920px;margin-top:12px;">
-      <div style="font-size:15px;color:var(--muted);margin-bottom:4px;">PROVISIONING APDU (requires auth handshake first)</div>
-      <div style="font-size:17px;color:var(--green);font-family:var(--mono);word-break:break-all;">
-        00 C0 00 00 11 00
-      </div>
-      <div style="font-size:14px;color:var(--dim);margin-top:4px;">
-        CLA &middot; INS &middot; P1 &middot; P2 &middot; reqtype(0x11) &middot; data
-        &mdash; sets readiness flag &rarr; enables commission handler &rarr; tag finally replies to RF
+      <div style="font-size:15px;color:var(--muted);margin-bottom:4px;">HOW WE USED IT</div>
+      <div style="font-size:17px;color:var(--text);line-height:1.6;">
+        HandyLink turned NFC from an opaque ISO 14443 interface into a
+        <strong class="green">fully documented command channel</strong>. Every tool we
+        built &mdash; <code>nfc_osd15_push.py</code>, <code>nfc_key_reset.py</code>,
+        the Flipper Zero provisioning scripts &mdash; was written directly from
+        HandyLink&rsquo;s source.
       </div>
     </div>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 13: ATTACK CHAIN OVERVIEW
+       SLIDE 14: ATTACK CHAIN OVERVIEW
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s12">
+  <div class="slide" id="s13">
     <div class="eyebrow">The Attack</div>
     <div class="slide-title">The Attack Chain</div>
 
@@ -855,7 +900,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 14: PHASE 2 & 3 — NFC TRIGGER + ECHO-ACK
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s13">
+  <div class="slide" id="s14">
     <div class="phase-label">Phases 2 &amp; 3</div>
     <div class="slide-title">RF Uplink &amp; Echo-Ack</div>
 
@@ -958,7 +1003,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 15: PHASE 4 & 5 — COMMISSION + CONTENT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s14">
+  <div class="slide" id="s15">
     <div class="phase-label">Phases 4 &amp; 5</div>
     <div class="slide-title">Commission &amp; Content Push</div>
 
@@ -1004,7 +1049,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 16: THE RF TAKEOVER (from 0xD34D)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s15">
+  <div class="slide" id="s16">
     <div class="eyebrow">Over-the-Air Attack Flow</div>
     <div class="slide-title">The RF Takeover</div>
 
@@ -1082,7 +1127,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s16">
+  <div class="slide" id="s17">
     <div class="eyebrow">ESL-Working / Hanshow Stack</div>
     <div class="slide-title">Stack Findings</div>
 
@@ -1130,7 +1175,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 18: IMPACT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s17">
+  <div class="slide" id="s18">
     <div class="eyebrow">So What</div>
     <div class="slide-title">Impact</div>
 
@@ -1184,7 +1229,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 19: SOURCES / CITATIONS
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s18">
+  <div class="slide" id="s19">
     <div class="eyebrow">Acknowledgments</div>
     <div class="slide-title">Sources &amp; Research Citations</div>
 
@@ -1221,7 +1266,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 20: SUMMARY & CALL TO ACTION
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s19">
+  <div class="slide" id="s20">
     <div class="eyebrow">Takeaways</div>
     <div class="slide-title">Summary &amp; Call to Action</div>
 
@@ -1265,7 +1310,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 21: QUESTIONS
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s20">
+  <div class="slide" id="s21">
     <div class="eyebrow">Let&rsquo;s Talk</div>
     <div class="big-title glow" style="margin-bottom:16px;text-align:center;">Questions?</div>
     <div class="green" style="font-size:clamp(20px,2.6vw,28px);margin-bottom:24px;text-align:center;letter-spacing:0.04em;">
@@ -1286,7 +1331,7 @@
 </div><!-- /#deck -->
 
 <div id="progress-bar"></div>
-<div id="counter">1 / 21</div>
+<div id="counter">1 / 22</div>
 <div id="nav-hint">&larr; &rarr; or click to navigate</div>
 
 <div id="prev-zone" onclick="go(-1)"></div>
