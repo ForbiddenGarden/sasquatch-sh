@@ -680,9 +680,76 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 9: THE AP — HS-C09959 / ELINKER
+       SLIDE 10: PWNING THE INFRASTRUCTURE
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s10">
+    <div class="eyebrow">Exploitation</div>
+    <div class="slide-title">Pwning the Infrastructure</div>
+
+    <p class="mission">
+      Every finding chains together. The Docker Hub images gave us the topology,
+      the creds, and the attack surface &mdash; here&rsquo;s how they compose into
+      full infrastructure compromise.
+    </p>
+
+    <div class="three-col" style="max-width:960px;">
+      <div class="card card-red">
+        <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 1: TAG FLEET VIA API</div>
+        <ol style="list-style:none;font-size:15px;line-height:1.7;color:var(--text);padding:0;">
+          <li><strong class="amber">1.</strong> Docker Hub &rarr; pull stack images</li>
+          <li><strong class="amber">2.</strong> Extract <code>nginx-hanshow</code> config &rarr; real upstreams + customer vhosts</li>
+          <li><strong class="amber">3.</strong> ShopWeb: <code>admin/admin</code> &rarr; full management UI</li>
+          <li><strong class="amber">4.</strong> XML-RPC API &rarr; <strong class="red">zero auth</strong>, push images/firmware to any tag</li>
+        </ol>
+        <div class="divider"></div>
+        <p style="font-size:14px;color:var(--red);line-height:1.4;">
+          <strong>Impact:</strong> Mass price manipulation, arbitrary display content
+          across the entire fleet &mdash; no RF, no physical access.
+        </p>
+      </div>
+
+      <div class="card card-red">
+        <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 2: AP FLEET COMPROMISE</div>
+        <ol style="list-style:none;font-size:15px;line-height:1.7;color:var(--text);padding:0;">
+          <li><strong class="amber">1.</strong> <code>root/hanshow-imx6</code> &mdash; same on every AP</li>
+          <li><strong class="amber">2.</strong> Confirmed across <strong class="red">8+ named production tenants</strong></li>
+          <li><strong class="amber">3.</strong> SSH &rarr; own elinker &rarr; own all 4 CC2640 radios</li>
+          <li><strong class="amber">4.</strong> Inject RF commands, exfil uplinks, pivot to tags</li>
+        </ol>
+        <div class="divider"></div>
+        <p style="font-size:14px;color:var(--red);line-height:1.4;">
+          <strong>Impact:</strong> Full RF infrastructure takeover. MITM every
+          tag&harr;server conversation. Lateral movement across tenants.
+        </p>
+      </div>
+
+      <div class="card card-red">
+        <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 3: SUPPLY CHAIN</div>
+        <ol style="list-style:none;font-size:15px;line-height:1.7;color:var(--text);padding:0;">
+          <li><strong class="amber">1.</strong> Path traversal in firmware upload endpoint</li>
+          <li><strong class="amber">2.</strong> No signature verification on OTA packages</li>
+          <li><strong class="amber">3.</strong> Push malicious <code>rf.bin</code> to any radio</li>
+          <li><strong class="amber">4.</strong> <code>elinker</code> silently reflashes on next boot</li>
+        </ol>
+        <div class="divider"></div>
+        <p style="font-size:14px;color:var(--red);line-height:1.4;">
+          <strong>Impact:</strong> Persistent backdoor via unsigned firmware.
+          Survives factory reset. Propagates through normal update flow.
+        </p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;">
+      <span class="pill pill-red">All three chains start from public Docker images</span>
+      <span class="pill pill-red">SSL off by default &mdash; OpenSSL 1.0.2d (2015)</span>
+      <span class="pill pill-amber">nginx-hanshow config leaked real customer vhost</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 11: THE AP — HS-C09959 / ELINKER
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s11">
     <div class="eyebrow">Reverse Engineering</div>
     <div class="slide-title">Inside the HS-C09959</div>
 
@@ -745,7 +812,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 10: THE RF PROTOCOL
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s11">
+  <div class="slide" id="s12">
     <div class="eyebrow">The Protocol</div>
     <div class="slide-title">Off-the-Shelf &ldquo;Proprietary&rdquo;</div>
 
@@ -803,7 +870,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 12: NFC — BROKEN BY DEFAULT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s12">
+  <div class="slide" id="s13">
     <div class="eyebrow">The NFC Surface</div>
     <div class="slide-title">NFC &mdash; Broken by Default</div>
 
@@ -858,7 +925,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 13: HANDYLINK — THE OWNER'S MANUAL
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s13">
+  <div class="slide" id="s14">
     <div class="eyebrow">Source Intelligence</div>
     <div class="slide-title">HandyLink &mdash; The Owner&rsquo;s Manual</div>
 
@@ -908,7 +975,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 14: ATTACK CHAIN OVERVIEW
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s14">
+  <div class="slide" id="s15">
     <div class="eyebrow">The Attack</div>
     <div class="slide-title">The Attack Chain</div>
 
@@ -948,7 +1015,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 14: PHASE 2 & 3 — NFC TRIGGER + ECHO-ACK
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s15">
+  <div class="slide" id="s16">
     <div class="phase-label">Phases 2 &amp; 3</div>
     <div class="slide-title">RF Uplink &amp; Echo-Ack</div>
 
@@ -1051,7 +1118,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 15: PHASE 4 & 5 — COMMISSION + CONTENT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s16">
+  <div class="slide" id="s17">
     <div class="phase-label">Phases 4 &amp; 5</div>
     <div class="slide-title">Commission &amp; Content Push</div>
 
@@ -1097,7 +1164,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 16: THE RF TAKEOVER (from 0xD34D)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s17">
+  <div class="slide" id="s18">
     <div class="eyebrow">Over-the-Air Attack Flow</div>
     <div class="slide-title">The RF Takeover</div>
 
@@ -1175,7 +1242,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 18: IMPACT
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s18">
+  <div class="slide" id="s19">
     <div class="eyebrow">So What</div>
     <div class="slide-title">Impact</div>
 
@@ -1229,7 +1296,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 19: SOURCES / CITATIONS
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s19">
+  <div class="slide" id="s20">
     <div class="eyebrow">Acknowledgments</div>
     <div class="slide-title">Sources &amp; Research Citations</div>
 
@@ -1266,7 +1333,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 20: SUMMARY & CALL TO ACTION
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s20">
+  <div class="slide" id="s21">
     <div class="eyebrow">Takeaways</div>
     <div class="slide-title">Summary &amp; Call to Action</div>
 
@@ -1310,7 +1377,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 21: QUESTIONS
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s21">
+  <div class="slide" id="s22">
     <div class="eyebrow">Let&rsquo;s Talk</div>
     <div class="big-title glow" style="margin-bottom:16px;text-align:center;">Questions?</div>
     <div class="green" style="font-size:clamp(20px,2.6vw,28px);margin-bottom:24px;text-align:center;letter-spacing:0.04em;">
@@ -1331,7 +1398,7 @@
 </div><!-- /#deck -->
 
 <div id="progress-bar"></div>
-<div id="counter">1 / 22</div>
+<div id="counter">1 / 23</div>
 <div id="nav-hint">&larr; &rarr; or click to navigate</div>
 
 <div id="prev-zone" onclick="go(-1)"></div>
