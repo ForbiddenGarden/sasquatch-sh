@@ -1188,42 +1188,147 @@
     <div class="phase-label">Phases 4 &amp; 5</div>
     <div class="slide-title">Commission &amp; Content Push</div>
 
-    <div class="two-col" style="max-width:900px;align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">RF COMMISSION EXCHANGE</div>
-        <div style="font-size:17px;color:var(--text);line-height:1.6;margin-bottom:10px;">
-          Rogue AP &rarr; Tag: ctrl=0x93/0x96/0x97 (commission)<br>
-          Tag &rarr; Rogue AP: confirm (0x94/0x51)<br>
-          Rogue AP &rarr; Tag: ctrl=0x51 (NVRAM commit)
+    <!-- Commission flow diagram -->
+    <div class="card" style="max-width:940px;padding:14px 20px;">
+      <div style="font-size:15px;letter-spacing:0.12em;color:var(--muted);margin-bottom:10px;">RF COMMISSION &mdash; 3-FRAME HANDSHAKE</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;">
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--red);min-width:80px;text-align:right;font-size:13px;">Rogue AP</span>
+          <span style="color:var(--green);font-weight:bold;">&rarr;</span>
+          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:14px;">
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#2a5a1a;color:var(--green);padding:4px 5px;border-radius:2px;font-weight:bold;">93</span>
+              </div>
+              <div style="font-size:10px;color:var(--green);margin-top:3px;font-family:var(--sans);">ctrl</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#3a1a1a;color:var(--red);padding:4px 5px;border-radius:2px;">20</span>
+              </div>
+              <div style="font-size:10px;color:var(--red);margin-top:3px;font-family:var(--sans);">seq</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#2a1a3a;color:#cc88ee;padding:4px 5px;border-radius:2px;">0D</span>
+              </div>
+              <div style="font-size:10px;color:#cc88ee;margin-top:3px;font-family:var(--sans);">sub</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#1a3a3a;color:#66cccc;padding:4px 5px;border-radius:2px;">C0</span>
+                <span style="background:#1a3a3a;color:#66cccc;padding:4px 5px;border-radius:2px;">1A</span>
+                <span style="background:#1a3a3a;color:#66cccc;padding:4px 5px;border-radius:2px;">05</span>
+                <span style="background:#1a3a3a;color:#66cccc;padding:4px 5px;border-radius:2px;">04</span>
+              </div>
+              <div style="font-size:10px;color:#66cccc;margin-top:3px;font-family:var(--sans);">store_key &bull; PAN &bull; slot &bull; channel</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:13px;font-family:var(--sans);margin-left:auto;">assigns tag to <strong class="red">our PAN</strong></span>
         </div>
-        <p style="font-size:17px;color:var(--text);line-height:1.5;margin-bottom:10px;">
-          ctrl=0x51 must follow within a <strong class="amber">tight ms-scale window</strong>.
-        </p>
-        <div class="divider"></div>
-        <div style="font-size:16px;color:var(--text);line-height:1.6;">
-          The 0x93 frame carries the tag&rsquo;s new network identity:
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--amber);min-width:80px;text-align:right;font-size:13px;">Tag</span>
+          <span style="color:var(--amber);font-weight:bold;">&larr;</span>
+          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:14px;">
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#3a2a00;color:var(--amber);padding:4px 5px;border-radius:2px;font-weight:bold;">94</span>
+              </div>
+              <div style="font-size:10px;color:var(--amber);margin-top:3px;font-family:var(--sans);">confirm</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#3a2a00;color:var(--amber);padding:4px 5px;border-radius:2px;">49</span>
+                <span style="background:#3a2a00;color:var(--amber);padding:4px 5px;border-radius:2px;">A1</span>
+                <span style="background:#3a2a00;color:var(--amber);padding:4px 5px;border-radius:2px;">60</span>
+                <span style="background:#3a2a00;color:var(--amber);padding:4px 5px;border-radius:2px;">86</span>
+              </div>
+              <div style="font-size:10px;color:var(--amber);margin-top:3px;font-family:var(--sans);">esl_id</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#3a1a1a;color:var(--red);padding:4px 5px;border-radius:2px;">20</span>
+              </div>
+              <div style="font-size:10px;color:var(--red);margin-top:3px;font-family:var(--sans);">seq&thinsp;&check;</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:13px;font-family:var(--sans);margin-left:auto;">echoes seq + assignment &mdash; <strong class="amber">~7.5 ms</strong></span>
         </div>
-        <dl class="kv" style="font-size:16px;margin-top:4px;">
-          <dt style="color:#66cccc;">PAN ID</dt><dd>12-bit network address &mdash; <strong class="green">attacker-chosen</strong></dd>
-          <dt style="color:#cc88ee;">Slot</dt><dd>wakeup timing schedule &mdash; when the tag listens</dd>
-          <dt style="color:var(--red);">Channel</dt><dd>RF operating frequency for all future comms</dd>
-        </dl>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="color:var(--red);min-width:80px;text-align:right;font-size:13px;">Rogue AP</span>
+          <span style="color:var(--green);font-weight:bold;">&rarr;</span>
+          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:14px;">
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#2a5a1a;color:var(--green);padding:4px 5px;border-radius:2px;font-weight:bold;">51</span>
+              </div>
+              <div style="font-size:10px;color:var(--green);margin-top:3px;font-family:var(--sans);">commit</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="display:flex;gap:2px;">
+                <span style="background:#3a1a1a;color:var(--red);padding:4px 5px;border-radius:2px;">20</span>
+              </div>
+              <div style="font-size:10px;color:var(--red);margin-top:3px;font-family:var(--sans);">seq&thinsp;&check;</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:13px;font-family:var(--sans);margin-left:auto;">tag now <strong class="green">bound to rogue PAN</strong></span>
+        </div>
       </div>
-      <div class="card">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">CONTENT PUSH (OTA IMAGE UPLOAD)</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
-          <li><span class="green">&check;</span> BWRY image &rarr; GZIP TLV payload encoder</li>
-          <li><span class="green">&check;</span> 20-byte chunks, multi-pass redundant delivery</li>
-          <li><span class="green">&check;</span> Commit + end-of-data frames trigger display refresh</li>
-          <li><span class="green">&check;</span> Pass count scales with image size for RF resilience</li>
-          <li><span class="green">&check;</span> Full end-to-end pipeline: PNG &rarr; tag e-paper</li>
-        </ul>
-        <div class="divider"></div>
-        <p style="font-size:17px;color:var(--text);line-height:1.5;">
-          Arbitrary image data on any in-range ESL &mdash; pricing, branding, messaging &mdash;
-          <strong class="green">all controlled by the attacker</strong>.
-        </p>
+    </div>
+
+    <!-- Content push frame -->
+    <div class="card" style="max-width:940px;margin-top:10px;padding:14px 20px;">
+      <div style="font-size:15px;letter-spacing:0.12em;color:var(--muted);margin-bottom:10px;">CONTENT PUSH &mdash; FRAGMENTED IMAGE DELIVERY (ctrl 0x61)</div>
+      <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:14px;line-height:1;">
+        <div style="text-align:center;">
+          <div style="display:flex;gap:2px;">
+            <span style="background:#2a5a1a;color:var(--green);padding:4px 5px;border-radius:2px;font-weight:bold;">61</span>
+          </div>
+          <div style="font-size:10px;color:var(--green);margin-top:3px;font-family:var(--sans);">ctrl</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="display:flex;gap:2px;">
+            <span style="background:#2a1a3a;color:#cc88ee;padding:4px 5px;border-radius:2px;">01</span>
+          </div>
+          <div style="font-size:10px;color:#cc88ee;margin-top:3px;font-family:var(--sans);">session</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="display:flex;gap:2px;">
+            <span style="background:#3a2a00;color:var(--amber);padding:4px 5px;border-radius:2px;">01</span>
+            <span style="background:#3a2a00;color:var(--amber);padding:4px 5px;border-radius:2px;">00</span>
+          </div>
+          <div style="font-size:10px;color:var(--amber);margin-top:3px;font-family:var(--sans);">frag index</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="display:flex;gap:2px;">
+            <span style="background:#1a1a2a;color:#8888cc;padding:4px 5px;border-radius:2px;">1F</span>
+            <span style="background:#1a1a2a;color:#8888cc;padding:4px 5px;border-radius:2px;">8B</span>
+            <span style="background:#1a1a2a;color:#8888cc;padding:4px 5px;border-radius:2px;">08</span>
+            <span style="background:#1a1a2a;color:#8888cc;padding:4px 5px;border-radius:2px;">00</span>
+            <span style="background:#1a1a2a;color:#8888cc;padding:4px 5px;border-radius:2px;">..</span>
+          </div>
+          <div style="font-size:10px;color:#8888cc;margin-top:3px;font-family:var(--sans);">GZIP image data (up to 136 bytes/frag)</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="display:flex;gap:2px;">
+            <span style="background:#2a2a2a;color:var(--text);padding:4px 5px;border-radius:2px;">CR</span>
+            <span style="background:#2a2a2a;color:var(--text);padding:4px 5px;border-radius:2px;">C&thinsp;</span>
+          </div>
+          <div style="font-size:10px;color:var(--text);margin-top:3px;font-family:var(--sans);">CRC-16</div>
+        </div>
       </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--text);line-height:1.5;">
+        <span>&gt; 14-bit fragment index &mdash; up to 16K fragments per image</span>
+        <span>&gt; Last fragment flagged <code style="color:var(--red);">0xC0</code> &rarr; triggers e-paper refresh</span>
+        <span>&gt; Multi-pass redundant delivery for RF resilience</span>
+      </div>
+      <div class="divider" style="margin:8px 0;"></div>
+      <p style="font-size:15px;color:var(--text);line-height:1.4;">
+        Full pipeline: PNG &rarr; BWRY encoder &rarr; GZIP &rarr; TLV &rarr; 0x61 fragments &rarr; <strong class="green">arbitrary image on any in-range tag</strong>
+      </p>
     </div>
   </div>
 
