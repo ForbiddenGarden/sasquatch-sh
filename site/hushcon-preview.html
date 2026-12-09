@@ -788,23 +788,41 @@
 
     <div class="two-col" style="max-width:920px;margin-top:14px;align-items:start;">
       <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">SILENT FIRMWARE REVERT</div>
-        <p style="font-size:17px;line-height:1.5;color:var(--text);">
-          If any radio fails its version-query during <code>elinker</code>&rsquo;s startup,
-          it <strong class="red">silently reflashes that radio back to stock</strong> &mdash;
-          no human action, barely-visible log lines, no alarm.
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHINA_NET &mdash; EMBEDDED C2 SUBSYSTEM</div>
+        <p style="font-size:16px;line-height:1.5;color:var(--text);margin-bottom:8px;">
+          Buried in the <code>elinker</code> binary: a full command-and-control subsystem
+          with its own <strong class="red">three dedicated threads</strong>:
+        </p>
+        <dl class="kv" style="font-size:16px;">
+          <dt>Register</dt><dd>Joins multicast <code class="red">238.0.0.8</code> for discovery/registration</dd>
+          <dt>Heartbeat</dt><dd>Periodic status POST to <code>gwStatusReportURL</code></dd>
+          <dt>Command</dt><dd>Receives + <strong class="red">decrypts commands</strong> via
+            <code>private_key.pem</code></dd>
+          <dt>reConfig</dt><dd>Remote AP reconfiguration over the wire</dd>
+        </dl>
+        <div class="divider"></div>
+        <p style="font-size:15px;color:var(--text);line-height:1.4;">
+          Developer <code>zhaoyang</code>&rsquo;s debug prints left throughout.
+          LWM2M (CoAP) IoT management client also embedded.
+          NTP defaults to <code class="red">ntp1.aliyun.com</code> / <code>Asia/Shanghai</code>.
         </p>
       </div>
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">MORE ALARMING FINDINGS</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
-          <li>&gt; <code>firmwareupgrade.sh</code>: RSA-SHA1 sig check, but
-            <strong class="red">$filename used unquoted</strong> &mdash; shell injection</li>
-          <li>&gt; <code>elinker.sh restart</code> has a PID-file race &mdash;
-            can leave <strong class="red">zero elinker running</strong></li>
-          <li>&gt; Our unit was last configured for
-            <strong class="amber">aldi-sued-prd.hanshowcloud.net</strong></li>
-        </ul>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card card-red" style="padding:16px 20px;">
+          <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">SILENT FIRMWARE REVERT</div>
+          <p style="font-size:16px;line-height:1.5;color:var(--text);">
+            If any radio fails its version-query on startup,
+            elinker <strong class="red">silently reflashes it back to stock</strong>.
+          </p>
+        </div>
+        <div class="card card-amber" style="padding:16px 20px;">
+          <div style="font-size:16px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">ADDITIONAL FINDINGS</div>
+          <ul style="list-style:none;font-size:15px;line-height:1.6;color:var(--text);">
+            <li>&gt; <code>firmwareupgrade.sh</code>: <strong class="red">shell injection</strong> via unquoted <code>$filename</code></li>
+            <li>&gt; PID-file race can leave <strong class="red">zero elinker running</strong></li>
+            <li>&gt; Our unit configured for <strong class="amber">aldi-sued-prd.hanshowcloud.net</strong></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
