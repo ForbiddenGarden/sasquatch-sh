@@ -1002,40 +1002,47 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 14: ATTACK CHAIN OVERVIEW
+       SLIDE 14: NFC-INITIATED ATTACK CHAIN
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s15">
     <div class="eyebrow">The Attack</div>
-    <div class="slide-title">The Attack Chain</div>
+    <div class="slide-title">NFC-Initiated Attack Chain</div>
 
     <div class="chain">
-      <div class="chain-step active">Phase 0<br><span class="dim" style="font-size:13px;">NFC<br>Handshake</span></div>
+      <div class="chain-step active" style="border-color:var(--green);">Phase 0<br><span class="dim" style="font-size:13px;">NFC Gate<br><span class="green">AES 0xFF&times;16</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 1<br><span class="dim" style="font-size:13px;">TLV<br>Provisioning</span></div>
+      <div class="chain-step active" style="border-color:var(--green);">Phase 1<br><span class="dim" style="font-size:13px;">NFC Provision<br><span class="green">TLV 0x11</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 2<br><span class="dim" style="font-size:13px;">NFC Bind<br>Trigger</span></div>
+      <div class="chain-step active" style="border-color:var(--green);">Phase 2<br><span class="dim" style="font-size:13px;">NFC Bind<br><span class="green">0x81 &rarr; RF</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 3<br><span class="dim" style="font-size:13px;">Echo-Ack<br>Response</span></div>
+      <div class="chain-step active" style="border-color:var(--red);">Phase 3<br><span class="dim" style="font-size:13px;">RF Echo-Ack<br><span class="red">51ms window</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 4<br><span class="dim" style="font-size:13px;">RF<br>Commission</span></div>
+      <div class="chain-step active" style="border-color:var(--red);">Phase 4<br><span class="dim" style="font-size:13px;">RF Commission<br><span class="red">0x93&rarr;0x94</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active">Phase 5<br><span class="dim" style="font-size:13px;">Content<br>Push</span></div>
+      <div class="chain-step active" style="border-color:var(--red);">Phase 5<br><span class="dim" style="font-size:13px;">RF Content<br><span class="red">0x61 push</span></span></div>
+    </div>
+
+    <div style="display:flex;gap:16px;justify-content:center;margin:8px 0 4px;">
+      <span style="font-size:14px;color:var(--green);">&FilledSmallSquare; NFC phases (phone / Flipper)</span>
+      <span style="font-size:14px;color:var(--red);">&FilledSmallSquare; RF phases (rogue AP / SDR)</span>
     </div>
 
     <div class="two-col" style="max-width:900px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">THE CRITICAL INSIGHT</div>
-        <p style="font-size:18px;line-height:1.6;color:var(--text);">
-          An unprovisioned tag ignores ctrl=0x93 entirely. Phase 1 sets a readiness flag
-          at SRAM 0x8432d0 that gates the commission handler. Without it, the tag never replies.
+        <p style="font-size:17px;line-height:1.6;color:var(--text);">
+          An unprovisioned tag ignores ctrl&nbsp;0x93 entirely. Phase&nbsp;1 sets a readiness flag
+          at SRAM&nbsp;0x8432d0 that gates the commission handler.
+          Without it, the tag never enters the RF protocol.
         </p>
       </div>
       <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">ATTACK SURFACE</div>
-        <p style="font-size:18px;line-height:1.6;color:var(--text);">
-          NFC: no authentication &mdash; CRC-16 only, no MAC/HMAC.
-          RF: AES-128-ECB optional, default key 0xFF &times; 16.
-          Firmware: no signature verification.
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">WHY THIS WORKS</div>
+        <p style="font-size:17px;line-height:1.6;color:var(--text);">
+          NFC: AES-128 auth with <strong class="red">default key 0xFF&times;16</strong> on every tag &mdash;
+          handshake completes, full command set unlocked.
+          RF: encryption optional &amp; <strong class="red">off by default</strong>.
+          Firmware: <strong class="red">no signature verification</strong> on OTA.
         </p>
       </div>
     </div>
