@@ -1009,9 +1009,7 @@
     <div class="slide-title">NFC-Initiated Attack Chain</div>
 
     <div class="chain">
-      <div class="chain-step active" style="border-color:var(--green);">Phase 0<br><span class="dim" style="font-size:13px;">NFC Gate<br><span class="green">AES 0xFF&times;16</span></span></div>
-      <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active" style="border-color:var(--green);">Phase 1<br><span class="dim" style="font-size:13px;">NFC Provision<br><span class="green">TLV 0x11</span></span></div>
+      <div class="chain-step active" style="border-color:var(--green);">Phase 1<br><span class="dim" style="font-size:13px;">NFC Gate<br><span class="green">AES 0xFF&times;16</span></span></div>
       <div class="chain-arrow">&rarr;</div>
       <div class="chain-step active" style="border-color:var(--green);">Phase 2<br><span class="dim" style="font-size:13px;">NFC Bind<br><span class="green">0x81 &rarr; RF</span></span></div>
       <div class="chain-arrow">&rarr;</div>
@@ -1031,9 +1029,8 @@
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">THE CRITICAL INSIGHT</div>
         <p style="font-size:17px;line-height:1.6;color:var(--text);">
-          An unprovisioned tag ignores ctrl&nbsp;0x93 entirely. Phase&nbsp;1 sets a readiness flag
-          at SRAM&nbsp;0x8432d0 that gates the commission handler.
-          Without it, the tag never enters the RF protocol.
+          NFC bind (0x81) fires the tag&rsquo;s RF uplink burst directly &mdash; no provisioning step needed.
+          The handshake is the <em>only</em> gate, and the default key opens it on every tag we tested.
         </p>
       </div>
       <div class="card card-red">
