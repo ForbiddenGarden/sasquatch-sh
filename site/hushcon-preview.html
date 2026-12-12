@@ -345,7 +345,7 @@
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-amber" style="min-width:40px;text-align:center;">3</span>
         <span style="font-size:24px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
-        <span style="font-size:20px;color:var(--muted);">&mdash; Docker Hub, architecture, decompilation, AP teardown, C2 kill chain</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; Docker Hub, GitHub OSINT, templater, decompilation, AP teardown, C2, SPI/OTA</span>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-red" style="min-width:40px;text-align:center;">4</span>
@@ -552,22 +552,25 @@
     <div class="eyebrow">Recon</div>
     <div class="slide-title">Down the Rabbit Hole</div>
 
-    <p class="mission">
-      FCC filings are public. The AP product manual contained a full system architecture
-      diagram naming every backend component &mdash; the Rosetta Stone for the rest of the research.
-    </p>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;width:100%;align-items:start;">
 
-    <div class="two-col" style="align-items:start;">
-      <div>
-        <div class="shot-wrap" style="height:auto;max-height:280px;">
-          <img class="shot" src="images/hanshow-esl-system-diagram.png" alt="Hanshow ESL system architecture diagram from AP product manual">
+      <!-- LEFT: arch diagram -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <p class="mission" style="margin-bottom:0;font-size:20px;">
+          FCC filings are public. The AP product manual contained a full system architecture
+          diagram naming every backend component &mdash; the Rosetta Stone for the rest of the research.
+        </p>
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/hanshow-esl-system-diagram.png" alt="Hanshow ESL system architecture diagram" style="object-fit:contain;max-height:50vh;">
         </div>
-        <div class="shot-cap">Figure 1-5 from HS-C09978 Product Manual v1.0.0</div>
+        <div class="shot-cap">Figure 1-1 &mdash; Hanshow ESL System Architecture (from product manual)</div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:14px;">
+
+      <!-- RIGHT: what FCC revealed + component names -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
         <div class="card card-green">
-          <div style="font-size:19px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">WHAT THE FILINGS REVEALED</div>
-          <ul style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">WHAT THE FILINGS REVEALED</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
             <li>&gt; Internal &amp; external hardware photos</li>
             <li>&gt; PCB layouts with chip markings</li>
             <li>&gt; <strong class="green">System architecture diagrams</strong></li>
@@ -576,16 +579,22 @@
           </ul>
         </div>
         <div class="card">
-          <div style="font-size:19px;letter-spacing:0.15em;color:var(--muted);margin-bottom:6px;">INTERNAL NAMES DISCOVERED</div>
-          <dl class="kv" style="font-size:18px;">
-            <dt>ESL-Working</dt><dd>Tag management &mdash; AP comms, RF commands</dd>
-            <dt>ShopWeb</dt><dd>Web UI &mdash; labels, templates, inventory</dd>
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:6px;">EVERY NAME = A SEARCH TERM</div>
+          <dl class="kv" style="font-size:17px;">
+            <dt>ESL-Working</dt><dd>Tag management daemon (AP &harr; server)</dd>
+            <dt>ShopWeb</dt><dd>Web management UI</dd>
             <dt>PriSmart</dt><dd>Smart retail API platform</dd>
+            <dt>elinker</dt><dd>AP-side relay daemon</dd>
             <dt>HS-C09959</dt><dd>ESL controller &mdash; 4 &times; CC2640 radios</dd>
-            <dt>HS-C09978</dt><dd>USB dongle for Aruba/Extreme APs</dd>
           </dl>
+          <div class="divider" style="margin:6px 0;"></div>
+          <p style="font-size:17px;color:var(--text);line-height:1.4;">
+            Each name from this diagram led to a Docker Hub image,
+            a GitHub repo, or a decompiled JAR.
+          </p>
         </div>
       </div>
+
     </div>
   </div>
 
@@ -637,47 +646,128 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE: SYSTEM ARCHITECTURE
+       SLIDE: SPICY GITHUB GOOP
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s7b">
-    <div class="eyebrow">The Rosetta Stone</div>
-    <div class="slide-title">System Architecture</div>
+    <div class="eyebrow">OSINT</div>
+    <div class="slide-title">Spicy GitHub Goop</div>
 
-    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:28px;width:100%;align-items:center;">
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;width:100%;align-items:start;">
 
-      <!-- LEFT: full-size architecture diagram -->
-      <div>
+      <!-- LEFT: screenshots from SensingDocs -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
         <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/hanshow-esl-system-diagram.png" alt="Hanshow ESL system architecture diagram from AP product manual" style="object-fit:contain;max-height:65vh;">
+          <img class="shot" src="images/sensingdocs-github-toc.jpg" alt="SensingDocs GitHub repo — ElectronicPriceTag integration guide" style="object-fit:contain;max-height:38vh;">
         </div>
-        <div class="shot-cap" style="margin-top:8px;">Figure 1-5 from HS-C09978 Product Manual v1.0.0</div>
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/sensingdocs-creds-templater.jpg" alt="SensingDocs page — leaked credentials and ESL Templater UI" style="object-fit:contain;max-height:38vh;">
+        </div>
       </div>
 
-      <!-- RIGHT: what the diagram told us -->
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <p class="mission" style="margin-bottom:0;">
-          The AP product manual &mdash; found in FCC filings &mdash; contained this architecture
-          diagram naming every backend component. It became the Rosetta Stone for the
-          rest of the research.
+      <!-- RIGHT: what we found -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <p class="mission" style="margin-bottom:0;font-size:20px;">
+          A third-party integrator&rsquo;s public GitHub repo contained a complete
+          ESL deployment guide &mdash; with live credentials, server IPs,
+          and the ESL Templater workflow.
         </p>
-        <div class="card card-green">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">WHAT THE DIAGRAM REVEALS</div>
-          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
-            <li>&gt; <strong class="green">ESL-Working</strong> &mdash; tag management daemon (AP &harr; server)</li>
-            <li>&gt; <strong class="green">ShopWeb</strong> &mdash; web management UI</li>
-            <li>&gt; <strong class="green">PriSmart</strong> &mdash; retail API platform</li>
-            <li>&gt; <strong class="green">elinker</strong> &mdash; AP-side relay daemon</li>
-            <li>&gt; AP &rarr; CC2640 RF chain &rarr; 2.4 GHz ESL tags</li>
-            <li>&gt; Server &rarr; MySQL &rarr; FTP image store</li>
+        <div class="card card-red">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">WHAT WAS IN THE REPO</div>
+          <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
+            <li>&gt; <strong class="red">Backend server IP + port</strong> &mdash; <code>139.196.240.230:8090</code></li>
+            <li>&gt; <strong class="red">Admin creds</strong> &mdash; <code>hanshow-admin / 000000</code></li>
+            <li>&gt; <strong class="red">Template editor creds</strong> &mdash; email + password in plaintext</li>
+            <li>&gt; <strong class="red">Windows RDP credentials</strong> for the deployment server</li>
+            <li>&gt; <code>template.hanshowcloud.com</code> project URLs</li>
+            <li>&gt; <code>eslworking-2.5.x</code> &amp; <code>3.0.x</code> file paths</li>
           </ul>
         </div>
         <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">EVERY NAME = A SEARCH TERM</div>
-          <p style="font-size:18px;line-height:1.5;color:var(--text);">
-            Each component name from this diagram led to a Docker Hub image,
-            a GitHub repo, or a decompiled JAR. The vendor documented their
-            own attack surface.
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">ESL TEMPLATER</div>
+          <p style="font-size:17px;line-height:1.5;color:var(--text);">
+            Hanshow&rsquo;s cloud-hosted template editor for designing ESL label layouts.
+            Templates are <strong class="amber">JSON + image assets</strong>, pushed to tags via
+            the eslworking daemon. The repo documented the full workflow:
+            create &rarr; bind fields &rarr; compress &rarr; deploy.
           </p>
+        </div>
+        <div class="card card-green">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">ALSO IN THE REPO</div>
+          <ul style="list-style:none;font-size:17px;line-height:1.6;color:var(--text);">
+            <li>&gt; PriSmart API v1.3.2 manual (<code>HS-PRISMART-V132005</code>)</li>
+            <li>&gt; 43 screenshots of admin UIs, firmware pages, binding flows</li>
+            <li>&gt; WeChat mini-program integration with tag data</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE: ESL TEMPLATER
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s7c">
+    <div class="eyebrow">The Display Pipeline</div>
+    <div class="slide-title">ESL Templater</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;align-items:start;">
+
+      <!-- LEFT: how templating works -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <p class="mission" style="margin-bottom:0;font-size:20px;">
+          Every price tag runs a <strong class="green">template</strong> &mdash; a JSON layout
+          bound to product data fields. The template defines what the tag displays,
+          and the server renders it into a bitmap for OTA push.
+        </p>
+        <div class="card card-green">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE TEMPLATE PIPELINE</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; <strong class="green">Design</strong> in <code>template.hanshowcloud.com</code> (cloud editor)</li>
+            <li>&gt; <strong class="green">Bind fields</strong> &mdash; SKU name, price, barcode, category</li>
+            <li>&gt; <strong class="green">Export</strong> &rarr; JSON + image assets in a ZIP</li>
+            <li>&gt; <strong class="green">Deploy</strong> to <code>eslworking/users_res/templates/</code></li>
+            <li>&gt; <strong class="green">Render</strong> &rarr; server composites product data into bitmap</li>
+            <li>&gt; <strong class="green">Push</strong> &rarr; GZIP &rarr; TLV &rarr; 0x61 fragments &rarr; e-paper refresh</li>
+          </ul>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">TEMPLATE SIZES (FROM FIRMWARE TABLE)</div>
+          <dl class="kv" style="font-size:17px;">
+            <dt>1.54&rdquo;</dt><dd>152 &times; 152 &mdash; Nebular-154 BWR</dd>
+            <dt>2.13&rdquo;</dt><dd>212 &times; 104 &mdash; Nebular-213 BWRY</dd>
+            <dt>2.66&rdquo;</dt><dd>296 &times; 152 &mdash; Pro-266Q-N BWRY</dd>
+            <dt>4.20&rdquo;</dt><dd>400 &times; 300 &mdash; Nebular-420 BWRY</dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- RIGHT: attack implications -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card-red">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">WHAT THIS MEANS FOR AN ATTACKER</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; Templates are <strong class="red">not signed</strong> &mdash; drop a JSON, change the display</li>
+            <li>&gt; Server renders <strong class="red">any bitmap</strong> &mdash; not just price data</li>
+            <li>&gt; API pushes templates with <strong class="red">zero auth</strong></li>
+            <li>&gt; We bypassed the template entirely &mdash; raw PNG &rarr; BWRY encoder &rarr; OTA</li>
+          </ul>
+          <div class="divider" style="margin:6px 0;"></div>
+          <p style="font-size:17px;color:var(--text);line-height:1.4;">
+            Our attack chain skips the template layer completely.
+            We encode arbitrary images directly into the wire format
+            and push them over RF &mdash; no server needed.
+          </p>
+        </div>
+        <div class="card">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:6px;">OUR BWRY ENCODER</div>
+          <dl class="kv" style="font-size:17px;">
+            <dt>Input</dt><dd>Any PNG (resized to tag resolution)</dd>
+            <dt>Quantize</dt><dd>Floyd-Steinberg dithering to BWRY palette</dd>
+            <dt>Pack</dt><dd>2bpp bitplanes (black, white, red, yellow)</dd>
+            <dt>Compress</dt><dd>GZIP &rarr; TLV sub-records &rarr; 0x61 fragments</dd>
+            <dt>Deliver</dt><dd>RF content push &mdash; tag renders immediately</dd>
+          </dl>
         </div>
       </div>
 
@@ -887,6 +977,76 @@
             <span class="pill pill-red" style="font-size:16px;">Shell injection via unquoted <code>$filename</code></span>
             <span class="pill pill-amber" style="font-size:16px;">Our unit: aldi-sued-prd.hanshowcloud.net</span>
           </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE: SPI & FIRMWARE OTA
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s11c">
+    <div class="eyebrow">The Last Mile</div>
+    <div class="slide-title">SPI Protocol &amp; Firmware OTA</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;align-items:start;">
+
+      <!-- LEFT: SPI protocol -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card-green">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">SPI WIRE PROTOCOL (elinker &harr; CC2640)</div>
+          <p style="font-size:17px;line-height:1.4;color:var(--text);margin-bottom:8px;">
+            517-byte frames over <code>spidev0.0&ndash;0.3</code>. Two-phase exchange
+            with GPIO edge IRQs for ready signaling.
+          </p>
+          <dl class="kv" style="font-size:17px;">
+            <dt>Frame</dt><dd><code>sn + flags_len + payload + crc16</code></dd>
+            <dt>Phase 1</dt><dd>Host TX &rarr; CC2640 RX (command)</dd>
+            <dt>Phase 2</dt><dd>CC2640 TX &rarr; Host RX (response)</dd>
+            <dt>CRC</dt><dd>CRC-16 on payload</dd>
+            <dt>GPIO</dt><dd>4 edge IRQs (one per radio chain)</dd>
+          </dl>
+          <div class="divider" style="margin:6px 0;"></div>
+          <dl class="kv" style="font-size:17px;">
+            <dt><code>0x1048</code></dt><dd>Heartbeat config &rarr; <code>0x10F0</code> ACK</dd>
+            <dt><code>0x1041</code></dt><dd>Task push (SetWakeup / NormalGroup)</dd>
+            <dt><code>0x1020</code></dt><dd>CC2640 delivers tag uplink data</dd>
+            <dt><code>0x10A3</code></dt><dd>RF driver command &rarr; <code>0x10F0</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- RIGHT: OTA + dual bank -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card-red">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">DUAL-BANK OTA &mdash; NO SIGNATURE VERIFICATION</div>
+          <p style="font-size:17px;line-height:1.4;color:var(--text);margin-bottom:8px;">
+            Tags use A/B bank firmware layout. The bootloader at <code>0x8000</code>
+            swaps between Bank A (<code>0xD000</code>) and Bank B (<code>0x40000</code>)
+            using a flag in the last flash sector.
+          </p>
+          <dl class="kv" style="font-size:17px;">
+            <dt>Trigger</dt><dd>NFC drive code <code>0x66</code> &rarr; GPIO wake &rarr; download FSM</dd>
+            <dt>Protocol</dt><dd>50-state FSM, self-chaining access codes</dd>
+            <dt>Signing</dt><dd><strong class="red">None</strong> &mdash; any binary accepted</dd>
+            <dt>Bank select</dt><dd>CC2640-side, server is bank-unaware</dd>
+          </dl>
+          <div class="divider" style="margin:6px 0;"></div>
+          <p style="font-size:17px;color:var(--text);line-height:1.4;">
+            Confirmed via two different firmware versions found on 970Q tags
+            proving the A/B mechanism works. <strong class="red">Arbitrary code execution</strong>
+            on any tag in radio range.
+          </p>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">WHAT WE BUILT</div>
+          <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
+            <li>&gt; <code>hanshowned-daemon</code> &mdash; Python SPI driver on the AP</li>
+            <li>&gt; Direct CC2640 control: heartbeat, task push, drain</li>
+            <li>&gt; GPIO reset/enable per radio chain</li>
+            <li>&gt; Full RF pipeline: wakeup &rarr; commission &rarr; content push</li>
+          </ul>
         </div>
       </div>
 
