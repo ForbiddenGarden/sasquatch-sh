@@ -1821,62 +1821,49 @@
     <div class="slide-title">Pwning the Infrastructure</div>
 
     <p class="mission">
-      Every finding chains together. The Docker Hub images gave us the topology,
-      the creds, and the attack surface &mdash; here&rsquo;s how they compose into
-      full infrastructure compromise.
+      Every finding chains together &mdash; three paths to full compromise,
+      all starting from public Docker images.
     </p>
 
     <div class="three-col">
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 1: TAG FLEET VIA API</div>
         <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> Docker Hub &rarr; pull stack images</li>
-          <li><strong class="amber">2.</strong> Extract <code>nginx-hanshow</code> config &rarr; real upstreams + customer vhosts</li>
-          <li><strong class="amber">3.</strong> ShopWeb: <code>admin/admin</code> &rarr; full management UI</li>
-          <li><strong class="amber">4.</strong> XML-RPC API &rarr; <strong class="red">zero auth</strong>, push images/firmware to any tag</li>
+          <li><strong class="amber">1.</strong> ShopWeb <code>admin/admin</code> &rarr; management UI</li>
+          <li><strong class="amber">2.</strong> XML-RPC API &rarr; <strong class="red">zero auth</strong></li>
+          <li><strong class="amber">3.</strong> Push images/firmware to any tag</li>
         </ol>
         <div class="divider"></div>
         <p style="font-size:18px;color:var(--red);line-height:1.4;">
-          <strong>Impact:</strong> Mass price manipulation, arbitrary display content
-          across the entire fleet &mdash; no RF, no physical access.
+          Mass price manipulation &mdash; no RF, no physical access.
         </p>
       </div>
 
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 2: AP FLEET COMPROMISE</div>
         <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> <code>root/hanshow-imx6</code> &mdash; same on every AP</li>
-          <li><strong class="amber">2.</strong> Confirmed across <strong class="red">8+ named production tenants</strong></li>
-          <li><strong class="amber">3.</strong> SSH &rarr; own elinker &rarr; own all 4 CC2640 radios</li>
-          <li><strong class="amber">4.</strong> Inject RF commands, exfil uplinks, pivot to tags</li>
+          <li><strong class="amber">1.</strong> <code>root/hanshow-imx6</code> &mdash; <strong class="red">8+ tenants</strong></li>
+          <li><strong class="amber">2.</strong> SSH &rarr; own elinker &rarr; own all 4 radios</li>
+          <li><strong class="amber">3.</strong> Inject RF, exfil uplinks, pivot to tags</li>
         </ol>
         <div class="divider"></div>
         <p style="font-size:18px;color:var(--red);line-height:1.4;">
-          <strong>Impact:</strong> Full RF infrastructure takeover. MITM every
-          tag&harr;server conversation. Lateral movement across tenants.
+          Full RF takeover. MITM every tag&harr;server conversation.
         </p>
       </div>
 
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 3: SUPPLY CHAIN</div>
         <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> Path traversal in firmware upload endpoint</li>
-          <li><strong class="amber">2.</strong> No signature verification on OTA packages</li>
-          <li><strong class="amber">3.</strong> Push malicious <code>rf.bin</code> to any radio</li>
-          <li><strong class="amber">4.</strong> <code>elinker</code> silently reflashes on next boot</li>
+          <li><strong class="amber">1.</strong> Path traversal + no OTA signature check</li>
+          <li><strong class="amber">2.</strong> Push malicious <code>rf.bin</code> to any radio</li>
+          <li><strong class="amber">3.</strong> <code>elinker</code> silently reflashes on boot</li>
         </ol>
         <div class="divider"></div>
         <p style="font-size:18px;color:var(--red);line-height:1.4;">
-          <strong>Impact:</strong> Persistent backdoor via unsigned firmware.
-          Survives factory reset. Propagates through normal update flow.
+          Persistent backdoor. Survives factory reset.
         </p>
       </div>
-    </div>
-
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;">
-      <span class="pill pill-red">All three chains start from public Docker images</span>
-      <span class="pill pill-red">SSL off by default &mdash; OpenSSL 1.0.2d (2015)</span>
-      <span class="pill pill-amber">nginx-hanshow config leaked real customer vhost</span>
     </div>
   </div>
 
@@ -1904,32 +1891,29 @@
 
     <div class="two-col" style="align-items:start;">
       <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">PHYSICAL PROXIMITY</div>
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">PROXIMITY (NFC / RF)</div>
         <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
-          <li>&gt; Arbitrary price/content on any ESL within NFC range</li>
-          <li>&gt; Commission tags to attacker-controlled AP</li>
-          <li>&gt; Flash custom firmware via RF &mdash; persistent compromise</li>
-          <li>&gt; No per-tag auth &mdash; default key on all 8 tested tags</li>
+          <li>&gt; Arbitrary content on any ESL in range</li>
+          <li>&gt; Commission tags to a rogue AP</li>
+          <li>&gt; Flash custom firmware &mdash; persistent</li>
         </ul>
       </div>
       <div class="card card-amber">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">NETWORK</div>
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">NETWORK (API / SERVER)</div>
         <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
-          <li>&gt; Unauth API &rarr; push content to any connected label</li>
-          <li>&gt; Path traversal &rarr; arbitrary file write as root</li>
-          <li>&gt; Firmware push &rarr; persistent supply-chain compromise</li>
-          <li>&gt; All credentials hardcoded/default across deployments</li>
+          <li>&gt; Unauth API &rarr; push to any label</li>
+          <li>&gt; Path traversal &rarr; file write as root</li>
+          <li>&gt; Default creds across all deployments</li>
         </ul>
       </div>
     </div>
 
     <div class="card card-amber" style="margin-top:12px;">
       <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">THEY KNOW</div>
-      <p style="font-size:19px;color:var(--text);line-height:1.6;">
-        Hanshow&rsquo;s March 2025 IPO prospectus lists R&amp;D project #8 &mdash; &ldquo;5th-gen ESL
-        communication system&rdquo; (&#165;26M budget) &mdash; with <strong class="amber">&ldquo;security
-        and NFC enhancement&rdquo;</strong> as explicit development targets.
-        The vulnerabilities in this talk exist in the <em>current</em> production generation.
+      <p style="font-size:19px;color:var(--text);line-height:1.5;">
+        Hanshow&rsquo;s March 2025 IPO prospectus budgets &#165;26M for a &ldquo;5th-gen ESL
+        communication system&rdquo; with <strong class="amber">&ldquo;security and NFC enhancement&rdquo;</strong>
+        as explicit targets &mdash; these vulns are in the <em>current</em> production generation.
       </p>
     </div>
   </div>
