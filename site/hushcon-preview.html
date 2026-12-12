@@ -593,28 +593,28 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 8: DOCKER HUB JACKPOT (trimmed to 3 cards)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7" style="padding:30px 48px;">
+  <div class="slide" id="s7" style="padding:20px 24px;">
     <div class="eyebrow">Recon</div>
     <div class="slide-title">The Docker Hub Jackpot</div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:1200px;align-items:start;">
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;width:100%;align-items:start;">
 
-      <!-- LEFT: screenshots -->
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <p class="mission" style="margin-bottom:4px;">
-          The vendor&rsquo;s full middleware stack &mdash; unauthenticated,
-          actively maintained, sitting in a public Docker Hub repository.
-        </p>
-        <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories">
+      <!-- LEFT: screenshots, edge-to-edge -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="shot-wrap" style="height:auto;border-radius:4px;">
+          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories" style="width:100%;max-height:42vh;object-fit:contain;">
         </div>
-        <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb dashboard running locally">
+        <div class="shot-wrap" style="height:auto;border-radius:4px;">
+          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb dashboard running locally" style="width:100%;max-height:42vh;object-fit:contain;">
         </div>
       </div>
 
-      <!-- RIGHT: findings -->
+      <!-- RIGHT: mission text + findings -->
       <div style="display:flex;flex-direction:column;gap:12px;">
+        <p class="mission" style="margin-bottom:0;font-size:20px;">
+          The vendor&rsquo;s full middleware stack &mdash; unauthenticated,
+          actively maintained, sitting in a public Docker Hub repository.
+        </p>
         <div class="card card-amber">
           <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
           <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
