@@ -346,7 +346,7 @@
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-amber" style="min-width:40px;text-align:center;">3</span>
         <span style="font-size:24px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
-        <span style="font-size:20px;color:var(--muted);">&mdash; Docker Hub, decompilation, AP teardown, protocol RE</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; Docker Hub, architecture, decompilation, AP teardown, C2 kill chain</span>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-red" style="min-width:40px;text-align:center;">4</span>
@@ -593,46 +593,95 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 8: DOCKER HUB JACKPOT (trimmed to 3 cards)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7">
+  <div class="slide" id="s7" style="padding:30px 48px;">
     <div class="eyebrow">Recon</div>
     <div class="slide-title">The Docker Hub Jackpot</div>
 
-    <p class="mission">
-      Now that we had the internal platform names, further OSINT led to a discovery
-      on Docker Hub: the vendor&rsquo;s full middleware stack &mdash; unauthenticated,
-      actively maintained, sitting in a public repository.
-    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:1200px;align-items:start;">
 
-    <div class="three-col" style="max-width:1100px;">
-      <div class="card card-amber">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
-        <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
+      <!-- LEFT: screenshots -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <p class="mission" style="margin-bottom:4px;">
+          The vendor&rsquo;s full middleware stack &mdash; unauthenticated,
+          actively maintained, sitting in a public Docker Hub repository.
+        </p>
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories">
+        </div>
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb dashboard running locally">
+        </div>
       </div>
-      <div class="card card-amber">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
-        <p style="font-size:19px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
+
+      <!-- RIGHT: findings -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span class="pill pill-red">8 repos spanning ~7 years</span>
+          <span class="pill pill-amber">Last updated 6 months ago</span>
+          <span class="pill pill-green">Actively maintained</span>
+        </div>
       </div>
-      <div class="card card-amber">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
-        <p style="font-size:19px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
-      </div>
+
     </div>
+  </div>
 
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;max-width:1100px;margin-left:auto;margin-right:auto;">
-      <div class="shot-wrap" style="flex:1;min-width:280px;max-width:440px;">
-        <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories including hanshowstack, hanshowshopweb, mybackend">
-        <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:4px;">Docker Hub &mdash; 8 public repos, 205+ pulls</div>
-      </div>
-      <div class="shot-wrap" style="flex:1;min-width:280px;max-width:440px;">
-        <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb dashboard running locally — Store Data Report with ESL, Goods, and System Status panels">
-        <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:4px;">ShopWeb dashboard &mdash; running locally from the pulled image</div>
-      </div>
-    </div>
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE: SYSTEM ARCHITECTURE
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s7b" style="padding:30px 48px;">
+    <div class="eyebrow">The Rosetta Stone</div>
+    <div class="slide-title">System Architecture</div>
 
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-      <span class="pill pill-red">8 repos spanning ~7 years</span>
-      <span class="pill pill-amber">Last updated 6 months ago</span>
-      <span class="pill pill-green">Not legacy &mdash; actively maintained</span>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:28px;width:100%;max-width:1200px;align-items:center;">
+
+      <!-- LEFT: full-size architecture diagram -->
+      <div>
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/hanshow-system-arch.jpg" alt="Hanshow ESL system architecture diagram from AP product manual" style="object-fit:contain;max-height:65vh;">
+        </div>
+        <div class="shot-cap" style="margin-top:8px;">Figure 1-5 from HS-C09978 Product Manual v1.0.0</div>
+      </div>
+
+      <!-- RIGHT: what the diagram told us -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <p class="mission" style="margin-bottom:0;">
+          The AP product manual &mdash; found in FCC filings &mdash; contained this architecture
+          diagram naming every backend component. It became the Rosetta Stone for the
+          rest of the research.
+        </p>
+        <div class="card card-green">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">WHAT THE DIAGRAM REVEALS</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; <strong class="green">ESL-Working</strong> &mdash; tag management daemon (AP &harr; server)</li>
+            <li>&gt; <strong class="green">ShopWeb</strong> &mdash; web management UI</li>
+            <li>&gt; <strong class="green">PriSmart</strong> &mdash; retail API platform</li>
+            <li>&gt; <strong class="green">elinker</strong> &mdash; AP-side relay daemon</li>
+            <li>&gt; AP &rarr; CC2640 RF chain &rarr; 2.4 GHz ESL tags</li>
+            <li>&gt; Server &rarr; MySQL &rarr; FTP image store</li>
+          </ul>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">EVERY NAME = A SEARCH TERM</div>
+          <p style="font-size:18px;line-height:1.5;color:var(--text);">
+            Each component name from this diagram led to a Docker Hub image,
+            a GitHub repo, or a decompiled JAR. The vendor documented their
+            own attack surface.
+          </p>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -678,99 +727,167 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 11: THE AP — HS-C09959 / ELINKER
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s11" style="padding:24px 40px;">
-    <div class="eyebrow" style="text-align:left;width:100%;">Reverse Engineering</div>
-    <div class="slide-title" style="text-align:left;width:100%;margin-bottom:10px;">Inside the HS-C09959</div>
+  <div class="slide" id="s11" style="padding:30px 48px;">
+    <div class="eyebrow">Reverse Engineering</div>
+    <div class="slide-title">Inside the HS-C09959</div>
 
-    <div style="display:grid;grid-template-columns:0.7fr 1fr 1fr;gap:14px;width:100%;max-width:1300px;align-items:start;">
+    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px;width:100%;max-width:1200px;align-items:start;">
 
       <!-- LEFT: stacked hardware photos -->
-      <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
         <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/ap-board-overview.jpg" alt="HS-C09959 PCB — board overview showing RF1-4 shields, i.MX6 SoC, 7-segment display, HS_C09959_V1_1_2 silkscreen">
+          <img class="shot" src="images/ap-board-overview.jpg" alt="HS-C09959 PCB board overview" style="object-fit:contain;max-height:38vh;">
         </div>
-        <div class="shot-cap">Board overview &mdash; HS_C09959_V1_1_2</div>
         <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/ap-rf1-detail.jpg" alt="RF1 module detail — CC2640 chip exposed under shield, JTAG debug pad bank (TMS/TEST/TCK/VDD/GND/RXD/TXD/NRST)">
+          <img class="shot" src="images/ap-rf1-detail.jpg" alt="RF1 module — CC2640 exposed, JTAG debug pads" style="object-fit:contain;max-height:38vh;">
         </div>
-        <div class="shot-cap">RF1 detail &mdash; CC2640 + debug pads</div>
       </div>
 
-      <!-- MIDDLE: hardware specs + elinker C2 -->
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="card" style="padding:12px 16px;">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--green);margin-bottom:4px;">HARDWARE</div>
-          <dl class="kv" style="font-size:16px;">
+      <!-- RIGHT: hardware specs + elinker C2 -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card-green" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">HARDWARE</div>
+          <dl class="kv" style="font-size:18px;">
             <dt>SoC</dt><dd>ARM Cortex-A7 (i.MX6)</dd>
             <dt>OS</dt><dd>Linux 4.1.15, BusyBox</dd>
             <dt>RF</dt><dd>4 &times; CC2640 radios over SPI</dd>
             <dt>Firmware</dt><dd><code>rf.bin</code> per radio via <code>rf-upgrade</code></dd>
             <dt>Root creds</dt><dd><code class="red" style="color:var(--red);">root / hanshow-imx6</code></dd>
           </dl>
-          <div class="divider" style="margin:4px 0;"></div>
-          <div style="font-size:16px;color:var(--text);line-height:1.3;">
+          <div class="divider" style="margin:6px 0;"></div>
+          <div style="font-size:18px;color:var(--text);line-height:1.4;">
             Same root password across <strong class="red">8+ production tenants</strong>.
           </div>
         </div>
-        <div class="card card-red" style="padding:12px 16px;">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:4px;">ELINKER &mdash; FULL REMOTE C2 AGENT</div>
-          <p style="font-size:16px;line-height:1.3;color:var(--text);margin-bottom:4px;">
+        <div class="card card-red" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">ELINKER &mdash; FULL REMOTE C2 AGENT</div>
+          <p style="font-size:17px;line-height:1.3;color:var(--text);margin-bottom:6px;">
             <code>/home/elinker/bin/elinker</code> &mdash; 364 KB ARM ELF.
             Server sends <code>payload_id</code>, elinker executes <strong class="red">as root</strong>:
           </p>
-          <dl class="kv" style="font-size:15px;">
-            <dt><code class="red">0x5c</code></dt><dd><strong class="red">AP firmware upgrade</strong> &mdash; wget, flash NAND</dd>
-            <dt><code class="red">0x7a</code></dt><dd><strong class="red">AP control</strong> &mdash; reboot, reset, reconfig</dd>
-            <dt><code>0x75</code></dt><dd>Bluetooth &mdash; enable, password, reboot</dd>
-            <dt><code>0x08</code></dt><dd>HEATP &mdash; push content/firmware to tags</dd>
+          <dl class="kv" style="font-size:17px;">
+            <dt><code class="red">0x5c</code></dt><dd><strong class="red">AP firmware upgrade</strong> &mdash; wget from server URL, flash NAND</dd>
+            <dt><code class="red">0x7a</code></dt><dd><strong class="red">AP control</strong> &mdash; reboot, factory reset, reconfig network</dd>
+            <dt><code>0x75</code></dt><dd>Bluetooth &mdash; enable, set password, reboot</dd>
+            <dt><code>0x08</code></dt><dd>HEATP task &mdash; push content/firmware to all tags</dd>
             <dt><code>0x48</code></dt><dd>RF spectrum scan</dd>
             <dt><code>0x52</code></dt><dd>AP geolocation</dd>
             <dt><code>0x3e</code></dt><dd>Tag binding (association ACK)</dd>
           </dl>
-          <div class="divider" style="margin:4px 0;"></div>
-          <p style="font-size:16px;color:var(--text);line-height:1.2;">
-            12 payload types. SSL <strong class="amber">opt-in, off by default</strong>.
+          <div class="divider" style="margin:6px 0;"></div>
+          <p style="font-size:17px;color:var(--text);line-height:1.3;">
+            12 payload types total. SSL <strong class="amber">opt-in, off by default</strong>.
             OpenSSL 1.0.2d (<span class="red">2015-era</span>).
           </p>
         </div>
       </div>
 
-      <!-- RIGHT: China_Net + kill chain + also -->
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="card card-red" style="padding:12px 16px;">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:4px;">CHINA_NET &mdash; EMBEDDED C2</div>
-          <p style="font-size:16px;line-height:1.3;color:var(--text);margin-bottom:4px;">
-            Parallel command channel, <strong class="red">3 dedicated threads</strong>:
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE: ELINKER C2 — CHINA_NET + KILL CHAIN
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s11b" style="padding:30px 48px;">
+    <div class="eyebrow">The C2 Tunnel</div>
+    <div class="slide-title">Elinker &mdash; The Kill Chain</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:1200px;align-items:start;">
+
+      <!-- LEFT: China_Net + crypto material -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card card-red">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHINA_NET &mdash; EMBEDDED C2 SUBSYSTEM</div>
+          <p style="font-size:18px;line-height:1.5;color:var(--text);margin-bottom:8px;">
+            A <strong class="red">second, parallel command channel</strong> inside <code>elinker</code>,
+            separate from the eslworking TCP connection. <strong class="red">Three dedicated threads</strong>:
           </p>
-          <dl class="kv" style="font-size:15px;">
-            <dt>Discovery</dt><dd>Multicast <code class="red">238.0.0.8</code></dd>
-            <dt>Command</dt><dd><strong class="red">Decrypts inbound</strong> via <code>private_key.pem</code></dd>
-            <dt>reConfig</dt><dd>Remote AP reconfiguration</dd>
+          <dl class="kv" style="font-size:18px;">
+            <dt>Discovery</dt><dd>Joins multicast <code class="red">238.0.0.8</code> &rarr; receives <code>config_host</code></dd>
+            <dt>Status</dt><dd>HTTP POST to resolved host (<code>gwStatusReportURL</code>)</dd>
+            <dt>Command</dt><dd><strong class="red">Decrypts inbound commands</strong> via <code>private_key.pem</code></dd>
+            <dt>reConfig</dt><dd>Remote AP reconfiguration over the wire</dd>
           </dl>
-          <div class="divider" style="margin:4px 0;"></div>
-          <p style="font-size:15px;color:var(--text);line-height:1.2;">
-            Fallback: <code class="amber">hanshowcloud.net</code>.
-            NTP &rarr; <code class="red">ntp1.aliyun.com</code>.
+          <div class="divider" style="margin:8px 0;"></div>
+          <p style="font-size:17px;color:var(--text);line-height:1.4;">
+            Fallback: <code>wan_config_server_addr</code> (our unit &rarr; <code class="amber">hanshowcloud.net</code>).
+            LWM2M/CoAP IoT mgmt also embedded. NTP &rarr; <code class="red">ntp1.aliyun.com</code> / <code>Asia/Shanghai</code>.
           </p>
         </div>
-        <div class="card card-red" style="padding:12px 16px;">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:4px;">THE KILL CHAIN</div>
-          <ul style="list-style:none;font-size:16px;line-height:1.4;color:var(--text);">
-            <li>&gt; <code>0x7a</code> repoints <code>ew_ipaddr</code> &rarr; <strong class="red">hijack AP fleet</strong></li>
-            <li>&gt; <code>0x7a</code> rewrites <code>/etc/resolv.conf</code> &rarr; <strong class="red">DNS poisoning</strong></li>
-            <li>&gt; <code>0x5c</code> + <code>wget --no-check-certificate</code> &rarr; <strong class="red">full OS replace</strong></li>
-            <li>&gt; <code>firmwareupgrade.sh</code> flashes u-boot, kernel, rootfs, radio fw</li>
-            <li>&gt; <code>private_key.pem</code> + <code>rsa_public.key</code> <strong class="red">identical on every AP</strong></li>
-            <li>&gt; AP login = 1216B plaintext, <strong class="red">zero auth</strong></li>
-          </ul>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">CRYPTO MATERIAL (SHARED ACROSS ALL APs)</div>
+          <dl class="kv" style="font-size:17px;">
+            <dt><code>private_key.pem</code></dt><dd>2048-bit RSA &mdash; <strong class="red">identical on every AP</strong></dd>
+            <dt><code>rsa_public.key</code></dt><dd>Firmware signature verification key &mdash; <strong class="red">identical</strong></dd>
+            <dt><code>ap.pem</code></dt><dd>X.509 cert, <code>CN=MAC address</code>, <code>OU=Hanshow</code></dd>
+            <dt><code>truststore.pem</code></dt><dd>CA trust bundle &mdash; ships on every AP</dd>
+          </dl>
         </div>
-        <div class="card card-amber" style="padding:10px 14px;">
-          <div style="font-size:16px;letter-spacing:0.15em;color:var(--amber);margin-bottom:3px;">ALSO</div>
-          <ul style="list-style:none;font-size:15px;line-height:1.3;color:var(--text);">
-            <li>&gt; Silent radio fw revert on boot failure</li>
-            <li>&gt; <code>firmwareupgrade.sh</code>: <strong class="red">shell injection</strong> via <code>$filename</code></li>
-            <li>&gt; Our unit: <strong class="amber">aldi-sued-prd.hanshowcloud.net</strong></li>
-          </ul>
+      </div>
+
+      <!-- RIGHT: kill chain diagram -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card card-red" style="padding:18px 22px;">
+          <div style="font-size:20px;letter-spacing:0.15em;color:var(--red);margin-bottom:12px;text-align:center;">THE KILL CHAIN</div>
+
+          <!-- Step-by-step flow diagram -->
+          <div style="display:flex;flex-direction:column;gap:6px;">
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill pill-red" style="min-width:28px;text-align:center;padding:4px 8px;font-size:16px;">1</span>
+              <div style="flex:1;background:rgba(229,83,75,0.08);border:1px solid rgba(229,83,75,0.3);border-radius:4px;padding:8px 14px;">
+                <div style="font-size:17px;color:var(--red);font-weight:bold;">Compromise or impersonate eslworking server</div>
+                <div style="font-size:16px;color:var(--text);">fake_ap.py proven &mdash; plaintext 1216B login, <strong class="red">zero auth</strong></div>
+              </div>
+            </div>
+
+            <div style="text-align:center;color:var(--red);font-size:20px;">&darr;</div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill pill-red" style="min-width:28px;text-align:center;padding:4px 8px;font-size:16px;">2</span>
+              <div style="flex:1;background:rgba(229,83,75,0.08);border:1px solid rgba(229,83,75,0.3);border-radius:4px;padding:8px 14px;">
+                <div style="font-size:17px;color:var(--red);font-weight:bold;"><code>0x7a</code> &rarr; Repoint <code>ew_ipaddr</code></div>
+                <div style="font-size:16px;color:var(--text);">AP now talks to attacker &mdash; <strong class="red">hijack entire fleet</strong></div>
+              </div>
+            </div>
+
+            <div style="text-align:center;color:var(--red);font-size:20px;">&darr;</div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill pill-red" style="min-width:28px;text-align:center;padding:4px 8px;font-size:16px;">3</span>
+              <div style="flex:1;background:rgba(229,83,75,0.08);border:1px solid rgba(229,83,75,0.3);border-radius:4px;padding:8px 14px;">
+                <div style="font-size:17px;color:var(--red);font-weight:bold;"><code>0x7a</code> &rarr; Rewrite <code>/etc/resolv.conf</code></div>
+                <div style="font-size:16px;color:var(--text);">DNS poisoning &mdash; redirect all AP traffic</div>
+              </div>
+            </div>
+
+            <div style="text-align:center;color:var(--red);font-size:20px;">&darr;</div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill pill-red" style="min-width:28px;text-align:center;padding:4px 8px;font-size:16px;">4</span>
+              <div style="flex:1;background:rgba(229,83,75,0.08);border:1px solid rgba(229,83,75,0.3);border-radius:4px;padding:8px 14px;">
+                <div style="font-size:17px;color:var(--red);font-weight:bold;"><code>0x5c</code> &rarr; <code>wget --no-check-certificate</code></div>
+                <div style="font-size:16px;color:var(--text);">Download attacker firmware &mdash; no TLS verification</div>
+              </div>
+            </div>
+
+            <div style="text-align:center;color:var(--red);font-size:20px;">&darr;</div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill pill-red" style="min-width:28px;text-align:center;padding:4px 8px;font-size:16px;">5</span>
+              <div style="flex:1;background:rgba(229,83,75,0.12);border:1px solid rgba(229,83,75,0.5);border-radius:4px;padding:8px 14px;">
+                <div style="font-size:17px;color:var(--red);font-weight:bold;">firmwareupgrade.sh &rarr; Flash everything</div>
+                <div style="font-size:16px;color:var(--text);">u-boot + kernel + rootfs + radio fw &mdash; <strong class="red">full persistent rootkit</strong></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="divider" style="margin:10px 0;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <span class="pill pill-red" style="font-size:16px;">Shell injection via unquoted <code>$filename</code></span>
+            <span class="pill pill-amber" style="font-size:16px;">Our unit: aldi-sued-prd.hanshowcloud.net</span>
+          </div>
         </div>
       </div>
 
