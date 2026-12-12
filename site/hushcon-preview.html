@@ -41,7 +41,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 40px 64px;
+    padding: 20px 24px;
     opacity: 0;
     pointer-events: none;
     overflow-y: auto;
@@ -118,12 +118,12 @@
   .card-green { border-color: rgba(63,185,80,0.35); box-shadow: 0 0 15px rgba(63,185,80,0.08), inset 0 0 15px rgba(63,185,80,0.03); }
   .card-red   { border-color: rgba(229,83,75,0.4); box-shadow: 0 0 20px rgba(229,83,75,0.08), inset 0 0 15px rgba(229,83,75,0.03); }
 
-  .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1100px; }
-  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%; max-width: 1100px; }
+  .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%; }
 
   .divider { border: none; border-top: 1px solid rgba(205,217,205,0.08); width: 100%; margin: 18px 0; }
 
-  .bullet-list { list-style: none; width: 100%; max-width: 1000px; }
+  .bullet-list { list-style: none; width: 100%; }
   .bullet-list li {
     display: flex; gap: 14px;
     font-size: clamp(18px, 2.1vw, 23px);
@@ -148,7 +148,6 @@
     border-left: 3px solid var(--green-dim);
     padding-left: 18px;
     color: #a8c8a8;
-    max-width: 1000px;
     margin-bottom: 16px;
   }
 
@@ -206,7 +205,7 @@
   }
 
   .timeline {
-    list-style: none; width: 100%; max-width: 1000px;
+    list-style: none; width: 100%;
     border-left: 2px solid var(--green-dim);
     padding-left: 24px;
   }
@@ -250,7 +249,7 @@
   }
 
   @media (max-width: 720px) {
-    .slide { padding: 30px 20px; }
+    .slide { padding: 16px 12px; }
     .two-col, .three-col { grid-template-columns: 1fr; }
     .chain { gap: 4px; }
     .chain-step { min-width: 70px; font-size: 13px; padding: 6px 8px; }
@@ -273,7 +272,7 @@
     <div class="big-title" style="color:var(--amber);margin-bottom:6px;text-align:center;text-shadow:0 0 40px rgba(210,153,34,0.35);">
       Hanshowned
     </div>
-    <div class="muted" style="font-size:clamp(16px,1.8vw,21px);text-align:center;line-height:1.6;max-width:680px;margin-bottom:20px;">
+    <div class="muted" style="font-size:clamp(16px,1.8vw,21px);text-align:center;line-height:1.6;max-width:900px;margin-bottom:20px;">
       Reverse Engineering a Retail ESL Ecosystem from Shelf to PWN
     </div>
     <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center;">
@@ -293,7 +292,7 @@
     <div class="eyebrow">Who We Are</div>
     <div class="slide-title">The Team</div>
 
-    <div class="two-col" style="max-width:1100px;">
+    <div class="two-col">
       <div class="card card-green" style="text-align:center;">
         <div class="green" style="font-size:28px;font-weight:900;margin-bottom:8px;">Groktar</div>
         <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);text-align:left;">
@@ -318,7 +317,7 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:1100px;margin-top:16px;text-align:center;">
+    <div class="card" style="margin-top:16px;text-align:center;">
       <span style="font-size:20px;color:var(--text);">
         Firmware RE &amp; NFC analysis unlocked the RF protocol &mdash; <strong class="green">full-chain exploitation</strong> of a production ESL platform
       </span>
@@ -332,7 +331,7 @@
     <div class="eyebrow">Roadmap</div>
     <div class="slide-title">What We&rsquo;ll Cover</div>
 
-    <div style="display:flex;flex-direction:column;gap:14px;max-width:1000px;width:100%;">
+    <div style="display:flex;flex-direction:column;gap:14px;width:100%;">
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-green" style="min-width:40px;text-align:center;">1</span>
         <span style="font-size:24px;color:var(--green);font-weight:bold;">Live Demo</span>
@@ -373,7 +372,7 @@
     <div class="phase-label">Live Demo</div>
     <div class="slide-title">Shelf to PWN</div>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">DEMO 1 &mdash; NFC TRIGGERED</div>
         <ol style="list-style:none;font-size:18px;line-height:1.9;color:var(--text);">
@@ -396,7 +395,7 @@
       </div>
     </div>
 
-    <div class="two-col" style="max-width:1100px;margin-top:14px;align-items:start;">
+    <div class="two-col" style="margin-top:14px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">HANSHOWNED AP &mdash; WEB PORTAL</div>
         <ul style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);">
@@ -437,9 +436,9 @@
       his wife had &ldquo;acquired&rdquo; during a trip to the local grocery store.
     </div>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div style="display:flex;flex-direction:column;gap:14px;">
-        <div class="shot-wrap" style="max-width:420px;height:auto;">
+        <div class="shot-wrap" style="height:auto;">
           <img class="shot" src="images/an_innocent_photo.jpg" alt="The original photo — a Hanshow ESL price tag showing Coke Classic at $2.89 with BUY 2 GET 1 FREE promo" style="object-fit:contain;">
         </div>
         <div class="shot-cap">The photo that started it all</div>
@@ -472,7 +471,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 7: VENDOR OVERVIEW — HANSHOW
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s4" style="padding:30px 48px;">
+  <div class="slide" id="s4">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%;height:100%;align-items:center;">
 
       <!-- LEFT: meme + punchline -->
@@ -558,7 +557,7 @@
       diagram naming every backend component &mdash; the Rosetta Stone for the rest of the research.
     </p>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div>
         <div class="shot-wrap" style="height:auto;max-height:280px;">
           <img class="shot" src="images/hanshow-system-arch.jpg" alt="Hanshow ESL system architecture diagram from AP product manual">
@@ -593,7 +592,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 8: DOCKER HUB JACKPOT (trimmed to 3 cards)
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7" style="padding:20px 24px;">
+  <div class="slide" id="s7">
     <div class="eyebrow">Recon</div>
     <div class="slide-title">The Docker Hub Jackpot</div>
 
@@ -640,11 +639,11 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE: SYSTEM ARCHITECTURE
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7b" style="padding:30px 48px;">
+  <div class="slide" id="s7b">
     <div class="eyebrow">The Rosetta Stone</div>
     <div class="slide-title">System Architecture</div>
 
-    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:28px;width:100%;max-width:1200px;align-items:center;">
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:28px;width:100%;align-items:center;">
 
       <!-- LEFT: full-size architecture diagram -->
       <div>
@@ -698,7 +697,7 @@
       system actually works.
     </p>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT WE DECOMPILED</div>
         <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
@@ -727,11 +726,11 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE 11: THE AP — HS-C09959 / ELINKER
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s11" style="padding:30px 48px;">
+  <div class="slide" id="s11">
     <div class="eyebrow">Reverse Engineering</div>
     <div class="slide-title">Inside the HS-C09959</div>
 
-    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px;width:100%;max-width:1200px;align-items:start;">
+    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px;width:100%;align-items:start;">
 
       <!-- LEFT: stacked hardware photos -->
       <div style="display:flex;flex-direction:column;gap:12px;">
@@ -788,11 +787,11 @@
   <!-- ═══════════════════════════════════════════════════════════
        SLIDE: ELINKER C2 — CHINA_NET + KILL CHAIN
        ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s11b" style="padding:30px 48px;">
+  <div class="slide" id="s11b">
     <div class="eyebrow">The C2 Tunnel</div>
     <div class="slide-title">Elinker &mdash; The Kill Chain</div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:1200px;align-items:start;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;align-items:start;">
 
       <!-- LEFT: China_Net + crypto material -->
       <div style="display:flex;flex-direction:column;gap:14px;">
@@ -907,7 +906,7 @@
       the radio, and the protocol are all commercially available.
     </p>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-amber">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">THE MCU: TELINK TLSR8359</div>
         <dl class="kv" style="font-size:19px;">
@@ -965,7 +964,7 @@
       unobfuscated, with every command, response, and TLV record structure documented in code.
     </p>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT THE SOURCE REVEALED</div>
         <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
@@ -990,7 +989,7 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:1100px;margin-top:12px;">
+    <div class="card" style="margin-top:12px;">
       <div style="font-size:19px;color:var(--muted);margin-bottom:4px;">HOW WE USED IT</div>
       <div style="font-size:19px;color:var(--text);line-height:1.6;">
         HandyLink turned NFC from an opaque ISO 14443 interface into a
@@ -1016,7 +1015,7 @@
       three screen sizes. The &ldquo;encryption&rdquo; is authentication theater.
     </p>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THE &ldquo;SECURITY&rdquo; MODEL</div>
         <dl class="kv" style="font-size:19px;">
@@ -1081,7 +1080,7 @@
       <span style="font-size:18px;color:var(--red);">&FilledSmallSquare; RF phases (rogue AP / SDR)</span>
     </div>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">THE CRITICAL INSIGHT</div>
         <p style="font-size:19px;line-height:1.6;color:var(--text);">
@@ -1108,7 +1107,7 @@
     <div class="phase-label">Phases 2 &amp; 3</div>
     <div class="slide-title">RF Uplink &amp; Echo-Ack</div>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">NFC BIND TRIGGER</div>
         <p style="font-size:18px;line-height:1.6;color:var(--text);margin-bottom:10px;">
@@ -1137,7 +1136,7 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:1100px;margin-top:14px;padding:16px 20px;">
+    <div class="card" style="margin-top:14px;padding:16px 20px;">
       <div style="font-size:19px;letter-spacing:0.12em;color:var(--muted);margin-bottom:12px;">TAG UPLINK &mdash; CHECK-IN FRAME (ctrl 0x91, 32 logical bytes decoded from 180 physical)</div>
       <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:19px;line-height:1;">
         <div style="text-align:center;">
@@ -1215,7 +1214,7 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:1100px;margin-top:10px;padding:16px 20px;">
+    <div class="card" style="margin-top:10px;padding:16px 20px;">
       <div style="font-size:19px;letter-spacing:0.12em;color:var(--muted);margin-bottom:12px;">OUR RESPONSE &mdash; ECHO-ACK (9 bytes, native 500 kbps, access code = esl_id)</div>
       <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:19px;line-height:1;">
         <div style="text-align:center;">
@@ -1268,7 +1267,7 @@
     <div class="slide-title">Commission &amp; Content Push</div>
 
     <!-- Commission flow diagram -->
-    <div class="card" style="max-width:1100px;padding:14px 20px;">
+    <div class="card" style="padding:14px 20px;">
       <div style="font-size:19px;letter-spacing:0.12em;color:var(--muted);margin-bottom:10px;">RF COMMISSION &mdash; 3-FRAME HANDSHAKE</div>
       <div style="display:flex;flex-direction:column;gap:8px;font-size:19px;">
 
@@ -1359,7 +1358,7 @@
     </div>
 
     <!-- Content push frame -->
-    <div class="card" style="max-width:1100px;margin-top:10px;padding:14px 20px;">
+    <div class="card" style="margin-top:10px;padding:14px 20px;">
       <div style="font-size:19px;letter-spacing:0.12em;color:var(--muted);margin-bottom:10px;">CONTENT PUSH &mdash; FRAGMENTED IMAGE DELIVERY (ctrl 0x61)</div>
       <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:18px;line-height:1;">
         <div style="text-align:center;">
@@ -1430,7 +1429,7 @@
       <div class="chain-step" style="border-color:var(--red);color:var(--red);">Step 5<br><span style="font-size:12px;color:var(--dim);">Full OTA<br>Control</span></div>
     </div>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-green">
         <div style="font-size:19px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">RF STEERING &amp; HIJACK SEQUENCE</div>
         <p style="font-size:19px;line-height:1.5;color:var(--text);margin-bottom:10px;">
@@ -1462,7 +1461,7 @@
       </div>
     </div>
 
-    <div class="card card-amber" style="max-width:1100px;margin-top:12px;padding:14px 20px;">
+    <div class="card card-amber" style="margin-top:12px;padding:14px 20px;">
       <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:16px;">
         <div>
           <div style="font-size:18px;letter-spacing:0.1em;color:var(--green);font-weight:bold;margin-bottom:4px;">EMPIRICALLY VERIFIED</div>
@@ -1502,7 +1501,7 @@
       that reaches back to China.
     </p>
 
-    <div class="three-col" style="max-width:1100px;">
+    <div class="three-col">
       <div class="card card-red" style="padding:14px 16px;">
         <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">API &amp; CREDENTIALS</div>
         <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
@@ -1565,7 +1564,7 @@
       full infrastructure compromise.
     </p>
 
-    <div class="three-col" style="max-width:1100px;">
+    <div class="three-col">
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 1: TAG FLEET VIA API</div>
         <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
@@ -1641,7 +1640,7 @@
       </div>
     </div>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">PHYSICAL PROXIMITY</div>
         <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
@@ -1662,7 +1661,7 @@
       </div>
     </div>
 
-    <div class="card card-amber" style="max-width:1100px;margin-top:12px;">
+    <div class="card card-amber" style="margin-top:12px;">
       <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">THEY KNOW</div>
       <p style="font-size:19px;color:var(--text);line-height:1.6;">
         Hanshow&rsquo;s March 2025 IPO prospectus lists R&amp;D project #8 &mdash; &ldquo;5th-gen ESL
@@ -1680,7 +1679,7 @@
     <div class="eyebrow">Takeaways</div>
     <div class="slide-title">Summary &amp; Call to Action</div>
 
-    <div class="three-col" style="max-width:1100px;align-items:start;">
+    <div class="three-col" style="align-items:start;">
       <div class="card card-red">
         <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THREE ATTACK VECTORS</div>
         <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
@@ -1709,7 +1708,7 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:1100px;margin-top:14px;text-align:center;">
+    <div class="card" style="margin-top:14px;text-align:center;">
       <span style="font-size:19px;color:var(--text);">
         <strong class="amber">1 billion+ labels deployed</strong> on infrastructure where
         security was not a design constraint &mdash; it was a checkbox on a roadmap.
@@ -1724,7 +1723,7 @@
     <div class="eyebrow">Acknowledgments</div>
     <div class="slide-title">Sources &amp; Research Citations</div>
 
-    <div class="two-col" style="max-width:1100px;align-items:start;">
+    <div class="two-col" style="align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">KEY CONTRIBUTORS</div>
         <ul style="list-style:none;font-size:19px;line-height:2;color:var(--text);">
@@ -1746,7 +1745,7 @@
       </div>
     </div>
 
-    <div class="card card-amber" style="max-width:1100px;margin-top:12px;text-align:center;">
+    <div class="card card-amber" style="margin-top:12px;text-align:center;">
       <span style="font-size:18px;color:var(--text);">
         All testing performed against our own isolated lab hardware.
         No production systems were accessed or disrupted during this research.
