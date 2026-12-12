@@ -1013,41 +1013,47 @@
        SLIDE 14: HANDYLINK — THE OWNER'S MANUAL
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s14">
-    <div class="eyebrow">Source Intelligence</div>
-    <div class="slide-title">HandyLink &mdash; The Owner&rsquo;s Manual</div>
+    <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:24px;width:100%;align-items:start;">
 
-    <p class="mission">
-      Hanshow&rsquo;s own Android deployment app &mdash; unobfuscated source on GitHub.
-      It handed us the entire NFC protocol.
-    </p>
+      <!-- LEFT: HandyLink app-store screenshots -->
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <img src="images/handylink-store-1.png" alt="HandyLink app — ESL fleet dashboard" style="max-height:60vh;border-radius:10px;border:1px solid var(--border);">
+          <img src="images/handylink-store-2.png" alt="HandyLink app — ESL control functions: associate, disassociate, page switch, flashing" style="max-height:60vh;border-radius:10px;border:1px solid var(--border);">
+        </div>
+        <div style="text-align:center;font-size:15px;color:var(--muted);">Hanshow&rsquo;s own &ldquo;Handy Link&rdquo; on the Play Store &mdash; 10K+ installs</div>
+      </div>
 
-    <div class="two-col" style="align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT THE SOURCE REVEALED</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; Full NFC APDU command set + TLV records</li>
-          <li>&gt; AES key management &mdash; default key hardcoded</li>
-          <li>&gt; CRC-16/XMODEM framing &amp; firmware update flow</li>
-          <li>&gt; Tag config read/write protocol</li>
-        </ul>
+      <!-- RIGHT: heading + what it gave us -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="text-align:right;">
+          <div class="eyebrow" style="text-align:right;">Source Intelligence</div>
+          <div class="slide-title" style="text-align:right;margin-bottom:0;">HandyLink &mdash; The Owner&rsquo;s Manual</div>
+        </div>
+        <p class="mission" style="margin-bottom:0;font-size:19px;">
+          Hanshow&rsquo;s own Android deployment app &mdash; unobfuscated source on GitHub.
+          It turned NFC from an opaque ISO 14443 interface into a
+          <strong class="green">fully documented command channel</strong>.
+        </p>
+        <div class="card card-green" style="padding:12px 16px;">
+          <div style="font-size:17px;letter-spacing:0.15em;color:var(--green);margin-bottom:4px;">WHAT THE SOURCE REVEALED</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+            <li>&gt; Full NFC APDU command set + TLV records</li>
+            <li>&gt; AES key management &mdash; default key hardcoded</li>
+            <li>&gt; CRC-16/XMODEM framing &amp; firmware update flow</li>
+            <li>&gt; Tag config read/write protocol</li>
+          </ul>
+        </div>
+        <div class="card card-red" style="padding:12px 16px;">
+          <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:4px;">HANDYLINK&rsquo;S OWN SINS</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+            <li>&gt; <strong class="red">AES key in cleartext</strong> in source &amp; prefs</li>
+            <li>&gt; No cert pinning, hardcoded cloud endpoints</li>
+            <li>&gt; Binding tokens stored unprotected; debug/QC reqtypes left enabled</li>
+          </ul>
+        </div>
       </div>
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">HANDYLINK&rsquo;S OWN SINS</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; <strong class="red">AES key in cleartext</strong> in source &amp; prefs</li>
-          <li>&gt; No cert pinning, hardcoded cloud endpoints</li>
-          <li>&gt; Binding tokens stored unprotected</li>
-          <li>&gt; Debug/QC reqtypes left enabled</li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="card" style="margin-top:12px;">
-      <div style="font-size:19px;color:var(--text);line-height:1.5;">
-        It turned NFC from an opaque ISO 14443 interface into a
-        <strong class="green">fully documented command channel</strong> &mdash;
-        every tool we built was written straight from its source.
-      </div>
     </div>
   </div>
 
