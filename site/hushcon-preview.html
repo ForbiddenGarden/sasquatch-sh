@@ -339,7 +339,7 @@
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-amber" style="min-width:40px;text-align:center;">3</span>
         <span style="font-size:24px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
-        <span style="font-size:20px;color:var(--muted);">&mdash; decompilation, stack findings, tag &amp; AP teardown, C2, SPI/OTA</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; decompilation, stack findings, tag &amp; AP teardown, C2 kill chain</span>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-red" style="min-width:40px;text-align:center;">4</span>
@@ -972,13 +972,21 @@
   <div class="slide" id="s11">
     <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px;width:100%;align-items:start;">
 
-      <!-- LEFT: stacked hardware photos -->
+      <!-- LEFT: stacked hardware photos + SPI/OTA findings -->
       <div style="display:flex;flex-direction:column;gap:12px;">
         <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/ap-board-overview.jpg" alt="HS-C09959 PCB board overview" style="object-fit:contain;max-height:44vh;">
+          <img class="shot" src="images/ap-board-overview.jpg" alt="HS-C09959 PCB board overview" style="object-fit:contain;max-height:34vh;">
         </div>
         <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/ap-rf1-detail.jpg" alt="RF1 module — CC2640 exposed, JTAG debug pads" style="object-fit:contain;max-height:44vh;">
+          <img class="shot" src="images/ap-rf1-detail.jpg" alt="RF1 module — CC2640 exposed, JTAG debug pads" style="object-fit:contain;max-height:34vh;">
+        </div>
+        <div class="card card-amber" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">SPI BRIDGE &amp; FIRMWARE OTA</div>
+          <dl class="kv" style="font-size:17px;">
+            <dt>SPI</dt><dd>elinker &harr; CC2640 &mdash; 517B frames over <code>spidev0.0&ndash;0.3</code>, GPIO IRQs</dd>
+            <dt>Tag OTA</dt><dd>dual-bank A/B, <strong class="red">no signature check</strong> &mdash; arbitrary code exec</dd>
+            <dt>Built</dt><dd><code>hanshowned-daemon</code> &mdash; direct CC2640 control, full RF pipeline</dd>
+          </dl>
         </div>
       </div>
 
@@ -1131,76 +1139,6 @@
             <span class="pill pill-red" style="font-size:16px;">Shell injection via unquoted <code>$filename</code></span>
             <span class="pill pill-amber" style="font-size:16px;">Our unit: aldi-sued-prd.hanshowcloud.net</span>
           </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE: SPI & FIRMWARE OTA
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s11c">
-    <div class="eyebrow">The Last Mile</div>
-    <div class="slide-title">SPI Protocol &amp; Firmware OTA</div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;align-items:start;">
-
-      <!-- LEFT: SPI protocol -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div class="card card-green">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">SPI WIRE PROTOCOL (elinker &harr; CC2640)</div>
-          <p style="font-size:17px;line-height:1.4;color:var(--text);margin-bottom:8px;">
-            517-byte frames over <code>spidev0.0&ndash;0.3</code>. Two-phase exchange
-            with GPIO edge IRQs for ready signaling.
-          </p>
-          <dl class="kv" style="font-size:17px;">
-            <dt>Frame</dt><dd><code>sn + flags_len + payload + crc16</code></dd>
-            <dt>Phase 1</dt><dd>Host TX &rarr; CC2640 RX (command)</dd>
-            <dt>Phase 2</dt><dd>CC2640 TX &rarr; Host RX (response)</dd>
-            <dt>CRC</dt><dd>CRC-16 on payload</dd>
-            <dt>GPIO</dt><dd>4 edge IRQs (one per radio chain)</dd>
-          </dl>
-          <div class="divider" style="margin:6px 0;"></div>
-          <dl class="kv" style="font-size:17px;">
-            <dt><code>0x1048</code></dt><dd>Heartbeat config &rarr; <code>0x10F0</code> ACK</dd>
-            <dt><code>0x1041</code></dt><dd>Task push (SetWakeup / NormalGroup)</dd>
-            <dt><code>0x1020</code></dt><dd>CC2640 delivers tag uplink data</dd>
-            <dt><code>0x10A3</code></dt><dd>RF driver command &rarr; <code>0x10F0</code></dd>
-          </dl>
-        </div>
-      </div>
-
-      <!-- RIGHT: OTA + dual bank -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div class="card card-red">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">DUAL-BANK OTA &mdash; NO SIGNATURE VERIFICATION</div>
-          <p style="font-size:17px;line-height:1.4;color:var(--text);margin-bottom:8px;">
-            Tags use A/B bank firmware layout. The bootloader at <code>0x8000</code>
-            swaps between Bank A (<code>0xD000</code>) and Bank B (<code>0x40000</code>)
-            using a flag in the last flash sector.
-          </p>
-          <dl class="kv" style="font-size:17px;">
-            <dt>Trigger</dt><dd>NFC drive code <code>0x66</code> &rarr; GPIO wake &rarr; download FSM</dd>
-            <dt>Protocol</dt><dd>50-state FSM, self-chaining access codes</dd>
-            <dt>Signing</dt><dd><strong class="red">None</strong> &mdash; any binary accepted</dd>
-            <dt>Bank select</dt><dd>CC2640-side, server is bank-unaware</dd>
-          </dl>
-          <div class="divider" style="margin:6px 0;"></div>
-          <p style="font-size:17px;color:var(--text);line-height:1.4;">
-            Confirmed via two different firmware versions found on 970Q tags
-            proving the A/B mechanism works. <strong class="red">Arbitrary code execution</strong>
-            on any tag in radio range.
-          </p>
-        </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">WHAT WE BUILT</div>
-          <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
-            <li>&gt; <code>hanshowned-daemon</code> &mdash; Python SPI driver on the AP</li>
-            <li>&gt; Direct CC2640 control: heartbeat, task push, drain</li>
-            <li>&gt; GPIO reset/enable per radio chain</li>
-            <li>&gt; Full RF pipeline: wakeup &rarr; commission &rarr; content push</li>
-          </ul>
         </div>
       </div>
 
