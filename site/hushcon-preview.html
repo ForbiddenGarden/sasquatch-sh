@@ -888,6 +888,23 @@
             <li>&gt; Fallback home: <code class="amber">hanshowcloud.net</code>, NTP to <code class="red">aliyun.com</code></li>
           </ul>
         </div>
+
+        <div class="card card-red">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">ZERO-AUTH, PLAINTEXT LOGIN</div>
+          <p style="font-size:18px;line-height:1.5;color:var(--text);margin-bottom:8px;">
+            On startup the AP connects out and sends a <strong class="red">1,216-byte plaintext struct</strong> &mdash;
+            <code>uid</code> + <code>serial</code> + <code>version</code> + <code>description</code>:
+          </p>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; <strong class="red">No TLS by default</strong> &mdash; <code>ew_ssl=false</code> on our live unit</li>
+            <li>&gt; <strong class="red">No shared secret, no challenge</strong> &mdash; the AP never proves who it is</li>
+            <li>&gt; The server never proves who <em>it</em> is either</li>
+            <li>&gt; Anyone who answers the socket <strong class="red">is</strong> the server</li>
+          </ul>
+          <p style="font-size:17px;line-height:1.5;color:var(--muted);margin-top:8px;">
+            That's the whole handshake &mdash; it's why <code>fake_ap.py</code> works.
+          </p>
+        </div>
       </div>
 
       <!-- RIGHT: kill chain diagram -->
