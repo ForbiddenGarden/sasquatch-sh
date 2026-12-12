@@ -334,12 +334,12 @@
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-amber" style="min-width:40px;text-align:center;">2</span>
         <span style="font-size:24px;color:var(--amber);font-weight:bold;">Recon &amp; OSINT</span>
-        <span style="font-size:20px;color:var(--muted);">&mdash; FCC filings, GitHub, templater, PriSmart/ShopWeb, Docker Hub</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; FCC filings, Docker Hub + GitHub, PriSmart/ShopWeb</span>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-amber" style="min-width:40px;text-align:center;">3</span>
         <span style="font-size:24px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
-        <span style="font-size:20px;color:var(--muted);">&mdash; decompilation, stack findings, tag &amp; AP teardown, C2 kill chain</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; decompiling the stack, tag &amp; AP teardown, C2 kill chain</span>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-red" style="min-width:40px;text-align:center;">4</span>
@@ -601,111 +601,40 @@
   <div class="slide" id="s7b">
     <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;width:100%;align-items:start;">
 
-      <!-- LEFT: screenshots from SensingDocs -->
+      <!-- LEFT: Docker Hub + GitHub screenshots -->
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/sensingdocs-github-toc.jpg" alt="SensingDocs GitHub repo — ElectronicPriceTag integration guide" style="object-fit:contain;max-height:44vh;">
+        <div class="shot-wrap" style="height:auto;border-radius:4px;">
+          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories" style="width:100%;max-height:44vh;object-fit:contain;">
         </div>
         <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/sensingdocs-creds-templater.jpg" alt="SensingDocs page — leaked credentials and ESL Templater UI" style="object-fit:contain;max-height:44vh;">
+          <img class="shot" src="images/sensingdocs-creds-templater.jpg" alt="SensingDocs GitHub page — leaked credentials" style="object-fit:contain;max-height:44vh;">
         </div>
       </div>
 
-      <!-- RIGHT: heading + what we found -->
+      <!-- RIGHT: heading + two sources -->
       <div style="display:flex;flex-direction:column;gap:12px;">
         <div style="text-align:right;">
-          <div class="eyebrow" style="text-align:right;">OSINT</div>
-          <div class="slide-title" style="text-align:right;margin-bottom:0;">Spicy GitHub Goop</div>
+          <div class="eyebrow" style="text-align:right;">Recon / OSINT</div>
+          <div class="slide-title" style="text-align:right;margin-bottom:0;">The OSINT Jackpot</div>
         </div>
         <p class="mission" style="margin-bottom:0;font-size:20px;">
-          A third-party integrator&rsquo;s public GitHub repo contained a complete
-          ESL deployment guide &mdash; with live credentials, server IPs,
-          and the ESL Templater workflow.
+          The vendor left the whole stack &mdash; and the keys to it &mdash; sitting in public.
         </p>
-        <div class="card card-red">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">WHAT WAS IN THE REPO</div>
-          <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
-            <li>&gt; <strong class="red">Backend server IP + port</strong> &mdash; <code>139.196.240.230:8090</code></li>
-            <li>&gt; <strong class="red">Admin creds</strong> &mdash; <code>hanshow-admin / 000000</code></li>
-            <li>&gt; <strong class="red">Template editor creds</strong> &mdash; email + password in plaintext</li>
-            <li>&gt; <strong class="red">Windows RDP credentials</strong> for the deployment server</li>
-            <li>&gt; <code>template.hanshowcloud.com</code> project URLs</li>
-            <li>&gt; <code>eslworking-2.5.x</code> &amp; <code>3.0.x</code> file paths</li>
-          </ul>
-        </div>
         <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">ESL TEMPLATER</div>
-          <p style="font-size:17px;line-height:1.5;color:var(--text);">
-            Hanshow&rsquo;s cloud-hosted template editor for designing ESL label layouts.
-            Templates are <strong class="amber">JSON + image assets</strong>, pushed to tags via
-            the eslworking daemon. The repo documented the full workflow:
-            create &rarr; bind fields &rarr; compress &rarr; deploy.
-          </p>
-        </div>
-        <div class="card card-green">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">ALSO IN THE REPO</div>
-          <ul style="list-style:none;font-size:17px;line-height:1.6;color:var(--text);">
-            <li>&gt; PriSmart API v1.3.2 manual (<code>HS-PRISMART-V132005</code>)</li>
-            <li>&gt; 43 screenshots of admin UIs, firmware pages, binding flows</li>
-            <li>&gt; WeChat mini-program integration with tag data</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE: ESL TEMPLATER
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7c">
-    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;width:100%;align-items:start;">
-
-      <!-- LEFT: templater screenshots -->
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <p class="mission" style="margin-bottom:0;font-size:20px;">
-          Every price tag runs a <strong class="green">template</strong> &mdash; a JSON layout
-          bound to product data fields. The server renders it into a bitmap for OTA push.
-        </p>
-        <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/templater-project-list.png" alt="Hanshow ESL Templater — project list showing template projects" style="object-fit:contain;max-height:40vh;">
-        </div>
-        <div class="shot-wrap" style="height:auto;">
-          <img class="shot" src="images/templater-tag-models.png" alt="Hanshow ESL Templater — tag model selection with display sizes" style="object-fit:contain;max-height:40vh;">
-        </div>
-      </div>
-
-      <!-- RIGHT: heading + pipeline + attack implications -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div style="text-align:right;">
-          <div class="eyebrow" style="text-align:right;">The Display Pipeline</div>
-          <div class="slide-title" style="text-align:right;margin-bottom:0;">ESL Templater</div>
-        </div>
-        <div class="card card-green">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE TEMPLATE PIPELINE</div>
-          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
-            <li>&gt; <strong class="green">Design</strong> in <code>template.hanshowcloud.com</code> (cloud editor)</li>
-            <li>&gt; <strong class="green">Bind fields</strong> &mdash; SKU name, price, barcode, category</li>
-            <li>&gt; <strong class="green">Export</strong> &rarr; JSON + image assets in a ZIP</li>
-            <li>&gt; <strong class="green">Deploy</strong> to <code>eslworking/users_res/templates/</code></li>
-            <li>&gt; <strong class="green">Render</strong> &rarr; server composites product data into bitmap</li>
-            <li>&gt; <strong class="green">Push</strong> &rarr; GZIP &rarr; TLV &rarr; 0x61 fragments &rarr; e-paper</li>
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">DOCKER HUB &mdash; THE WHOLE STACK</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+            <li>&gt; <code>hanshow-stack</code> &mdash; Tomcat + shopweb.war + eslworking</li>
+            <li>&gt; <code>mysql-hanshow</code> &mdash; pre-seeded, creds <code>hanshow/000000</code></li>
+            <li>&gt; 8 repos, ~7 years, <strong class="red">actively maintained</strong></li>
           </ul>
         </div>
         <div class="card card-red">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">WHAT THIS MEANS FOR AN ATTACKER</div>
-          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
-            <li>&gt; Templates are <strong class="red">not signed</strong> &mdash; drop a JSON, change the display</li>
-            <li>&gt; Server renders <strong class="red">any bitmap</strong> &mdash; not just price data</li>
-            <li>&gt; API pushes templates with <strong class="red">zero auth</strong></li>
-            <li>&gt; We bypassed templates entirely &mdash; raw PNG &rarr; BWRY &rarr; OTA</li>
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">GITHUB &mdash; AN INTEGRATOR LEAK</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+            <li>&gt; Public deployment guide w/ <strong class="red">live creds</strong></li>
+            <li>&gt; Backend IP, <code>hanshow-admin/000000</code>, Windows RDP creds</li>
+            <li>&gt; PriSmart API manual + 43 admin-UI screenshots</li>
           </ul>
-          <div class="divider" style="margin:6px 0;"></div>
-          <p style="font-size:17px;color:var(--text);line-height:1.4;">
-            Our attack chain skips the template layer completely.
-            We encode arbitrary images directly into the wire format
-            and push them over RF &mdash; no server needed.
-          </p>
         </div>
       </div>
 
@@ -768,93 +697,16 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE: DOCKER HUB JACKPOT
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7">
-    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;width:100%;align-items:start;">
-
-      <!-- LEFT: screenshots, edge-to-edge -->
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="shot-wrap" style="height:auto;border-radius:4px;">
-          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories" style="width:100%;max-height:62vh;object-fit:contain;">
-        </div>
-      </div>
-
-      <!-- RIGHT: heading + mission text + findings -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div style="text-align:right;">
-          <div class="eyebrow" style="text-align:right;">Recon</div>
-          <div class="slide-title" style="text-align:right;margin-bottom:0;">The Docker Hub Jackpot</div>
-        </div>
-        <p class="mission" style="margin-bottom:0;font-size:20px;">
-          The vendor&rsquo;s full middleware stack &mdash; unauthenticated,
-          actively maintained, sitting in a public Docker Hub repository.
-        </p>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
-        </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
-        </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <span class="pill pill-red">8 repos spanning ~7 years</span>
-          <span class="pill pill-amber">Last updated 6 months ago</span>
-          <span class="pill pill-green">Actively maintained</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 11: DECOMPILATION
+       SLIDE: DECOMPILING THE STACK (merged decompilation + findings)
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s8">
     <div class="eyebrow">Reverse Engineering</div>
-    <div class="slide-title">Decompilation</div>
+    <div class="slide-title">Decompiling the Stack</div>
 
     <p class="mission">
-      Spring Boot JARs decompile almost perfectly &mdash; the Java middleware
-      told us exactly how the system works.
-    </p>
-
-    <div class="two-col" style="align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT WE DECOMPILED</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; <code>eslworking-2.5.3.jar</code> + <code>shopweb-core</code></li>
-          <li>&gt; ~1,900 classes (Spring + MyBatis + Netty)</li>
-          <li>&gt; AP&harr;server wire protocol</li>
-          <li>&gt; RF command framing &amp; dispatch</li>
-        </ul>
-      </div>
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">WHAT FELL OUT</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; Hardcoded DB / FTP creds in cleartext</li>
-          <li>&gt; TLS keystores open with <code>changeit</code></li>
-          <li>&gt; Static RF access codes, zero API auth</li>
-          <li>&gt; The entire RF wire-format spec</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s9">
-    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
-    <div class="slide-title">Stack Findings</div>
-
-    <p class="mission">
-      Default creds, zero auth, and a telemetry pipeline that reaches back to China.
+      Spring Boot JARs decompile almost perfectly &mdash; ~1,900 classes of
+      eslworking + shopweb. Default creds, zero auth, and the entire RF wire-format
+      spec fell straight out.
     </p>
 
     <div class="three-col">
