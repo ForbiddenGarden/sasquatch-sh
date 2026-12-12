@@ -68,7 +68,7 @@
   }
   #counter {
     position: fixed; bottom: 14px; right: 20px;
-    font-size: 19px; letter-spacing: 0.2em;
+    font-size: 20px; letter-spacing: 0.2em;
     color: rgba(205,217,205,0.2); z-index: 100;
   }
   #nav-hint {
@@ -81,7 +81,7 @@
   #next-zone { right: 0; }
 
   .eyebrow {
-    font-size: 20px; letter-spacing: 0.3em; text-transform: uppercase;
+    font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase;
     color: var(--dim); margin-bottom: 8px;
   }
   .eyebrow::before { content: '# '; color: var(--green-dim); }
@@ -94,7 +94,7 @@
   }
 
   .slide-title {
-    font-size: clamp(30px, 4.2vw, 48px);
+    font-size: clamp(34px, 4.5vw, 56px);
     font-weight: 900; letter-spacing: 0.01em;
     margin-bottom: 18px; text-align: center;
     color: var(--green);
@@ -112,18 +112,18 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 20px 22px;
+    padding: 22px 26px;
   }
   .card-amber { border-color: rgba(210,153,34,0.4); box-shadow: 0 0 20px rgba(210,153,34,0.08), inset 0 0 15px rgba(210,153,34,0.03); }
   .card-green { border-color: rgba(63,185,80,0.35); box-shadow: 0 0 15px rgba(63,185,80,0.08), inset 0 0 15px rgba(63,185,80,0.03); }
   .card-red   { border-color: rgba(229,83,75,0.4); box-shadow: 0 0 20px rgba(229,83,75,0.08), inset 0 0 15px rgba(229,83,75,0.03); }
 
-  .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 900px; }
-  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; width: 100%; max-width: 920px; }
+  .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1100px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%; max-width: 1100px; }
 
   .divider { border: none; border-top: 1px solid rgba(205,217,205,0.08); width: 100%; margin: 18px 0; }
 
-  .bullet-list { list-style: none; width: 100%; max-width: 740px; }
+  .bullet-list { list-style: none; width: 100%; max-width: 1000px; }
   .bullet-list li {
     display: flex; gap: 14px;
     font-size: clamp(18px, 2.1vw, 23px);
@@ -135,20 +135,20 @@
   .bullet-list .bullet-icon { color: var(--green); flex-shrink: 0; }
 
   .pill {
-    display: inline-block; padding: 5px 12px; border-radius: 3px;
-    font-size: 18px; letter-spacing: 0.08em; font-weight: bold;
+    display: inline-block; padding: 6px 14px; border-radius: 3px;
+    font-size: 20px; letter-spacing: 0.08em; font-weight: bold;
   }
   .pill-green { background: rgba(63,185,80,0.1);  color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
   .pill-amber { background: rgba(210,153,34,0.12); color: var(--amber); border: 1px solid rgba(210,153,34,0.3); }
   .pill-red   { background: rgba(229,83,75,0.1);   color: var(--red);   border: 1px solid rgba(229,83,75,0.3); }
 
   .mission {
-    font-size: clamp(20px, 2.4vw, 26px);
+    font-size: clamp(22px, 2.5vw, 28px);
     line-height: 1.5;
     border-left: 3px solid var(--green-dim);
     padding-left: 18px;
     color: #a8c8a8;
-    max-width: 740px;
+    max-width: 1000px;
     margin-bottom: 16px;
   }
 
@@ -166,14 +166,14 @@
     display: block;
     background: #000;
   }
-  .shot-cap { font-size: 18px; color: var(--muted); margin-top: 6px; text-align: center; letter-spacing: 0.04em; }
+  .shot-cap { font-size: 20px; color: var(--muted); margin-top: 6px; text-align: center; letter-spacing: 0.04em; }
 
-  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 20px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 21px; }
   .kv dt { color: var(--muted); text-align: right; }
   .kv dd { color: var(--text); }
 
   .phase-label {
-    font-size: 16px; letter-spacing: 0.25em; text-transform: uppercase;
+    font-size: 18px; letter-spacing: 0.25em; text-transform: uppercase;
     color: var(--amber); margin-bottom: 4px;
   }
 
@@ -183,8 +183,8 @@
   }
   .chain-step {
     background: var(--card); border: 1px solid var(--border);
-    padding: 8px 14px; border-radius: 4px; font-size: 16px;
-    color: var(--text); text-align: center; min-width: 100px;
+    padding: 8px 14px; border-radius: 4px; font-size: 18px;
+    color: var(--text); text-align: center; min-width: 110px;
   }
   .chain-step.active { border-color: var(--green); color: var(--green); }
   .chain-arrow { color: var(--green-dim); font-size: 20px; }
@@ -201,12 +201,12 @@
     line-height: 1;
   }
   .stat-label {
-    font-size: 16px; color: var(--muted); letter-spacing: 0.08em;
+    font-size: 18px; color: var(--muted); letter-spacing: 0.08em;
     margin-top: 4px;
   }
 
   .timeline {
-    list-style: none; width: 100%; max-width: 740px;
+    list-style: none; width: 100%; max-width: 1000px;
     border-left: 2px solid var(--green-dim);
     padding-left: 24px;
   }
@@ -281,7 +281,7 @@
       <span class="muted" style="font-size:20px;">&amp;</span>
       <span class="green" style="font-size:22px;font-weight:bold;">0xD34D</span>
     </div>
-    <div class="dim" style="font-size:17px;margin-top:12px;letter-spacing:0.06em;">
+    <div class="dim" style="font-size:19px;margin-top:12px;letter-spacing:0.06em;">
       Photo on a shelf &rarr; FCC filings &rarr; Docker Hub &rarr; Decompilation &rarr; RF exploitation
     </div>
   </div>
@@ -293,7 +293,7 @@
     <div class="eyebrow">Who We Are</div>
     <div class="slide-title">The Team</div>
 
-    <div class="two-col" style="max-width:860px;">
+    <div class="two-col" style="max-width:1100px;">
       <div class="card card-green" style="text-align:center;">
         <div class="green" style="font-size:28px;font-weight:900;margin-bottom:8px;">Groktar</div>
         <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);text-align:left;">
@@ -318,7 +318,7 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:860px;margin-top:16px;text-align:center;">
+    <div class="card" style="max-width:1100px;margin-top:16px;text-align:center;">
       <span style="font-size:20px;color:var(--text);">
         Firmware RE &amp; NFC analysis unlocked the RF protocol &mdash; <strong class="green">full-chain exploitation</strong> of a production ESL platform
       </span>
@@ -332,36 +332,36 @@
     <div class="eyebrow">Roadmap</div>
     <div class="slide-title">What We&rsquo;ll Cover</div>
 
-    <div style="display:flex;flex-direction:column;gap:10px;max-width:740px;width:100%;">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <span class="pill pill-green" style="min-width:36px;text-align:center;font-size:16px;">1</span>
-        <span style="font-size:20px;color:var(--green);font-weight:bold;">Live Demo</span>
-        <span style="font-size:17px;color:var(--muted);">&mdash; NFC trigger + RF image push on real hardware</span>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:1000px;width:100%;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="pill pill-green" style="min-width:40px;text-align:center;">1</span>
+        <span style="font-size:24px;color:var(--green);font-weight:bold;">Live Demo</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; NFC trigger + RF image push on real hardware</span>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <span class="pill pill-amber" style="min-width:36px;text-align:center;font-size:16px;">2</span>
-        <span style="font-size:20px;color:var(--amber);font-weight:bold;">Context</span>
-        <span style="font-size:17px;color:var(--muted);">&mdash; ESLs, the origin story, FCC/OSINT recon</span>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="pill pill-amber" style="min-width:40px;text-align:center;">2</span>
+        <span style="font-size:24px;color:var(--amber);font-weight:bold;">Context</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; origin story, vendor profile, FCC / OSINT recon</span>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <span class="pill pill-amber" style="min-width:36px;text-align:center;font-size:16px;">3</span>
-        <span style="font-size:20px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
-        <span style="font-size:17px;color:var(--muted);">&mdash; AP teardown, decompilation, protocol RE</span>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="pill pill-amber" style="min-width:40px;text-align:center;">3</span>
+        <span style="font-size:24px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; Docker Hub, decompilation, AP teardown, protocol &amp; HandyLink RE</span>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <span class="pill pill-red" style="min-width:36px;text-align:center;font-size:16px;">4</span>
-        <span style="font-size:20px;color:var(--red);font-weight:bold;">Attack Chains</span>
-        <span style="font-size:17px;color:var(--muted);">&mdash; NFC gate, RF uplink, commission, RF takeover</span>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="pill pill-red" style="min-width:40px;text-align:center;">4</span>
+        <span style="font-size:24px;color:var(--red);font-weight:bold;">Attack Chains</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; NFC gate, RF uplink, commission, RF takeover</span>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <span class="pill pill-red" style="min-width:36px;text-align:center;font-size:16px;">5</span>
-        <span style="font-size:20px;color:var(--red);font-weight:bold;">Stack &amp; Impact</span>
-        <span style="font-size:17px;color:var(--muted);">&mdash; server findings, crypto failures, what it means</span>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="pill pill-red" style="min-width:40px;text-align:center;">5</span>
+        <span style="font-size:24px;color:var(--red);font-weight:bold;">Stack &amp; Impact</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; server findings, infrastructure chains, crypto failures</span>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <span class="pill pill-green" style="min-width:36px;text-align:center;font-size:16px;">6</span>
-        <span style="font-size:20px;color:var(--green);font-weight:bold;">Summary &amp; Q&amp;A</span>
-        <span style="font-size:17px;color:var(--muted);">&mdash; takeaways, future research, questions</span>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="pill pill-green" style="min-width:40px;text-align:center;">6</span>
+        <span style="font-size:24px;color:var(--green);font-weight:bold;">Summary &amp; Q&amp;A</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; takeaways, future research, questions</span>
       </div>
     </div>
   </div>
@@ -373,7 +373,7 @@
     <div class="phase-label">Live Demo</div>
     <div class="slide-title">Shelf to PWN</div>
 
-    <div class="two-col" style="max-width:920px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">DEMO 1 &mdash; NFC TRIGGERED</div>
         <ol style="list-style:none;font-size:18px;line-height:1.9;color:var(--text);">
@@ -396,10 +396,10 @@
       </div>
     </div>
 
-    <div class="two-col" style="max-width:920px;margin-top:14px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;margin-top:14px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">HANSHOWNED AP &mdash; WEB PORTAL</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
+        <ul style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);">
           <li>&gt; <strong class="green">ESP32-C3</strong> Wi-Fi &harr; TLSR8258 RF bridge</li>
           <li>&gt; Tag fleet dashboard &mdash; live status, RSSI, battery, temp</li>
           <li>&gt; In-browser BWRY image encoder with dithering preview</li>
@@ -409,7 +409,7 @@
       </div>
       <div class="card">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;">HARDWARE</div>
-        <dl class="kv" style="font-size:16px;">
+        <dl class="kv" style="font-size:18px;">
           <dt>NFC</dt><dd>Flipper Zero + APDU Runner scripts</dd>
           <dt>Rogue AP</dt><dd>TLSR8258 + ESP32-C3 (HanshownedAP)</dd>
           <dt>Target</dt><dd>8&times; Nebular Pro-266Q-N (<strong class="amber">TLSR8359 TC32</strong>)</dd>
@@ -418,7 +418,7 @@
           <dt>Stock AP</dt><dd>HS-C09959 (4 &times; CC2640 radios)</dd>
         </dl>
         <div class="divider" style="margin:10px 0;"></div>
-        <div style="font-size:14px;color:var(--muted);line-height:1.4;text-align:center;">
+        <div style="font-size:18px;color:var(--muted);line-height:1.4;text-align:center;">
           All running against our own lab hardware &mdash; no store networks involved
         </div>
       </div>
@@ -437,7 +437,7 @@
       his wife had &ldquo;acquired&rdquo; during a trip to the local grocery store.
     </div>
 
-    <div class="two-col" style="max-width:900px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div style="display:flex;flex-direction:column;gap:14px;">
         <div class="shot-wrap" style="max-width:420px;height:auto;">
           <img class="shot" src="images/an_innocent_photo.jpg" alt="The original photo — a Hanshow ESL price tag showing Coke Classic at $2.89 with BUY 2 GET 1 FREE promo" style="object-fit:contain;">
@@ -464,50 +464,6 @@
           <p style="font-size:19px;line-height:1.6;color:var(--text);margin-top:10px;">
             Famous last words before a five-month rabbit hole.
           </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 7: DOWN THE RABBIT HOLE (merged FCC + Infrastructure)
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s6">
-    <div class="eyebrow">Recon</div>
-    <div class="slide-title">Down the Rabbit Hole</div>
-
-    <p class="mission">
-      FCC filings are public. The AP product manual contained a full system architecture
-      diagram naming every backend component &mdash; the Rosetta Stone for the rest of the research.
-    </p>
-
-    <div class="two-col" style="max-width:920px;align-items:start;">
-      <div>
-        <div class="shot-wrap" style="height:auto;max-height:280px;">
-          <img class="shot" src="images/hanshow-system-arch.jpg" alt="Hanshow ESL system architecture diagram from AP product manual">
-        </div>
-        <div class="shot-cap">Figure 1-5 from HS-C09978 Product Manual v1.0.0</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <div class="card card-green">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">WHAT THE FILINGS REVEALED</div>
-          <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
-            <li>&gt; Internal &amp; external hardware photos</li>
-            <li>&gt; PCB layouts with chip markings</li>
-            <li>&gt; <strong class="green">System architecture diagrams</strong></li>
-            <li>&gt; RF test reports with protocol details</li>
-            <li>&gt; Internal infrastructure component names</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--muted);margin-bottom:6px;">INTERNAL NAMES DISCOVERED</div>
-          <dl class="kv" style="font-size:16px;">
-            <dt>ESL-Working</dt><dd>Tag management &mdash; AP comms, RF commands</dd>
-            <dt>ShopWeb</dt><dd>Web UI &mdash; labels, templates, inventory</dd>
-            <dt>PriSmart</dt><dd>Smart retail API platform</dd>
-            <dt>HS-C09959</dt><dd>ESL controller &mdash; 4 &times; CC2640 radios</dd>
-            <dt>HS-C09978</dt><dd>USB dongle for Aruba/Extreme APs</dd>
-          </dl>
         </div>
       </div>
     </div>
@@ -591,6 +547,50 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 7: DOWN THE RABBIT HOLE (merged FCC + Infrastructure)
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s6">
+    <div class="eyebrow">Recon</div>
+    <div class="slide-title">Down the Rabbit Hole</div>
+
+    <p class="mission">
+      FCC filings are public. The AP product manual contained a full system architecture
+      diagram naming every backend component &mdash; the Rosetta Stone for the rest of the research.
+    </p>
+
+    <div class="two-col" style="max-width:1100px;align-items:start;">
+      <div>
+        <div class="shot-wrap" style="height:auto;max-height:280px;">
+          <img class="shot" src="images/hanshow-system-arch.jpg" alt="Hanshow ESL system architecture diagram from AP product manual">
+        </div>
+        <div class="shot-cap">Figure 1-5 from HS-C09978 Product Manual v1.0.0</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card card-green">
+          <div style="font-size:19px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">WHAT THE FILINGS REVEALED</div>
+          <ul style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);">
+            <li>&gt; Internal &amp; external hardware photos</li>
+            <li>&gt; PCB layouts with chip markings</li>
+            <li>&gt; <strong class="green">System architecture diagrams</strong></li>
+            <li>&gt; RF test reports with protocol details</li>
+            <li>&gt; Internal infrastructure component names</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div style="font-size:19px;letter-spacing:0.15em;color:var(--muted);margin-bottom:6px;">INTERNAL NAMES DISCOVERED</div>
+          <dl class="kv" style="font-size:18px;">
+            <dt>ESL-Working</dt><dd>Tag management &mdash; AP comms, RF commands</dd>
+            <dt>ShopWeb</dt><dd>Web UI &mdash; labels, templates, inventory</dd>
+            <dt>PriSmart</dt><dd>Smart retail API platform</dd>
+            <dt>HS-C09959</dt><dd>ESL controller &mdash; 4 &times; CC2640 radios</dd>
+            <dt>HS-C09978</dt><dd>USB dongle for Aruba/Extreme APs</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
        SLIDE 8: DOCKER HUB JACKPOT (trimmed to 3 cards)
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s7">
@@ -603,22 +603,22 @@
       actively maintained, sitting in a public repository.
     </p>
 
-    <div class="three-col" style="max-width:920px;">
+    <div class="three-col" style="max-width:1100px;">
       <div class="card card-amber">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
-        <p style="font-size:17px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
+        <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
       </div>
       <div class="card card-amber">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
-        <p style="font-size:17px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
+        <p style="font-size:19px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
       </div>
       <div class="card card-amber">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
-        <p style="font-size:17px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
+        <p style="font-size:19px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
       </div>
     </div>
 
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;max-width:920px;margin-left:auto;margin-right:auto;">
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;max-width:1100px;margin-left:auto;margin-right:auto;">
       <div class="shot-wrap" style="flex:1;min-width:280px;max-width:440px;">
         <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories including hanshowstack, hanshowshopweb, mybackend">
         <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:4px;">Docker Hub &mdash; 8 public repos, 205+ pulls</div>
@@ -649,7 +649,7 @@
       system actually works.
     </p>
 
-    <div class="two-col" style="max-width:900px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT WE DECOMPILED</div>
         <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
@@ -676,146 +676,16 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s9">
-    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
-    <div class="slide-title">Stack Findings</div>
-
-    <p class="mission">
-      We spun up the Docker stack locally and decompiled the JARs.
-      Default credentials, zero authentication, and a telemetry pipeline
-      that reaches back to China.
-    </p>
-
-    <div class="three-col" style="max-width:960px;">
-      <div class="card card-red" style="padding:14px 16px;">
-        <div style="font-size:15px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">API &amp; CREDENTIALS</div>
-        <ul style="list-style:none;font-size:15px;line-height:1.6;color:var(--text);">
-          <li>&gt; Zero auth on XML-RPC/REST API</li>
-          <li>&gt; Label mgmt, firmware push, cipher reset &mdash; all open</li>
-          <li>&gt; Path traversal in firmware upload</li>
-          <li>&gt; ShopWeb: <code>admin / admin</code></li>
-          <li>&gt; AP root: <code class="red">root / hanshow-imx6</code></li>
-          <li>&gt; DB: <code>hanshow / 000000</code></li>
-          <li>&gt; FTP: <code>hanshow / hanshow</code></li>
-          <li>&gt; Same root pw across <strong class="red">8+ tenants</strong></li>
-        </ul>
-      </div>
-      <div class="card card-amber" style="padding:14px 16px;">
-        <div style="font-size:15px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">CRYPTO FAILURES</div>
-        <ul style="list-style:none;font-size:15px;line-height:1.6;color:var(--text);">
-          <li>&gt; AES-128-ECB &mdash; no IV, no MAC</li>
-          <li>&gt; Cipher <strong class="amber">optional &amp; off by default</strong></li>
-          <li>&gt; Key from <code>timestamp &gt;&gt; 3</code>, stored next to ciphertext</li>
-          <li>&gt; Integrity: MD5 &rarr; CRC32</li>
-          <li>&gt; No signature verification on OTA</li>
-          <li>&gt; AP SSL opt-in, OpenSSL <span class="red">1.0.2d</span></li>
-        </ul>
-        <div class="divider" style="margin:6px 0;"></div>
-        <p style="font-size:14px;color:var(--text);line-height:1.3;">
-          Grep for <code>Signature</code>, <code>RSA</code>, <code>ECDSA</code>,
-          <code>.verify()</code> &mdash; <strong class="red">zero matches</strong>
-        </p>
-      </div>
-      <div class="card card-red" style="padding:14px 16px;">
-        <div style="font-size:15px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">TELEMETRY &amp; EXFIL</div>
-        <ul style="list-style:none;font-size:15px;line-height:1.6;color:var(--text);">
-          <li>&gt; <code>api.uplink.url</code> &rarr; callbacks to <code class="red">mushiapp.com</code></li>
-          <li>&gt; All tag events forwarded: bind, heartbeat, firmware ACK</li>
-          <li>&gt; Tag images stored on <strong class="red">Xiaomi FDS Beijing</strong>
-            (<code>cnbj1.fds.api.xiaomi.com</code>)</li>
-          <li>&gt; <code class="red">syswatch.hanshowcloud.com</code> &mdash; global fleet dashboard</li>
-          <li>&gt; OAuth secret: <code class="red">&ldquo;secret&rdquo;</code> in public JS</li>
-        </ul>
-        <div class="divider" style="margin:6px 0;"></div>
-        <p style="font-size:14px;color:var(--text);line-height:1.3;">
-          Layered telemetry: AP &rarr; elinker China_Net,
-          server &rarr; mushiapp callbacks,
-          fleet &rarr; syswatch.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 10: PWNING THE INFRASTRUCTURE
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s10">
-    <div class="eyebrow">Exploitation</div>
-    <div class="slide-title">Pwning the Infrastructure</div>
-
-    <p class="mission">
-      Every finding chains together. The Docker Hub images gave us the topology,
-      the creds, and the attack surface &mdash; here&rsquo;s how they compose into
-      full infrastructure compromise.
-    </p>
-
-    <div class="three-col" style="max-width:960px;">
-      <div class="card card-red">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 1: TAG FLEET VIA API</div>
-        <ol style="list-style:none;font-size:15px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> Docker Hub &rarr; pull stack images</li>
-          <li><strong class="amber">2.</strong> Extract <code>nginx-hanshow</code> config &rarr; real upstreams + customer vhosts</li>
-          <li><strong class="amber">3.</strong> ShopWeb: <code>admin/admin</code> &rarr; full management UI</li>
-          <li><strong class="amber">4.</strong> XML-RPC API &rarr; <strong class="red">zero auth</strong>, push images/firmware to any tag</li>
-        </ol>
-        <div class="divider"></div>
-        <p style="font-size:14px;color:var(--red);line-height:1.4;">
-          <strong>Impact:</strong> Mass price manipulation, arbitrary display content
-          across the entire fleet &mdash; no RF, no physical access.
-        </p>
-      </div>
-
-      <div class="card card-red">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 2: AP FLEET COMPROMISE</div>
-        <ol style="list-style:none;font-size:15px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> <code>root/hanshow-imx6</code> &mdash; same on every AP</li>
-          <li><strong class="amber">2.</strong> Confirmed across <strong class="red">8+ named production tenants</strong></li>
-          <li><strong class="amber">3.</strong> SSH &rarr; own elinker &rarr; own all 4 CC2640 radios</li>
-          <li><strong class="amber">4.</strong> Inject RF commands, exfil uplinks, pivot to tags</li>
-        </ol>
-        <div class="divider"></div>
-        <p style="font-size:14px;color:var(--red);line-height:1.4;">
-          <strong>Impact:</strong> Full RF infrastructure takeover. MITM every
-          tag&harr;server conversation. Lateral movement across tenants.
-        </p>
-      </div>
-
-      <div class="card card-red">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 3: SUPPLY CHAIN</div>
-        <ol style="list-style:none;font-size:15px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> Path traversal in firmware upload endpoint</li>
-          <li><strong class="amber">2.</strong> No signature verification on OTA packages</li>
-          <li><strong class="amber">3.</strong> Push malicious <code>rf.bin</code> to any radio</li>
-          <li><strong class="amber">4.</strong> <code>elinker</code> silently reflashes on next boot</li>
-        </ol>
-        <div class="divider"></div>
-        <p style="font-size:14px;color:var(--red);line-height:1.4;">
-          <strong>Impact:</strong> Persistent backdoor via unsigned firmware.
-          Survives factory reset. Propagates through normal update flow.
-        </p>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;">
-      <span class="pill pill-red">All three chains start from public Docker images</span>
-      <span class="pill pill-red">SSL off by default &mdash; OpenSSL 1.0.2d (2015)</span>
-      <span class="pill pill-amber">nginx-hanshow config leaked real customer vhost</span>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
        SLIDE 11: THE AP — HS-C09959 / ELINKER
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s11">
     <div class="eyebrow">Reverse Engineering</div>
     <div class="slide-title">Inside the HS-C09959</div>
 
-    <div class="two-col" style="max-width:920px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card" style="padding:14px 18px;">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">HARDWARE</div>
-        <dl class="kv" style="font-size:16px;">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">HARDWARE</div>
+        <dl class="kv" style="font-size:18px;">
           <dt>SoC</dt><dd>ARM Cortex-A7 (i.MX6)</dd>
           <dt>OS</dt><dd>Linux 4.1.15, BusyBox</dd>
           <dt>RF</dt><dd>4 &times; CC2640 radios over SPI</dd>
@@ -823,17 +693,17 @@
           <dt>Root creds</dt><dd><code class="red" style="color:var(--red);">root / hanshow-imx6</code></dd>
         </dl>
         <div class="divider" style="margin:6px 0;"></div>
-        <div style="font-size:15px;color:var(--text);line-height:1.4;">
+        <div style="font-size:19px;color:var(--text);line-height:1.4;">
           Same root password across <strong class="red">8+ production tenants</strong>.
         </div>
       </div>
       <div class="card card-red" style="padding:14px 18px;">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">ELINKER &mdash; FULL REMOTE C2 AGENT</div>
-        <p style="font-size:14px;line-height:1.3;color:var(--text);margin-bottom:6px;">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">ELINKER &mdash; FULL REMOTE C2 AGENT</div>
+        <p style="font-size:18px;line-height:1.3;color:var(--text);margin-bottom:6px;">
           <code>/home/elinker/bin/elinker</code> &mdash; 364 KB ARM ELF.
           Server sends <code>payload_id</code>, elinker executes <strong class="red">as root</strong>:
         </p>
-        <dl class="kv" style="font-size:13px;">
+        <dl class="kv" style="font-size:18px;">
           <dt><code class="red">0x5c</code></dt><dd><strong class="red">AP firmware upgrade</strong> &mdash; wget from server URL, flash NAND</dd>
           <dt><code class="red">0x7a</code></dt><dd><strong class="red">AP control</strong> &mdash; JSON &rarr; reboot, factory reset, reconfig network</dd>
           <dt><code>0x75</code></dt><dd>Bluetooth &mdash; enable, set password, reboot</dd>
@@ -843,36 +713,36 @@
           <dt><code>0x3e</code></dt><dd>Tag binding (association ACK)</dd>
         </dl>
         <div class="divider" style="margin:4px 0;"></div>
-        <p style="font-size:13px;color:var(--text);line-height:1.3;">
+        <p style="font-size:18px;color:var(--text);line-height:1.3;">
           12 payload types total. SSL <strong class="amber">opt-in, off by default</strong>.
           OpenSSL 1.0.2d (<span class="red">2015-era</span>).
         </p>
       </div>
     </div>
 
-    <div class="two-col" style="max-width:920px;margin-top:10px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;margin-top:10px;align-items:start;">
       <div class="card card-red" style="padding:14px 18px;">
-        <div style="font-size:16px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">CHINA_NET &mdash; EMBEDDED C2 SUBSYSTEM</div>
-        <p style="font-size:14px;line-height:1.4;color:var(--text);margin-bottom:6px;">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">CHINA_NET &mdash; EMBEDDED C2 SUBSYSTEM</div>
+        <p style="font-size:18px;line-height:1.4;color:var(--text);margin-bottom:6px;">
           Parallel command channel in <code>elinker</code>, separate from eslworking TLS.
           <strong class="red">Three dedicated threads</strong>:
         </p>
-        <dl class="kv" style="font-size:15px;">
+        <dl class="kv" style="font-size:19px;">
           <dt>Discovery</dt><dd>Joins multicast <code class="red">238.0.0.8</code> &rarr; receives <code>config_host</code></dd>
           <dt>Status</dt><dd>HTTP POST to resolved host (<code>gwStatusReportURL</code>)</dd>
           <dt>Command</dt><dd><strong class="red">Decrypts inbound commands</strong> via <code>private_key.pem</code></dd>
           <dt>reConfig</dt><dd>Remote AP reconfiguration over the wire</dd>
         </dl>
         <div class="divider" style="margin:6px 0;"></div>
-        <p style="font-size:14px;color:var(--text);line-height:1.3;">
+        <p style="font-size:18px;color:var(--text);line-height:1.3;">
           Fallback: <code>wan_config_server_addr</code> (our unit &rarr; <code class="amber">hanshowcloud.net</code>).
           LWM2M/CoAP IoT mgmt also embedded. NTP &rarr; <code class="red">ntp1.aliyun.com</code> / <code>Asia/Shanghai</code>.
         </p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div class="card card-red" style="padding:12px 16px;">
-          <div style="font-size:15px;letter-spacing:0.15em;color:var(--red);margin-bottom:4px;">THE KILL CHAIN</div>
-          <ul style="list-style:none;font-size:13px;line-height:1.5;color:var(--text);">
+          <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:4px;">THE KILL CHAIN</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.5;color:var(--text);">
             <li>&gt; <code>0x7a</code> repoints <code>ew_ipaddr</code> &rarr; <strong class="red">hijack entire AP fleet</strong></li>
             <li>&gt; <code>0x7a</code> rewrites <code>/etc/resolv.conf</code> &rarr; <strong class="red">DNS poisoning</strong></li>
             <li>&gt; <code>0x5c</code> + <code>wget --no-check-certificate</code> &rarr; <strong class="red">full OS replace</strong></li>
@@ -882,8 +752,8 @@
           </ul>
         </div>
         <div class="card card-amber" style="padding:12px 16px;">
-          <div style="font-size:14px;letter-spacing:0.15em;color:var(--amber);margin-bottom:4px;">ALSO</div>
-          <ul style="list-style:none;font-size:13px;line-height:1.4;color:var(--text);">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:4px;">ALSO</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.4;color:var(--text);">
             <li>&gt; Silent radio fw revert on boot failure</li>
             <li>&gt; <code>firmwareupgrade.sh</code>: <strong class="red">shell injection</strong> via unquoted <code>$filename</code></li>
             <li>&gt; Our unit: <strong class="amber">aldi-sued-prd.hanshowcloud.net</strong></li>
@@ -906,10 +776,10 @@
       the radio, and the protocol are all commercially available.
     </p>
 
-    <div class="two-col" style="max-width:920px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-amber">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">THE MCU: TELINK TLSR8359</div>
-        <dl class="kv" style="font-size:17px;">
+        <dl class="kv" style="font-size:19px;">
           <dt>Arch</dt><dd><strong class="amber">TC32</strong> &mdash; Telink&rsquo;s own 32-bit core,
             <em>not</em> ARM Cortex</dd>
           <dt>Why</dt><dd>avoids ARM licensing fees entirely</dd>
@@ -917,7 +787,7 @@
           <dt>SDK</dt><dd><code>tc_platform_sdk</code> &mdash; full RF demo code included</dd>
         </dl>
         <div class="divider"></div>
-        <p style="font-size:16px;color:var(--text);line-height:1.5;">
+        <p style="font-size:18px;color:var(--text);line-height:1.5;">
           Telink markets a complete
           <strong class="green">ESL reference design</strong>
           around this chip &mdash; tag firmware, AP firmware, protocol stack, even
@@ -927,7 +797,7 @@
 
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THE RF: SHOCKBURST REIMPLEMENTATION</div>
-        <dl class="kv" style="font-size:17px;">
+        <dl class="kv" style="font-size:19px;">
           <dt>Protocol</dt><dd><code>RF_PRIVATE_500K</code> &mdash; Telink&rsquo;s &ldquo;proprietary mode&rdquo;</dd>
           <dt>Based on</dt><dd>Nordic Enhanced ShockBurst architecture</dd>
           <dt>PHY</dt><dd>500 kbps GFSK, 5&times; bit-expansion &rarr; 100k logical</dd>
@@ -936,7 +806,7 @@
           <dt>Framing</dt><dd><code>reg 0x404 |= 0x03</code> &mdash; &ldquo;private header mode&rdquo;</dd>
         </dl>
         <div class="divider"></div>
-        <p style="font-size:16px;color:var(--text);line-height:1.5;">
+        <p style="font-size:18px;color:var(--text);line-height:1.5;">
           Not bit-compatible with Nordic &mdash;
           a <strong class="red">clean-room architectural clone</strong>.
           The SDK even calls it &ldquo;ShockBurst&nbsp;Mode&nbsp;3.&rdquo;
@@ -964,10 +834,10 @@
       unobfuscated, with every command, response, and TLV record structure documented in code.
     </p>
 
-    <div class="two-col" style="max-width:920px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT THE SOURCE REVEALED</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.8;color:var(--text);">
+        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
           <li>&gt; Full NFC APDU command set (reqtypes 0x00&ndash;0x35+)</li>
           <li>&gt; TLV sub-record definitions &amp; encoding</li>
           <li>&gt; AES key management &mdash; default key hardcoded</li>
@@ -978,7 +848,7 @@
       </div>
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">HANDYLINK&rsquo;S OWN FINDINGS</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.8;color:var(--text);">
+        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
           <li>&gt; <strong class="red">AES key in cleartext</strong> in source &amp; shared prefs</li>
           <li>&gt; No certificate pinning on API calls</li>
           <li>&gt; Hardcoded server endpoints for Hanshow cloud</li>
@@ -989,9 +859,9 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:920px;margin-top:12px;">
-      <div style="font-size:15px;color:var(--muted);margin-bottom:4px;">HOW WE USED IT</div>
-      <div style="font-size:17px;color:var(--text);line-height:1.6;">
+    <div class="card" style="max-width:1100px;margin-top:12px;">
+      <div style="font-size:19px;color:var(--muted);margin-bottom:4px;">HOW WE USED IT</div>
+      <div style="font-size:19px;color:var(--text);line-height:1.6;">
         HandyLink turned NFC from an opaque ISO 14443 interface into a
         <strong class="green">fully documented command channel</strong>. Every tool we
         built &mdash; <code>nfc_osd15_push.py</code>, <code>nfc_key_reset.py</code>,
@@ -1015,10 +885,10 @@
       three screen sizes. The &ldquo;encryption&rdquo; is authentication theater.
     </p>
 
-    <div class="two-col" style="max-width:920px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THE &ldquo;SECURITY&rdquo; MODEL</div>
-        <dl class="kv" style="font-size:17px;">
+        <dl class="kv" style="font-size:19px;">
           <dt>Transport</dt><dd>ISO 14443-4A (NFC-A, 13.56 MHz)</dd>
           <dt>Auth</dt><dd>AES-128-ECB challenge-response</dd>
           <dt>Key</dt><dd><strong class="red">0xFF &times; 16</strong> &mdash; factory default, never rotated</dd>
@@ -1026,7 +896,7 @@
           <dt>Key rotation</dt><dd>Supported (reqtype 0x02) &mdash; <strong class="red">never used in practice</strong></dd>
         </dl>
         <div class="divider"></div>
-        <p style="font-size:16px;color:var(--text);line-height:1.5;">
+        <p style="font-size:18px;color:var(--text);line-height:1.5;">
           Two APDUs to authenticate. After that, the tag accepts
           <strong class="red">any command byte</strong> &mdash; provisioning, binding,
           content push, page switch, AES key reset, firmware triggers.
@@ -1034,7 +904,7 @@
       </div>
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">CONFIRMED NFC REQTYPES</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.8;color:var(--text);">
+        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
           <li><span class="green">&check;</span> <code>0x00</code> &mdash; Page switch (display slot control)</li>
           <li><span class="green">&check;</span> <code>0x09</code> &mdash; RF check-in at 10&times; rate</li>
           <li><span class="green">&check;</span> <code>0x0B</code> / <code>0x11</code> &mdash; QC test pages</li>
@@ -1043,7 +913,7 @@
           <li><span class="green">&check;</span> <code>0x0F</code> &mdash; Page refresh (redraw stored display)</li>
         </ul>
         <div class="divider"></div>
-        <p style="font-size:15px;color:var(--text);line-height:1.4;">
+        <p style="font-size:19px;color:var(--text);line-height:1.4;">
           No per-command authorization. The handshake is the <em>only</em> gate.
         </p>
       </div>
@@ -1064,33 +934,33 @@
     <div class="slide-title">NFC-Initiated Attack Chain</div>
 
     <div class="chain">
-      <div class="chain-step active" style="border-color:var(--green);">Phase 1<br><span class="dim" style="font-size:13px;">NFC Gate<br><span class="green">AES 0xFF&times;16</span></span></div>
+      <div class="chain-step active" style="border-color:var(--green);">Phase 1<br><span class="dim" style="font-size:18px;">NFC Gate<br><span class="green">AES 0xFF&times;16</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active" style="border-color:var(--green);">Phase 2<br><span class="dim" style="font-size:13px;">NFC Bind<br><span class="green">0x81 &rarr; RF</span></span></div>
+      <div class="chain-step active" style="border-color:var(--green);">Phase 2<br><span class="dim" style="font-size:18px;">NFC Bind<br><span class="green">0x81 &rarr; RF</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active" style="border-color:var(--red);">Phase 3<br><span class="dim" style="font-size:13px;">RF Echo-Ack<br><span class="red">51ms window</span></span></div>
+      <div class="chain-step active" style="border-color:var(--red);">Phase 3<br><span class="dim" style="font-size:18px;">RF Echo-Ack<br><span class="red">51ms window</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active" style="border-color:var(--red);">Phase 4<br><span class="dim" style="font-size:13px;">RF Commission<br><span class="red">0x93&rarr;0x94</span></span></div>
+      <div class="chain-step active" style="border-color:var(--red);">Phase 4<br><span class="dim" style="font-size:18px;">RF Commission<br><span class="red">0x93&rarr;0x94</span></span></div>
       <div class="chain-arrow">&rarr;</div>
-      <div class="chain-step active" style="border-color:var(--red);">Phase 5<br><span class="dim" style="font-size:13px;">RF Content<br><span class="red">0x61 push</span></span></div>
+      <div class="chain-step active" style="border-color:var(--red);">Phase 5<br><span class="dim" style="font-size:18px;">RF Content<br><span class="red">0x61 push</span></span></div>
     </div>
 
     <div style="display:flex;gap:16px;justify-content:center;margin:8px 0 4px;">
-      <span style="font-size:14px;color:var(--green);">&FilledSmallSquare; NFC phases (phone / Flipper)</span>
-      <span style="font-size:14px;color:var(--red);">&FilledSmallSquare; RF phases (rogue AP / SDR)</span>
+      <span style="font-size:18px;color:var(--green);">&FilledSmallSquare; NFC phases (phone / Flipper)</span>
+      <span style="font-size:18px;color:var(--red);">&FilledSmallSquare; RF phases (rogue AP / SDR)</span>
     </div>
 
-    <div class="two-col" style="max-width:900px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">THE CRITICAL INSIGHT</div>
-        <p style="font-size:17px;line-height:1.6;color:var(--text);">
+        <p style="font-size:19px;line-height:1.6;color:var(--text);">
           NFC bind (0x81) fires the tag&rsquo;s RF uplink burst directly &mdash; no provisioning step needed.
           The handshake is the <em>only</em> gate, and the default key opens it on every tag we tested.
         </p>
       </div>
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">WHY THIS WORKS</div>
-        <p style="font-size:17px;line-height:1.6;color:var(--text);">
+        <p style="font-size:19px;line-height:1.6;color:var(--text);">
           NFC: AES-128 auth with <strong class="red">default key 0xFF&times;16</strong> on every tag &mdash;
           handshake completes, full command set unlocked.
           RF: encryption optional &amp; <strong class="red">off by default</strong>.
@@ -1107,13 +977,13 @@
     <div class="phase-label">Phases 2 &amp; 3</div>
     <div class="slide-title">RF Uplink &amp; Echo-Ack</div>
 
-    <div class="two-col" style="max-width:900px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">NFC BIND TRIGGER</div>
         <p style="font-size:18px;line-height:1.6;color:var(--text);margin-bottom:10px;">
           Once through the NFC gate, a bind command (0x81) makes the tag fire RF uplink bursts.
         </p>
-        <dl class="kv" style="font-size:17px;">
+        <dl class="kv" style="font-size:19px;">
           <dt>Channel</dt><dd>2 (2401 MHz)</dd>
           <dt>Data rate</dt><dd>500 kbps</dd>
           <dt>Encoding</dt><dd>5&times;-bit-repetition</dd>
@@ -1126,7 +996,7 @@
         <p style="font-size:18px;line-height:1.6;color:var(--text);margin-bottom:10px;">
           Our responder must reply within <strong class="amber">51 ms</strong> of each tag burst.
         </p>
-        <ul style="list-style:none;font-size:17px;line-height:1.7;color:var(--text);">
+        <ul style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);">
           <li>&gt; Echo-ack frame: 9 bytes</li>
           <li>&gt; Dual-TX strategy: 5&times;-sim + native 500k</li>
           <li>&gt; ~1.3 ms RX-done to TX-start</li>
@@ -1136,9 +1006,9 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:920px;margin-top:14px;padding:16px 20px;">
-      <div style="font-size:15px;letter-spacing:0.12em;color:var(--muted);margin-bottom:12px;">TAG UPLINK &mdash; CHECK-IN FRAME (ctrl 0x91, 32 logical bytes decoded from 180 physical)</div>
-      <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:15px;line-height:1;">
+    <div class="card" style="max-width:1100px;margin-top:14px;padding:16px 20px;">
+      <div style="font-size:19px;letter-spacing:0.12em;color:var(--muted);margin-bottom:12px;">TAG UPLINK &mdash; CHECK-IN FRAME (ctrl 0x91, 32 logical bytes decoded from 180 physical)</div>
+      <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:19px;line-height:1;">
         <div style="text-align:center;">
           <div style="display:flex;gap:2px;">
             <span style="background:#1a331a;color:var(--muted);padding:5px 6px;border-radius:2px;">F8</span>
@@ -1214,9 +1084,9 @@
       </div>
     </div>
 
-    <div class="card" style="max-width:920px;margin-top:10px;padding:16px 20px;">
-      <div style="font-size:15px;letter-spacing:0.12em;color:var(--muted);margin-bottom:12px;">OUR RESPONSE &mdash; ECHO-ACK (9 bytes, native 500 kbps, access code = esl_id)</div>
-      <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:15px;line-height:1;">
+    <div class="card" style="max-width:1100px;margin-top:10px;padding:16px 20px;">
+      <div style="font-size:19px;letter-spacing:0.12em;color:var(--muted);margin-bottom:12px;">OUR RESPONSE &mdash; ECHO-ACK (9 bytes, native 500 kbps, access code = esl_id)</div>
+      <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:19px;line-height:1;">
         <div style="text-align:center;">
           <div style="display:flex;gap:2px;">
             <span style="background:#2a5a1a;color:var(--green);padding:5px 7px;border-radius:2px;font-weight:bold;">52</span>
@@ -1252,7 +1122,7 @@
           <div style="font-size:11px;color:var(--text);margin-top:4px;font-family:var(--sans);">CRC-16</div>
         </div>
       </div>
-      <div style="font-size:13px;color:var(--muted);margin-top:10px;line-height:1.4;">
+      <div style="font-size:18px;color:var(--muted);margin-top:10px;line-height:1.4;">
         Tag&rsquo;s RX access code = its own <code>esl_id</code>, not master_id &mdash;
         reply must be addressed to the specific tag within <strong class="amber">51 ms</strong>
       </div>
@@ -1267,14 +1137,14 @@
     <div class="slide-title">Commission &amp; Content Push</div>
 
     <!-- Commission flow diagram -->
-    <div class="card" style="max-width:940px;padding:14px 20px;">
-      <div style="font-size:15px;letter-spacing:0.12em;color:var(--muted);margin-bottom:10px;">RF COMMISSION &mdash; 3-FRAME HANDSHAKE</div>
-      <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;">
+    <div class="card" style="max-width:1100px;padding:14px 20px;">
+      <div style="font-size:19px;letter-spacing:0.12em;color:var(--muted);margin-bottom:10px;">RF COMMISSION &mdash; 3-FRAME HANDSHAKE</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:19px;">
 
         <div style="display:flex;align-items:center;gap:10px;">
-          <span style="color:var(--red);min-width:80px;text-align:right;font-size:13px;">Rogue AP</span>
+          <span style="color:var(--red);min-width:80px;text-align:right;font-size:18px;">Rogue AP</span>
           <span style="color:var(--green);font-weight:bold;">&rarr;</span>
-          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:14px;">
+          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:18px;">
             <div style="text-align:center;">
               <div style="display:flex;gap:2px;">
                 <span style="background:#2a5a1a;color:var(--green);padding:4px 5px;border-radius:2px;font-weight:bold;">93</span>
@@ -1303,13 +1173,13 @@
               <div style="font-size:10px;color:#66cccc;margin-top:3px;font-family:var(--sans);">store_key &bull; PAN &bull; slot &bull; channel</div>
             </div>
           </div>
-          <span style="color:var(--muted);font-size:13px;font-family:var(--sans);margin-left:auto;">assigns tag to <strong class="red">our PAN</strong></span>
+          <span style="color:var(--muted);font-size:18px;font-family:var(--sans);margin-left:auto;">assigns tag to <strong class="red">our PAN</strong></span>
         </div>
 
         <div style="display:flex;align-items:center;gap:10px;">
-          <span style="color:var(--amber);min-width:80px;text-align:right;font-size:13px;">Tag</span>
+          <span style="color:var(--amber);min-width:80px;text-align:right;font-size:18px;">Tag</span>
           <span style="color:var(--amber);font-weight:bold;">&larr;</span>
-          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:14px;">
+          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:18px;">
             <div style="text-align:center;">
               <div style="display:flex;gap:2px;">
                 <span style="background:#3a2a00;color:var(--amber);padding:4px 5px;border-radius:2px;font-weight:bold;">94</span>
@@ -1332,13 +1202,13 @@
               <div style="font-size:10px;color:var(--red);margin-top:3px;font-family:var(--sans);">seq&thinsp;&check;</div>
             </div>
           </div>
-          <span style="color:var(--muted);font-size:13px;font-family:var(--sans);margin-left:auto;">echoes seq + assignment &mdash; <strong class="amber">~7.5 ms</strong></span>
+          <span style="color:var(--muted);font-size:18px;font-family:var(--sans);margin-left:auto;">echoes seq + assignment &mdash; <strong class="amber">~7.5 ms</strong></span>
         </div>
 
         <div style="display:flex;align-items:center;gap:10px;">
-          <span style="color:var(--red);min-width:80px;text-align:right;font-size:13px;">Rogue AP</span>
+          <span style="color:var(--red);min-width:80px;text-align:right;font-size:18px;">Rogue AP</span>
           <span style="color:var(--green);font-weight:bold;">&rarr;</span>
-          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:14px;">
+          <div style="display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:18px;">
             <div style="text-align:center;">
               <div style="display:flex;gap:2px;">
                 <span style="background:#2a5a1a;color:var(--green);padding:4px 5px;border-radius:2px;font-weight:bold;">51</span>
@@ -1352,15 +1222,15 @@
               <div style="font-size:10px;color:var(--red);margin-top:3px;font-family:var(--sans);">seq&thinsp;&check;</div>
             </div>
           </div>
-          <span style="color:var(--muted);font-size:13px;font-family:var(--sans);margin-left:auto;">tag now <strong class="green">bound to rogue PAN</strong></span>
+          <span style="color:var(--muted);font-size:18px;font-family:var(--sans);margin-left:auto;">tag now <strong class="green">bound to rogue PAN</strong></span>
         </div>
       </div>
     </div>
 
     <!-- Content push frame -->
-    <div class="card" style="max-width:940px;margin-top:10px;padding:14px 20px;">
-      <div style="font-size:15px;letter-spacing:0.12em;color:var(--muted);margin-bottom:10px;">CONTENT PUSH &mdash; FRAGMENTED IMAGE DELIVERY (ctrl 0x61)</div>
-      <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:14px;line-height:1;">
+    <div class="card" style="max-width:1100px;margin-top:10px;padding:14px 20px;">
+      <div style="font-size:19px;letter-spacing:0.12em;color:var(--muted);margin-bottom:10px;">CONTENT PUSH &mdash; FRAGMENTED IMAGE DELIVERY (ctrl 0x61)</div>
+      <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:18px;line-height:1;">
         <div style="text-align:center;">
           <div style="display:flex;gap:2px;">
             <span style="background:#2a5a1a;color:var(--green);padding:4px 5px;border-radius:2px;font-weight:bold;">61</span>
@@ -1398,13 +1268,13 @@
           <div style="font-size:10px;color:var(--text);margin-top:3px;font-family:var(--sans);">CRC-16</div>
         </div>
       </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--text);line-height:1.5;">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:18px;color:var(--text);line-height:1.5;">
         <span>&gt; 14-bit fragment index &mdash; up to 16K fragments per image</span>
         <span>&gt; Last fragment flagged <code style="color:var(--red);">0xC0</code> &rarr; triggers e-paper refresh</span>
         <span>&gt; Multi-pass redundant delivery for RF resilience</span>
       </div>
       <div class="divider" style="margin:8px 0;"></div>
-      <p style="font-size:15px;color:var(--text);line-height:1.4;">
+      <p style="font-size:19px;color:var(--text);line-height:1.4;">
         Full pipeline: PNG &rarr; BWRY encoder &rarr; GZIP &rarr; TLV &rarr; 0x61 fragments &rarr; <strong class="green">arbitrary image on any in-range tag</strong>
       </p>
     </div>
@@ -1429,14 +1299,14 @@
       <div class="chain-step" style="border-color:var(--red);color:var(--red);">Step 5<br><span style="font-size:12px;color:var(--dim);">Full OTA<br>Control</span></div>
     </div>
 
-    <div class="two-col" style="max-width:920px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-green">
-        <div style="font-size:17px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">RF STEERING &amp; HIJACK SEQUENCE</div>
-        <p style="font-size:15px;line-height:1.5;color:var(--text);margin-bottom:10px;">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">RF STEERING &amp; HIJACK SEQUENCE</div>
+        <p style="font-size:19px;line-height:1.5;color:var(--text);margin-bottom:10px;">
           A rogue AP (<strong class="amber">&lt;$15 HW</strong>) takes over any unlocked/searching
           retail ESL over 2.4 GHz GFSK with <strong class="red">zero store network or physical access</strong>:
         </p>
-        <dl class="kv" style="font-size:15px;">
+        <dl class="kv" style="font-size:19px;">
           <dt>Beacon</dt><dd><code>0x14</code> PAN-agnostic (<code>B1 36 7C CA</code>) &rarr; Ch X / Slot Y</dd>
           <dt>Stage-1</dt><dd><code>0x10</code> sync train (<code>A1 35 7B DA</code>) locks tag onto Ch X</dd>
           <dt>Uplink</dt><dd><code>0x51 sub=0x03</code> + <code>0x96</code> re-assoc opens reply window</dd>
@@ -1446,12 +1316,12 @@
       </div>
 
       <div class="card card-red">
-        <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">POST-TAKEOVER IMPACT</div>
-        <p style="font-size:15px;line-height:1.5;color:var(--text);margin-bottom:10px;">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">POST-TAKEOVER IMPACT</div>
+        <p style="font-size:19px;line-height:1.5;color:var(--text);margin-bottom:10px;">
           Once re-commissioned, the attacker owns the 32-bit Store Key and holds
           <strong class="red">persistent, exclusive RF control</strong>:
         </p>
-        <ul style="list-style:none;font-size:15px;line-height:1.7;color:var(--text);">
+        <ul style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);">
           <li>&gt; Display defacement &amp; price manipulation via BWRY OTA (<code>0x0F</code> / <code>0x17</code>)</li>
           <li>&gt; Instant fleet page switch via quick-control (<code>0x32</code>)</li>
           <li>&gt; Remote NFC policy bypass &mdash; overwrite NFC lock over RF (<code>TLV 0x11 sub 0x16</code>)</li>
@@ -1461,30 +1331,160 @@
       </div>
     </div>
 
-    <div class="card card-amber" style="max-width:920px;margin-top:12px;padding:14px 20px;">
+    <div class="card card-amber" style="max-width:1100px;margin-top:12px;padding:14px 20px;">
       <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:16px;">
         <div>
-          <div style="font-size:13px;letter-spacing:0.1em;color:var(--green);font-weight:bold;margin-bottom:4px;">EMPIRICALLY VERIFIED</div>
-          <div style="font-size:14px;color:var(--text);line-height:1.4;">
+          <div style="font-size:18px;letter-spacing:0.1em;color:var(--green);font-weight:bold;margin-bottom:4px;">EMPIRICALLY VERIFIED</div>
+          <div style="font-size:18px;color:var(--text);line-height:1.4;">
             Confirmed end-to-end on self-owned <strong>1.54&rdquo;, 2.66&rdquo;, and 4.20&rdquo;</strong>
             BWRY Nebular Pro ESLs in the unlocked/searching state.
           </div>
         </div>
         <div style="border-left:1px solid rgba(210,153,34,0.3);padding-left:16px;">
-          <div style="font-size:13px;letter-spacing:0.1em;color:var(--amber);font-weight:bold;margin-bottom:4px;">ACTIVELY LOCKED TAGS</div>
-          <div style="font-size:14px;color:var(--text);line-height:1.4;">
+          <div style="font-size:18px;letter-spacing:0.1em;color:var(--amber);font-weight:bold;margin-bottom:4px;">ACTIVELY LOCKED TAGS</div>
+          <div style="font-size:18px;color:var(--text);line-height:1.4;">
             Continuously phase-locked tags do not scan for <code>0x14</code> while locked;
             takeover occurs on boot, sync loss, or non-continuous beaconing.
           </div>
         </div>
         <div style="border-left:1px solid rgba(210,153,34,0.3);padding-left:16px;">
-          <div style="font-size:13px;letter-spacing:0.1em;color:var(--amber);font-weight:bold;margin-bottom:4px;">FORCED DESYNC (UNTESTED)</div>
-          <div style="font-size:14px;color:var(--text);line-height:1.4;">
+          <div style="font-size:18px;letter-spacing:0.1em;color:var(--amber);font-weight:bold;margin-bottom:4px;">FORCED DESYNC (UNTESTED)</div>
+          <div style="font-size:18px;color:var(--text);line-height:1.4;">
             Overpowering a store AP&rsquo;s <code>A1 35 7B DA</code> window to trigger
             <code>0x97</code> is theoretical; bench tests showed it is non-trivial.
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s9">
+    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
+    <div class="slide-title">Stack Findings</div>
+
+    <p class="mission">
+      We spun up the Docker stack locally and decompiled the JARs.
+      Default credentials, zero authentication, and a telemetry pipeline
+      that reaches back to China.
+    </p>
+
+    <div class="three-col" style="max-width:1100px;">
+      <div class="card card-red" style="padding:14px 16px;">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">API &amp; CREDENTIALS</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
+          <li>&gt; Zero auth on XML-RPC/REST API</li>
+          <li>&gt; Label mgmt, firmware push, cipher reset &mdash; all open</li>
+          <li>&gt; Path traversal in firmware upload</li>
+          <li>&gt; ShopWeb: <code>admin / admin</code></li>
+          <li>&gt; AP root: <code class="red">root / hanshow-imx6</code></li>
+          <li>&gt; DB: <code>hanshow / 000000</code></li>
+          <li>&gt; FTP: <code>hanshow / hanshow</code></li>
+          <li>&gt; Same root pw across <strong class="red">8+ tenants</strong></li>
+        </ul>
+      </div>
+      <div class="card card-amber" style="padding:14px 16px;">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">CRYPTO FAILURES</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
+          <li>&gt; AES-128-ECB &mdash; no IV, no MAC</li>
+          <li>&gt; Cipher <strong class="amber">optional &amp; off by default</strong></li>
+          <li>&gt; Key from <code>timestamp &gt;&gt; 3</code>, stored next to ciphertext</li>
+          <li>&gt; Integrity: MD5 &rarr; CRC32</li>
+          <li>&gt; No signature verification on OTA</li>
+          <li>&gt; AP SSL opt-in, OpenSSL <span class="red">1.0.2d</span></li>
+        </ul>
+        <div class="divider" style="margin:6px 0;"></div>
+        <p style="font-size:18px;color:var(--text);line-height:1.3;">
+          Grep for <code>Signature</code>, <code>RSA</code>, <code>ECDSA</code>,
+          <code>.verify()</code> &mdash; <strong class="red">zero matches</strong>
+        </p>
+      </div>
+      <div class="card card-red" style="padding:14px 16px;">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">TELEMETRY &amp; EXFIL</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
+          <li>&gt; <code>api.uplink.url</code> &rarr; callbacks to <code class="red">mushiapp.com</code></li>
+          <li>&gt; All tag events forwarded: bind, heartbeat, firmware ACK</li>
+          <li>&gt; Tag images stored on <strong class="red">Xiaomi FDS Beijing</strong>
+            (<code>cnbj1.fds.api.xiaomi.com</code>)</li>
+          <li>&gt; <code class="red">syswatch.hanshowcloud.com</code> &mdash; global fleet dashboard</li>
+          <li>&gt; OAuth secret: <code class="red">&ldquo;secret&rdquo;</code> in public JS</li>
+        </ul>
+        <div class="divider" style="margin:6px 0;"></div>
+        <p style="font-size:18px;color:var(--text);line-height:1.3;">
+          Layered telemetry: AP &rarr; elinker China_Net,
+          server &rarr; mushiapp callbacks,
+          fleet &rarr; syswatch.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 10: PWNING THE INFRASTRUCTURE
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s10">
+    <div class="eyebrow">Exploitation</div>
+    <div class="slide-title">Pwning the Infrastructure</div>
+
+    <p class="mission">
+      Every finding chains together. The Docker Hub images gave us the topology,
+      the creds, and the attack surface &mdash; here&rsquo;s how they compose into
+      full infrastructure compromise.
+    </p>
+
+    <div class="three-col" style="max-width:1100px;">
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 1: TAG FLEET VIA API</div>
+        <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
+          <li><strong class="amber">1.</strong> Docker Hub &rarr; pull stack images</li>
+          <li><strong class="amber">2.</strong> Extract <code>nginx-hanshow</code> config &rarr; real upstreams + customer vhosts</li>
+          <li><strong class="amber">3.</strong> ShopWeb: <code>admin/admin</code> &rarr; full management UI</li>
+          <li><strong class="amber">4.</strong> XML-RPC API &rarr; <strong class="red">zero auth</strong>, push images/firmware to any tag</li>
+        </ol>
+        <div class="divider"></div>
+        <p style="font-size:18px;color:var(--red);line-height:1.4;">
+          <strong>Impact:</strong> Mass price manipulation, arbitrary display content
+          across the entire fleet &mdash; no RF, no physical access.
+        </p>
+      </div>
+
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 2: AP FLEET COMPROMISE</div>
+        <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
+          <li><strong class="amber">1.</strong> <code>root/hanshow-imx6</code> &mdash; same on every AP</li>
+          <li><strong class="amber">2.</strong> Confirmed across <strong class="red">8+ named production tenants</strong></li>
+          <li><strong class="amber">3.</strong> SSH &rarr; own elinker &rarr; own all 4 CC2640 radios</li>
+          <li><strong class="amber">4.</strong> Inject RF commands, exfil uplinks, pivot to tags</li>
+        </ol>
+        <div class="divider"></div>
+        <p style="font-size:18px;color:var(--red);line-height:1.4;">
+          <strong>Impact:</strong> Full RF infrastructure takeover. MITM every
+          tag&harr;server conversation. Lateral movement across tenants.
+        </p>
+      </div>
+
+      <div class="card card-red">
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 3: SUPPLY CHAIN</div>
+        <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
+          <li><strong class="amber">1.</strong> Path traversal in firmware upload endpoint</li>
+          <li><strong class="amber">2.</strong> No signature verification on OTA packages</li>
+          <li><strong class="amber">3.</strong> Push malicious <code>rf.bin</code> to any radio</li>
+          <li><strong class="amber">4.</strong> <code>elinker</code> silently reflashes on next boot</li>
+        </ol>
+        <div class="divider"></div>
+        <p style="font-size:18px;color:var(--red);line-height:1.4;">
+          <strong>Impact:</strong> Persistent backdoor via unsigned firmware.
+          Survives factory reset. Propagates through normal update flow.
+        </p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;">
+      <span class="pill pill-red">All three chains start from public Docker images</span>
+      <span class="pill pill-red">SSL off by default &mdash; OpenSSL 1.0.2d (2015)</span>
+      <span class="pill pill-amber">nginx-hanshow config leaked real customer vhost</span>
     </div>
   </div>
 
@@ -1510,7 +1510,7 @@
       </div>
     </div>
 
-    <div class="two-col" style="max-width:900px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">PHYSICAL PROXIMITY</div>
         <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
@@ -1531,14 +1531,58 @@
       </div>
     </div>
 
-    <div class="card card-amber" style="max-width:900px;margin-top:12px;">
+    <div class="card card-amber" style="max-width:1100px;margin-top:12px;">
       <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">THEY KNOW</div>
-      <p style="font-size:17px;color:var(--text);line-height:1.6;">
+      <p style="font-size:19px;color:var(--text);line-height:1.6;">
         Hanshow&rsquo;s March 2025 IPO prospectus lists R&amp;D project #8 &mdash; &ldquo;5th-gen ESL
         communication system&rdquo; (&#165;26M budget) &mdash; with <strong class="amber">&ldquo;security
         and NFC enhancement&rdquo;</strong> as explicit development targets.
         The vulnerabilities in this talk exist in the <em>current</em> production generation.
       </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 20: SUMMARY & CALL TO ACTION
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s21">
+    <div class="eyebrow">Takeaways</div>
+    <div class="slide-title">Summary &amp; Call to Action</div>
+
+    <div class="three-col" style="max-width:1100px;align-items:start;">
+      <div class="card card-red">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THREE ATTACK VECTORS</div>
+        <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+          <li>&gt; <strong class="red">NFC</strong> &mdash; tap to provision, bind, and commission any tag</li>
+          <li>&gt; <strong class="red">RF steering</strong> &mdash; pure over-the-air hijack of unlocked tags</li>
+          <li>&gt; <strong class="red">Network</strong> &mdash; unauth API, firmware push, path traversal</li>
+        </ul>
+      </div>
+      <div class="card card-amber">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">WHAT NEEDS TO CHANGE</div>
+        <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+          <li>&gt; Per-tag NFC keys &mdash; not 0xFF &times; 16 everywhere</li>
+          <li>&gt; RF authentication &mdash; MAC/HMAC on all control frames</li>
+          <li>&gt; Firmware signing &mdash; actual signature verification</li>
+          <li>&gt; API authentication &mdash; on every endpoint</li>
+        </ul>
+      </div>
+      <div class="card card-green">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">FUTURE RESEARCH</div>
+        <ul style="list-style:none;font-size:18px;line-height:1.7;color:var(--text);">
+          <li>&gt; Forced desync attacks on locked tags</li>
+          <li>&gt; OTA firmware persistence via dual-bank mechanism</li>
+          <li>&gt; Cross-vendor ESL protocol comparison</li>
+          <li>&gt; Hanshow V5.0 &ldquo;security enhancement&rdquo; analysis</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:1100px;margin-top:14px;text-align:center;">
+      <span style="font-size:19px;color:var(--text);">
+        <strong class="amber">1 billion+ labels deployed</strong> on infrastructure where
+        security was not a design constraint &mdash; it was a checkbox on a roadmap.
+      </span>
     </div>
   </div>
 
@@ -1549,7 +1593,7 @@
     <div class="eyebrow">Acknowledgments</div>
     <div class="slide-title">Sources &amp; Research Citations</div>
 
-    <div class="two-col" style="max-width:900px;align-items:start;">
+    <div class="two-col" style="max-width:1100px;align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">KEY CONTRIBUTORS</div>
         <ul style="list-style:none;font-size:19px;line-height:2;color:var(--text);">
@@ -1559,7 +1603,7 @@
       </div>
       <div class="card">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;">PUBLIC SOURCES</div>
-        <ul style="list-style:none;font-size:17px;line-height:1.8;color:var(--text);">
+        <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
           <li>&gt; FCC filings: 2AHB5-C09959, 2AYMH-HSC09978</li>
           <li>&gt; FCC.IO &mdash; FCC ID search engine</li>
           <li>&gt; Docker Hub: <code>stemlatamcl/hanshow</code></li>
@@ -1571,54 +1615,10 @@
       </div>
     </div>
 
-    <div class="card card-amber" style="max-width:900px;margin-top:12px;text-align:center;">
+    <div class="card card-amber" style="max-width:1100px;margin-top:12px;text-align:center;">
       <span style="font-size:18px;color:var(--text);">
         All testing performed against our own isolated lab hardware.
         No production systems were accessed or disrupted during this research.
-      </span>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 20: SUMMARY & CALL TO ACTION
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s21">
-    <div class="eyebrow">Takeaways</div>
-    <div class="slide-title">Summary &amp; Call to Action</div>
-
-    <div class="three-col" style="max-width:920px;align-items:start;">
-      <div class="card card-red">
-        <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THREE ATTACK VECTORS</div>
-        <ul style="list-style:none;font-size:16px;line-height:1.7;color:var(--text);">
-          <li>&gt; <strong class="red">NFC</strong> &mdash; tap to provision, bind, and commission any tag</li>
-          <li>&gt; <strong class="red">RF steering</strong> &mdash; pure over-the-air hijack of unlocked tags</li>
-          <li>&gt; <strong class="red">Network</strong> &mdash; unauth API, firmware push, path traversal</li>
-        </ul>
-      </div>
-      <div class="card card-amber">
-        <div style="font-size:17px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">WHAT NEEDS TO CHANGE</div>
-        <ul style="list-style:none;font-size:16px;line-height:1.7;color:var(--text);">
-          <li>&gt; Per-tag NFC keys &mdash; not 0xFF &times; 16 everywhere</li>
-          <li>&gt; RF authentication &mdash; MAC/HMAC on all control frames</li>
-          <li>&gt; Firmware signing &mdash; actual signature verification</li>
-          <li>&gt; API authentication &mdash; on every endpoint</li>
-        </ul>
-      </div>
-      <div class="card card-green">
-        <div style="font-size:17px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">FUTURE RESEARCH</div>
-        <ul style="list-style:none;font-size:16px;line-height:1.7;color:var(--text);">
-          <li>&gt; Forced desync attacks on locked tags</li>
-          <li>&gt; OTA firmware persistence via dual-bank mechanism</li>
-          <li>&gt; Cross-vendor ESL protocol comparison</li>
-          <li>&gt; Hanshow V5.0 &ldquo;security enhancement&rdquo; analysis</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card" style="max-width:920px;margin-top:14px;text-align:center;">
-      <span style="font-size:19px;color:var(--text);">
-        <strong class="amber">1 billion+ labels deployed</strong> on infrastructure where
-        security was not a design constraint &mdash; it was a checkbox on a roadmap.
       </span>
     </div>
   </div>
