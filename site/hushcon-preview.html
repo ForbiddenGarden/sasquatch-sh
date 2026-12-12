@@ -319,6 +319,87 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
+       SLIDE: WTF ARE ELECTRONIC SHELF LABELS
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s4">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%;height:100%;align-items:center;">
+
+      <!-- LEFT: meme + what it is -->
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:100%;">
+        <div class="shot-wrap" style="max-width:90%;height:auto;flex:1;display:flex;align-items:center;">
+          <img class="shot" src="images/Wat_is_iot.jpg" alt="Hank Hill meme: DO I LOOK LIKE I KNOW WHAT AN IOT IS?" style="object-fit:contain;max-height:50vh;">
+        </div>
+        <div class="card card-green" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE BASIC IDEA</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">
+            Replace every paper price tag in a store with a small
+            <strong class="green">e-paper display</strong> that updates wirelessly.
+            One store can have <strong class="amber">10,000&ndash;50,000</strong> tags on shelves,
+            all managed from a central server.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: technology + use cases -->
+      <div style="display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:90vh;">
+        <div>
+          <div class="eyebrow" style="text-align:left;">Context</div>
+          <div class="slide-title" style="text-align:left;margin-bottom:10px;">WTF Are Electronic Shelf Labels?</div>
+        </div>
+
+        <div class="card" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:6px;">HOW THEY WORK</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; <strong class="green">E-paper display</strong> &mdash; same tech as a Kindle, holds image with zero power</li>
+            <li>&gt; <strong class="green">2.4 GHz radio</strong> &mdash; &ldquo;proprietary&rdquo; protocol, NOT Bluetooth/Zigbee/Wi-Fi</li>
+            <li>&gt; <strong class="green">NFC</strong> &mdash; for initial provisioning and config</li>
+            <li>&gt; <strong class="green">Coin cell battery</strong> &mdash; lasts 5&ndash;15 years (sleeps 99.9% of the time)</li>
+            <li>&gt; <strong class="amber">Access Point</strong> &mdash; ceiling-mounted, talks to 1000s of tags via RF</li>
+            <li>&gt; <strong class="amber">Server middleware</strong> &mdash; bridges ERP/POS to APs, renders templates</li>
+          </ul>
+        </div>
+
+        <div class="card card-amber" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">USE CASES</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; <strong class="amber">Dynamic pricing</strong> &mdash; real-time price changes across entire stores</li>
+            <li>&gt; <strong class="amber">Inventory management</strong> &mdash; stock levels, location tracking</li>
+            <li>&gt; <strong class="amber">Promotions</strong> &mdash; flash sales, time-of-day pricing, clearance</li>
+            <li>&gt; <strong class="amber">Compliance</strong> &mdash; allergen info, country-of-origin, nutritional data</li>
+          </ul>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <div class="stat" style="text-align:center;flex:1;">
+            <div class="stat-num green" style="font-size:clamp(28px,3.2vw,42px);">$4.1B</div>
+            <div class="stat-label">Market (2025)</div>
+          </div>
+          <div class="stat" style="text-align:center;flex:1;">
+            <div class="stat-num amber" style="font-size:clamp(28px,3.2vw,42px);">1B+</div>
+            <div class="stat-label">Labels deployed</div>
+          </div>
+        </div>
+
+        <div class="card card-green" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE BIG PLAYERS</div>
+          <div style="font-size:18px;color:var(--text);line-height:1.6;">
+            <strong class="green">Hanshow</strong> &bull;
+            SES-imagotag &bull;
+            Pricer &bull;
+            Samsung (Solum) &bull;
+            Displaydata
+          </div>
+          <div class="divider" style="margin:6px 0;"></div>
+          <div style="font-size:17px;color:var(--text);line-height:1.4;">
+            Deployed at <strong class="amber">Aldi, Woolworths, Auchan, Walmart, Kroger, Leroy Merlin</strong> and thousands more.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
        SLIDE 2: AGENDA
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s2">
@@ -415,87 +496,6 @@
           All running against our own lab hardware &mdash; no store networks involved
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE: WTF ARE ELECTRONIC SHELF LABELS
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s4">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%;height:100%;align-items:center;">
-
-      <!-- LEFT: meme + what it is -->
-      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:100%;">
-        <div class="shot-wrap" style="max-width:90%;height:auto;flex:1;display:flex;align-items:center;">
-          <img class="shot" src="images/Wat_is_iot.jpg" alt="Hank Hill meme: DO I LOOK LIKE I KNOW WHAT AN IOT IS?" style="object-fit:contain;max-height:50vh;">
-        </div>
-        <div class="card card-green" style="padding:14px 18px;">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE BASIC IDEA</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">
-            Replace every paper price tag in a store with a small
-            <strong class="green">e-paper display</strong> that updates wirelessly.
-            One store can have <strong class="amber">10,000&ndash;50,000</strong> tags on shelves,
-            all managed from a central server.
-          </p>
-        </div>
-      </div>
-
-      <!-- RIGHT: technology + use cases -->
-      <div style="display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:90vh;">
-        <div>
-          <div class="eyebrow" style="text-align:left;">Context</div>
-          <div class="slide-title" style="text-align:left;margin-bottom:10px;">WTF Are Electronic Shelf Labels?</div>
-        </div>
-
-        <div class="card" style="padding:14px 18px;">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:6px;">HOW THEY WORK</div>
-          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
-            <li>&gt; <strong class="green">E-paper display</strong> &mdash; same tech as a Kindle, holds image with zero power</li>
-            <li>&gt; <strong class="green">2.4 GHz radio</strong> &mdash; &ldquo;proprietary&rdquo; protocol, NOT Bluetooth/Zigbee/Wi-Fi</li>
-            <li>&gt; <strong class="green">NFC</strong> &mdash; for initial provisioning and config</li>
-            <li>&gt; <strong class="green">Coin cell battery</strong> &mdash; lasts 5&ndash;15 years (sleeps 99.9% of the time)</li>
-            <li>&gt; <strong class="amber">Access Point</strong> &mdash; ceiling-mounted, talks to 1000s of tags via RF</li>
-            <li>&gt; <strong class="amber">Server middleware</strong> &mdash; bridges ERP/POS to APs, renders templates</li>
-          </ul>
-        </div>
-
-        <div class="card card-amber" style="padding:14px 18px;">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">USE CASES</div>
-          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
-            <li>&gt; <strong class="amber">Dynamic pricing</strong> &mdash; real-time price changes across entire stores</li>
-            <li>&gt; <strong class="amber">Inventory management</strong> &mdash; stock levels, location tracking</li>
-            <li>&gt; <strong class="amber">Promotions</strong> &mdash; flash sales, time-of-day pricing, clearance</li>
-            <li>&gt; <strong class="amber">Compliance</strong> &mdash; allergen info, country-of-origin, nutritional data</li>
-          </ul>
-        </div>
-
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <div class="stat" style="text-align:center;flex:1;">
-            <div class="stat-num green" style="font-size:clamp(28px,3.2vw,42px);">$4.1B</div>
-            <div class="stat-label">Market (2025)</div>
-          </div>
-          <div class="stat" style="text-align:center;flex:1;">
-            <div class="stat-num amber" style="font-size:clamp(28px,3.2vw,42px);">1B+</div>
-            <div class="stat-label">Labels deployed</div>
-          </div>
-        </div>
-
-        <div class="card card-green" style="padding:14px 18px;">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE BIG PLAYERS</div>
-          <div style="font-size:18px;color:var(--text);line-height:1.6;">
-            <strong class="green">Hanshow</strong> &bull;
-            SES-imagotag &bull;
-            Pricer &bull;
-            Samsung (Solum) &bull;
-            Displaydata
-          </div>
-          <div class="divider" style="margin:6px 0;"></div>
-          <div style="font-size:17px;color:var(--text);line-height:1.4;">
-            Deployed at <strong class="amber">Aldi, Woolworths, Auchan, Walmart, Kroger, Leroy Merlin</strong> and thousands more.
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 
