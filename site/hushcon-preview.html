@@ -339,7 +339,7 @@
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-amber" style="min-width:40px;text-align:center;">3</span>
         <span style="font-size:24px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
-        <span style="font-size:20px;color:var(--muted);">&mdash; Docker Hub, GitHub OSINT, templater, decompilation, AP teardown, C2, SPI/OTA</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; GitHub OSINT, templater, PriSmart/ShopWeb, Docker Hub, tag &amp; AP teardown, C2, SPI/OTA</span>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-red" style="min-width:40px;text-align:center;">4</span>
@@ -673,53 +673,6 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 8: DOCKER HUB JACKPOT (trimmed to 3 cards)
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7">
-    <div class="eyebrow">Recon</div>
-    <div class="slide-title">The Docker Hub Jackpot</div>
-
-    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;width:100%;align-items:start;">
-
-      <!-- LEFT: screenshots, edge-to-edge -->
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="shot-wrap" style="height:auto;border-radius:4px;">
-          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories" style="width:100%;max-height:42vh;object-fit:contain;">
-        </div>
-        <div class="shot-wrap" style="height:auto;border-radius:4px;">
-          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb dashboard running locally" style="width:100%;max-height:42vh;object-fit:contain;">
-        </div>
-      </div>
-
-      <!-- RIGHT: mission text + findings -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <p class="mission" style="margin-bottom:0;font-size:20px;">
-          The vendor&rsquo;s full middleware stack &mdash; unauthenticated,
-          actively maintained, sitting in a public Docker Hub repository.
-        </p>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
-        </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
-        </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <span class="pill pill-red">8 repos spanning ~7 years</span>
-          <span class="pill pill-amber">Last updated 6 months ago</span>
-          <span class="pill pill-green">Actively maintained</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
        SLIDE: ESL TEMPLATER
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s7c">
@@ -776,6 +729,104 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
+       SLIDE: PRISMART & SHOPWEB
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s7d">
+    <div class="eyebrow">Reverse Engineering</div>
+    <div class="slide-title">PriSmart &amp; ShopWeb</div>
+
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;width:100%;align-items:start;">
+
+      <!-- LEFT: shopweb screenshot + architecture -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="shot-wrap" style="height:auto;border-radius:4px;">
+          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb admin dashboard" style="width:100%;max-height:42vh;object-fit:contain;">
+        </div>
+        <div class="card card-green" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE STACK</div>
+          <dl class="kv" style="font-size:17px;">
+            <dt>ShopWeb</dt><dd>Vue.js + Spring Boot admin portal &mdash; store/tag/AP management</dd>
+            <dt>PriSmart</dt><dd>REST API for ERP integration &mdash; pricing, product data, templates</dd>
+            <dt>ESL-Working</dt><dd>Java daemon &mdash; HEATP scheduler, AP comms, tag state machine</dd>
+            <dt>MySQL</dt><dd>Shared backend &mdash; creds <code>hanshow/000000</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- RIGHT: what we found -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <p class="mission" style="margin-bottom:0;font-size:20px;">
+          The full middleware stack &mdash; running locally in Docker,
+          decompiled from JARs, every API endpoint mapped.
+        </p>
+        <div class="card card-red" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">WHAT WE FOUND</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; <strong class="red">No authentication</strong> on ShopWeb admin panel</li>
+            <li>&gt; <strong class="red">Hardcoded creds</strong> across the entire stack</li>
+            <li>&gt; PriSmart API accepts <strong class="red">unauthenticated</strong> template + pricing pushes</li>
+            <li>&gt; ESL-Working exposes <strong class="red">raw AP control</strong> via TCP</li>
+            <li>&gt; JDBC connection strings with <strong class="red">plaintext passwords</strong></li>
+          </ul>
+        </div>
+        <div class="card card-amber" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">THE DECOMPILATION GOLDMINE</div>
+          <p style="font-size:18px;line-height:1.5;color:var(--text);">
+            Spring Boot JARs decompile almost perfectly. Every HEATP command,
+            every AP protocol handler, every tag state transition &mdash;
+            all readable Java. The firmware RE confirmed what the server code described.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE: DOCKER HUB JACKPOT
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s7">
+    <div class="eyebrow">Recon</div>
+    <div class="slide-title">The Docker Hub Jackpot</div>
+
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;width:100%;align-items:start;">
+
+      <!-- LEFT: screenshots, edge-to-edge -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="shot-wrap" style="height:auto;border-radius:4px;">
+          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories" style="width:100%;max-height:42vh;object-fit:contain;">
+        </div>
+      </div>
+
+      <!-- RIGHT: mission text + findings -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <p class="mission" style="margin-bottom:0;font-size:20px;">
+          The vendor&rsquo;s full middleware stack &mdash; unauthenticated,
+          actively maintained, sitting in a public Docker Hub repository.
+        </p>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span class="pill pill-red">8 repos spanning ~7 years</span>
+          <span class="pill pill-amber">Last updated 6 months ago</span>
+          <span class="pill pill-green">Actively maintained</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
        SLIDE 11: DECOMPILATION
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s8">
@@ -811,6 +862,58 @@
           <li>&gt; The entire RF wire-format specification</li>
         </ul>
       </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE: THE TAG — PRO-266Q-N
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s10a">
+    <div class="eyebrow">Reverse Engineering</div>
+    <div class="slide-title">Inside the Pro-266Q-N</div>
+
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;width:100%;align-items:start;">
+
+      <!-- LEFT: teardown photos from FCC filing -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/tag-teardown-fcc.png" alt="Pro-266Q-N internal PCB and TLSR8359 chip closeup from FCC filing" style="object-fit:contain;max-height:70vh;">
+        </div>
+      </div>
+
+      <!-- RIGHT: tag hardware specs + attack surface -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <p class="mission" style="margin-bottom:0;font-size:20px;">
+          A single SoC runs the entire tag &mdash; radio, NFC, display driver,
+          and application firmware. No separate security element. No tamper detection.
+        </p>
+        <div class="card card-green" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">HARDWARE</div>
+          <dl class="kv" style="font-size:17px;">
+            <dt>SoC</dt><dd><strong class="green">Telink TLSR8359</strong> &mdash; 32-bit TC32 core, 512KB flash, 32KB SRAM</dd>
+            <dt>Radio</dt><dd>2.4 GHz GFSK &mdash; Telink gen_fsk, NOT BLE</dd>
+            <dt>NFC</dt><dd>ISO 14443-A Type 4 &mdash; custom APDU command set</dd>
+            <dt>Display</dt><dd>2.66&rdquo; e-paper, 296&times;152px, 4-color BWRY</dd>
+            <dt>Battery</dt><dd>CR2450 coin cell &mdash; 5-10 year lifespan</dd>
+            <dt>Antenna</dt><dd>PCB trace antenna (visible in teardown)</dd>
+          </dl>
+        </div>
+        <div class="card card-red" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">ATTACK SURFACE</div>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; <strong class="red">NFC</strong> &mdash; AES-128-ECB, default key 0xFF&times;16 on every tag</li>
+            <li>&gt; <strong class="red">RF</strong> &mdash; no encryption by default, no mutual auth</li>
+            <li>&gt; <strong class="red">OTA</strong> &mdash; dual-bank A/B firmware, no signature verification</li>
+            <li>&gt; <strong class="red">JTAG</strong> &mdash; SWD pads exposed on PCB (visible in photo)</li>
+            <li>&gt; <strong class="red">Flash</strong> &mdash; firmware dumped via SWD, fully decompiled</li>
+          </ul>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span class="pill pill-amber">Telink reference design firmware</span>
+          <span class="pill pill-red">No security element</span>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -1221,7 +1324,7 @@
        SLIDE 14: NFC-INITIATED ATTACK CHAIN
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s15">
-    <div class="eyebrow">The Attack</div>
+    <div class="phase-label">Phase 1 &mdash; Overview</div>
     <div class="slide-title">NFC-Initiated Attack Chain</div>
 
     <div class="chain">
