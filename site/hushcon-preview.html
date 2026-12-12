@@ -1044,20 +1044,15 @@
         <div class="card card-red">
           <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHINA_NET &mdash; EMBEDDED C2 SUBSYSTEM</div>
           <p style="font-size:18px;line-height:1.5;color:var(--text);margin-bottom:8px;">
-            A <strong class="red">second, parallel command channel</strong> inside <code>elinker</code>,
-            separate from the eslworking TCP connection. <strong class="red">Three dedicated threads</strong>:
+            A <strong class="red">second, parallel command channel</strong> inside <code>elinker</code> &mdash;
+            separate from the eslworking link:
           </p>
-          <dl class="kv" style="font-size:18px;">
-            <dt>Discovery</dt><dd>Joins multicast <code class="red">238.0.0.8</code> &rarr; receives <code>config_host</code></dd>
-            <dt>Status</dt><dd>HTTP POST to resolved host (<code>gwStatusReportURL</code>)</dd>
-            <dt>Command</dt><dd><strong class="red">Decrypts inbound commands</strong> via <code>private_key.pem</code></dd>
-            <dt>reConfig</dt><dd>Remote AP reconfiguration over the wire</dd>
-          </dl>
-          <div class="divider" style="margin:8px 0;"></div>
-          <p style="font-size:17px;color:var(--text);line-height:1.4;">
-            Fallback: <code>wan_config_server_addr</code> (our unit &rarr; <code class="amber">hanshowcloud.net</code>).
-            LWM2M/CoAP IoT mgmt also embedded. NTP &rarr; <code class="red">ntp1.aliyun.com</code> / <code>Asia/Shanghai</code>.
-          </p>
+          <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
+            <li>&gt; Multicast discovery on <code class="red">238.0.0.8</code></li>
+            <li>&gt; <strong class="red">Decrypts inbound commands</strong> with <code>private_key.pem</code></li>
+            <li>&gt; Remote AP reconfig over the wire</li>
+            <li>&gt; Fallback home: <code class="amber">hanshowcloud.net</code>, NTP to <code class="red">aliyun.com</code></li>
+          </ul>
         </div>
       </div>
 
@@ -1196,44 +1191,36 @@
     <div class="slide-title">HandyLink &mdash; The Owner&rsquo;s Manual</div>
 
     <p class="mission">
-      <strong class="green">HandyLink</strong> is Hanshow&rsquo;s Android app for in-store tag deployment.
-      We found its source on GitHub &mdash; the complete NFC protocol implementation,
-      unobfuscated, with every command, response, and TLV record structure documented in code.
+      Hanshow&rsquo;s own Android deployment app &mdash; unobfuscated source on GitHub.
+      It handed us the entire NFC protocol.
     </p>
 
     <div class="two-col" style="align-items:start;">
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">WHAT THE SOURCE REVEALED</div>
         <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; Full NFC APDU command set (reqtypes 0x00&ndash;0x35+)</li>
-          <li>&gt; TLV sub-record definitions &amp; encoding</li>
+          <li>&gt; Full NFC APDU command set + TLV records</li>
           <li>&gt; AES key management &mdash; default key hardcoded</li>
-          <li>&gt; CRC-16/XMODEM framing &amp; packet structure</li>
-          <li>&gt; Tag configuration read/write protocol</li>
-          <li>&gt; XModem-based firmware update flow</li>
+          <li>&gt; CRC-16/XMODEM framing &amp; firmware update flow</li>
+          <li>&gt; Tag config read/write protocol</li>
         </ul>
       </div>
       <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">HANDYLINK&rsquo;S OWN FINDINGS</div>
+        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">HANDYLINK&rsquo;S OWN SINS</div>
         <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li>&gt; <strong class="red">AES key in cleartext</strong> in source &amp; shared prefs</li>
-          <li>&gt; No certificate pinning on API calls</li>
-          <li>&gt; Hardcoded server endpoints for Hanshow cloud</li>
-          <li>&gt; Tag binding tokens stored unprotected</li>
-          <li>&gt; Debug/QC reqtypes (0x0B, 0x11) left enabled</li>
-          <li>&gt; APK signs NFC sessions with <strong class="red">no server auth</strong></li>
+          <li>&gt; <strong class="red">AES key in cleartext</strong> in source &amp; prefs</li>
+          <li>&gt; No cert pinning, hardcoded cloud endpoints</li>
+          <li>&gt; Binding tokens stored unprotected</li>
+          <li>&gt; Debug/QC reqtypes left enabled</li>
         </ul>
       </div>
     </div>
 
     <div class="card" style="margin-top:12px;">
-      <div style="font-size:19px;color:var(--muted);margin-bottom:4px;">HOW WE USED IT</div>
-      <div style="font-size:19px;color:var(--text);line-height:1.6;">
-        HandyLink turned NFC from an opaque ISO 14443 interface into a
-        <strong class="green">fully documented command channel</strong>. Every tool we
-        built &mdash; <code>nfc_osd15_push.py</code>, <code>nfc_key_reset.py</code>,
-        the Flipper Zero provisioning scripts &mdash; was written directly from
-        HandyLink&rsquo;s source.
+      <div style="font-size:19px;color:var(--text);line-height:1.5;">
+        It turned NFC from an opaque ISO 14443 interface into a
+        <strong class="green">fully documented command channel</strong> &mdash;
+        every tool we built was written straight from its source.
       </div>
     </div>
   </div>
@@ -1246,50 +1233,34 @@
     <div class="slide-title">NFC &mdash; Broken by Default</div>
 
     <p class="mission">
-      The tags use AES-128 encryption for NFC authentication &mdash; but
-      <strong class="red">every tag ships with the same default key</strong>:
-      <code>0xFF &times; 16</code>. We confirmed this across all 8 test tags spanning
-      three screen sizes. The &ldquo;encryption&rdquo; is authentication theater.
+      AES-128 for NFC auth &mdash; but <strong class="red">every tag ships the same key</strong>:
+      <code>0xFF &times; 16</code>. Same on all 8 test tags. Authentication theater.
     </p>
 
     <div class="two-col" style="align-items:start;">
       <div class="card card-red">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">THE &ldquo;SECURITY&rdquo; MODEL</div>
         <dl class="kv" style="font-size:19px;">
-          <dt>Transport</dt><dd>ISO 14443-4A (NFC-A, 13.56 MHz)</dd>
           <dt>Auth</dt><dd>AES-128-ECB challenge-response</dd>
           <dt>Key</dt><dd><strong class="red">0xFF &times; 16</strong> &mdash; factory default, never rotated</dd>
-          <dt>Integrity</dt><dd>CRC-16/XMODEM only &mdash; <strong class="red">no MAC, no HMAC</strong></dd>
-          <dt>Key rotation</dt><dd>Supported (reqtype 0x02) &mdash; <strong class="red">never used in practice</strong></dd>
+          <dt>Integrity</dt><dd>CRC-16 only &mdash; <strong class="red">no MAC</strong></dd>
         </dl>
         <div class="divider"></div>
         <p style="font-size:18px;color:var(--text);line-height:1.5;">
-          Two APDUs to authenticate. After that, the tag accepts
-          <strong class="red">any command byte</strong> &mdash; provisioning, binding,
-          content push, page switch, AES key reset, firmware triggers.
+          Two APDUs to authenticate. After that the tag accepts
+          <strong class="red">any command byte</strong> &mdash; the handshake is the <em>only</em> gate.
         </p>
       </div>
       <div class="card card-green">
         <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">CONFIRMED NFC REQTYPES</div>
         <ul style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
-          <li><span class="green">&check;</span> <code>0x00</code> &mdash; Page switch (display slot control)</li>
+          <li><span class="green">&check;</span> <code>0x81</code> &mdash; Fast-bind &rarr; <strong class="red">triggers RF uplink</strong></li>
+          <li><span class="green">&check;</span> <code>0x02</code> &mdash; AES key rewrite (lock out the vendor)</li>
+          <li><span class="green">&check;</span> <code>0x00</code> / <code>0x0F</code> &mdash; Page switch &amp; refresh</li>
           <li><span class="green">&check;</span> <code>0x09</code> &mdash; RF check-in at 10&times; rate</li>
           <li><span class="green">&check;</span> <code>0x0B</code> / <code>0x11</code> &mdash; QC test pages</li>
-          <li><span class="green">&check;</span> <code>0x81</code> &mdash; Fast-binding &rarr; triggers RF uplink burst</li>
-          <li><span class="green">&check;</span> <code>0x02</code> &mdash; AES key rewrite (lock out the vendor)</li>
-          <li><span class="green">&check;</span> <code>0x0F</code> &mdash; Page refresh (redraw stored display)</li>
         </ul>
-        <div class="divider"></div>
-        <p style="font-size:19px;color:var(--text);line-height:1.4;">
-          No per-command authorization. The handshake is the <em>only</em> gate.
-        </p>
       </div>
-    </div>
-
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-      <span class="pill pill-red">Same key on every tag we tested</span>
-      <span class="pill pill-red">No command-level access control</span>
-      <span class="pill pill-green">Full command set documented via HandyLink RE</span>
     </div>
   </div>
 
