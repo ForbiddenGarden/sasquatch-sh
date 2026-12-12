@@ -332,7 +332,7 @@
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-amber" style="min-width:40px;text-align:center;">3</span>
         <span style="font-size:24px;color:var(--amber);font-weight:bold;">Reverse Engineering</span>
-        <span style="font-size:20px;color:var(--muted);">&mdash; decompiling the stack, tag &amp; AP teardown, C2 kill chain</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; decompiling the stack &amp; infra pwn, tag &amp; AP teardown, C2 kill chain</span>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-red" style="min-width:40px;text-align:center;">4</span>
@@ -347,7 +347,7 @@
       <div style="display:flex;align-items:center;gap:16px;">
         <span class="pill pill-green" style="min-width:40px;text-align:center;">6</span>
         <span style="font-size:24px;color:var(--green);font-weight:bold;">Impact &amp; Wrap-up</span>
-        <span style="font-size:20px;color:var(--muted);">&mdash; infrastructure pwn, impact, takeaways, Q&amp;A</span>
+        <span style="font-size:20px;color:var(--muted);">&mdash; impact, takeaways, Q&amp;A</span>
       </div>
     </div>
   </div>
@@ -694,37 +694,28 @@
         <div style="text-align:center;font-size:16px;color:var(--muted);">~1,900 classes, every thread connected</div>
       </div>
 
-      <!-- RIGHT: heading + findings -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
+      <!-- RIGHT: heading + findings line + three attack chains -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
         <div style="text-align:right;">
-          <div class="eyebrow" style="text-align:right;">Reverse Engineering</div>
+          <div class="eyebrow" style="text-align:right;">Reverse Engineering &rarr; Exploitation</div>
           <div class="slide-title" style="text-align:right;margin-bottom:0;">Decompiling the Stack</div>
         </div>
-        <p class="mission" style="margin-bottom:0;font-size:20px;">
-          Spring Boot JARs decompile almost perfectly &mdash; default creds, zero auth,
-          and the entire RF wire-format spec fell straight out.
+        <p class="mission" style="margin-bottom:0;font-size:18px;">
+          JARs decompile almost perfectly: default creds, zero auth, no firmware signing,
+          crypto off by default, tag data phoning home to China. Every finding chains to
+          full compromise &mdash; each chain only needs network reach.
         </p>
-        <div class="card card-red" style="padding:12px 16px;">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:4px;">API &amp; CREDENTIALS</div>
-          <ul style="list-style:none;font-size:17px;line-height:1.55;color:var(--text);">
-            <li>&gt; Zero auth on XML-RPC/REST API; firmware push + cipher reset all open</li>
-            <li>&gt; Path traversal in firmware upload</li>
-            <li>&gt; ShopWeb <code>admin/admin</code>, DB <code>hanshow/000000</code>, AP root <code class="red">root/hanshow-imx6</code> (<strong class="red">8+ tenants</strong>)</li>
-          </ul>
+        <div class="card card-red" style="padding:10px 16px;">
+          <div style="font-size:16px;letter-spacing:0.12em;color:var(--red);margin-bottom:2px;">CHAIN 1 &mdash; TAG FLEET VIA API</div>
+          <p style="font-size:17px;line-height:1.45;color:var(--text);">Reach the ESL-Working endpoint &rarr; XML-RPC/REST, <strong class="red">zero auth, no login</strong> &rarr; push images/firmware to any tag. <span class="red">Mass price manipulation, no RF.</span></p>
         </div>
-        <div class="card card-amber" style="padding:12px 16px;">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--amber);margin-bottom:4px;">CRYPTO FAILURES</div>
-          <ul style="list-style:none;font-size:17px;line-height:1.55;color:var(--text);">
-            <li>&gt; AES-128-ECB <strong class="amber">off by default</strong>; key from <code>timestamp &gt;&gt; 3</code>, stored beside ciphertext</li>
-            <li>&gt; No OTA signature check; SSL opt-in (OpenSSL <span class="red">1.0.2d</span>) &mdash; grep <code>.verify()</code>, <strong class="red">zero matches</strong></li>
-          </ul>
+        <div class="card card-red" style="padding:10px 16px;">
+          <div style="font-size:16px;letter-spacing:0.12em;color:var(--red);margin-bottom:2px;">CHAIN 2 &mdash; AP FLEET</div>
+          <p style="font-size:17px;line-height:1.45;color:var(--text);">Reach the AP &rarr; SSH <code>root/hanshow-imx6</code> (<strong class="red">8+ tenants</strong>) &rarr; own elinker &amp; all 4 radios. <span class="red">Full RF takeover, MITM every tag.</span></p>
         </div>
-        <div class="card card-red" style="padding:12px 16px;">
-          <div style="font-size:17px;letter-spacing:0.15em;color:var(--red);margin-bottom:4px;">TELEMETRY &amp; EXFIL</div>
-          <ul style="list-style:none;font-size:17px;line-height:1.55;color:var(--text);">
-            <li>&gt; Tag events &rarr; <code class="red">mushiapp.com</code>; tag images &rarr; <strong class="red">Xiaomi FDS Beijing</strong></li>
-            <li>&gt; <code class="red">syswatch.hanshowcloud.com</code> fleet dashboard; OAuth secret <code class="red">&ldquo;secret&rdquo;</code> in public JS</li>
-          </ul>
+        <div class="card card-red" style="padding:10px 16px;">
+          <div style="font-size:16px;letter-spacing:0.12em;color:var(--red);margin-bottom:2px;">CHAIN 3 &mdash; SUPPLY CHAIN</div>
+          <p style="font-size:17px;line-height:1.45;color:var(--text);">Reach the AP &rarr; path traversal + no OTA sig check &rarr; push malicious <code>rf.bin</code>, elinker reflashes on boot. <span class="red">Persistent, survives factory reset.</span></p>
         </div>
       </div>
 
@@ -1525,60 +1516,6 @@
             <code>0x97</code> is theoretical; bench tests showed it is non-trivial.
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 10: PWNING THE INFRASTRUCTURE
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s10">
-    <div class="eyebrow">Exploitation</div>
-    <div class="slide-title">Pwning the Infrastructure</div>
-
-    <p class="mission">
-      Every finding chains together &mdash; three paths to full compromise,
-      all starting from public Docker images.
-    </p>
-
-    <div class="three-col">
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 1: TAG FLEET VIA API</div>
-        <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> Reach the ESL-Working endpoint</li>
-          <li><strong class="amber">2.</strong> XML-RPC / REST &mdash; <strong class="red">zero auth, no login</strong></li>
-          <li><strong class="amber">3.</strong> Push images/firmware to any tag</li>
-        </ol>
-        <div class="divider"></div>
-        <p style="font-size:18px;color:var(--red);line-height:1.4;">
-          Mass price manipulation &mdash; no login, no RF, no physical access.
-        </p>
-      </div>
-
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 2: AP FLEET COMPROMISE</div>
-        <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> Reach the AP on the network</li>
-          <li><strong class="amber">2.</strong> SSH <code>root/hanshow-imx6</code> &mdash; <strong class="red">8+ tenants</strong></li>
-          <li><strong class="amber">3.</strong> Own elinker &amp; all 4 radios &rarr; inject RF, pivot to tags</li>
-        </ol>
-        <div class="divider"></div>
-        <p style="font-size:18px;color:var(--red);line-height:1.4;">
-          Full RF takeover. MITM every tag&harr;server conversation.
-        </p>
-      </div>
-
-      <div class="card card-red">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:8px;">CHAIN 3: SUPPLY CHAIN</div>
-        <ol style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);padding:0;">
-          <li><strong class="amber">1.</strong> Reach the AP on the network</li>
-          <li><strong class="amber">2.</strong> Path traversal + no OTA sig check &rarr; push malicious <code>rf.bin</code></li>
-          <li><strong class="amber">3.</strong> <code>elinker</code> silently reflashes on boot</li>
-        </ol>
-        <div class="divider"></div>
-        <p style="font-size:18px;color:var(--red);line-height:1.4;">
-          Persistent backdoor. Survives factory reset.
-        </p>
       </div>
     </div>
   </div>
