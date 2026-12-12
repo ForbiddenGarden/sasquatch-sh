@@ -599,53 +599,6 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 8: DOCKER HUB JACKPOT (trimmed to 3 cards)
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s7">
-    <div class="eyebrow">Recon</div>
-    <div class="slide-title">The Docker Hub Jackpot</div>
-
-    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;width:100%;align-items:start;">
-
-      <!-- LEFT: screenshots, edge-to-edge -->
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="shot-wrap" style="height:auto;border-radius:4px;">
-          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories" style="width:100%;max-height:42vh;object-fit:contain;">
-        </div>
-        <div class="shot-wrap" style="height:auto;border-radius:4px;">
-          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb dashboard running locally" style="width:100%;max-height:42vh;object-fit:contain;">
-        </div>
-      </div>
-
-      <!-- RIGHT: mission text + findings -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <p class="mission" style="margin-bottom:0;font-size:20px;">
-          The vendor&rsquo;s full middleware stack &mdash; unauthenticated,
-          actively maintained, sitting in a public Docker Hub repository.
-        </p>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
-        </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
-        </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
-          <p style="font-size:19px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <span class="pill pill-red">8 repos spanning ~7 years</span>
-          <span class="pill pill-amber">Last updated 6 months ago</span>
-          <span class="pill pill-green">Actively maintained</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
        SLIDE: SPICY GITHUB GOOP
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s7b">
@@ -705,21 +658,77 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 8: DOCKER HUB JACKPOT (trimmed to 3 cards)
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s7">
+    <div class="eyebrow">Recon</div>
+    <div class="slide-title">The Docker Hub Jackpot</div>
+
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;width:100%;align-items:start;">
+
+      <!-- LEFT: screenshots, edge-to-edge -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="shot-wrap" style="height:auto;border-radius:4px;">
+          <img class="shot" src="images/dockerhub-mhmast-repos.jpg" alt="Docker Hub mhmast user — 8 public repositories" style="width:100%;max-height:42vh;object-fit:contain;">
+        </div>
+        <div class="shot-wrap" style="height:auto;border-radius:4px;">
+          <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb dashboard running locally" style="width:100%;max-height:42vh;object-fit:contain;">
+        </div>
+      </div>
+
+      <!-- RIGHT: mission text + findings -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <p class="mission" style="margin-bottom:0;font-size:20px;">
+          The vendor&rsquo;s full middleware stack &mdash; unauthenticated,
+          actively maintained, sitting in a public Docker Hub repository.
+        </p>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">HANSHOW-STACK</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">Tomcat + shopweb.war + eslworking daemon. The full production shape.</p>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">MYSQL-HANSHOW</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">MySQL 5.7, pre-seeded. Creds: <code>hanshow/000000</code></p>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">PYTHON-SERVICES</div>
+          <p style="font-size:19px;line-height:1.5;color:var(--text);">Flask pricing-sync. Also an unauthenticated admin proxy.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span class="pill pill-red">8 repos spanning ~7 years</span>
+          <span class="pill pill-amber">Last updated 6 months ago</span>
+          <span class="pill pill-green">Actively maintained</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
        SLIDE: ESL TEMPLATER
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s7c">
     <div class="eyebrow">The Display Pipeline</div>
     <div class="slide-title">ESL Templater</div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;align-items:start;">
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;width:100%;align-items:start;">
 
-      <!-- LEFT: how templating works -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
+      <!-- LEFT: templater screenshots -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
         <p class="mission" style="margin-bottom:0;font-size:20px;">
           Every price tag runs a <strong class="green">template</strong> &mdash; a JSON layout
-          bound to product data fields. The template defines what the tag displays,
-          and the server renders it into a bitmap for OTA push.
+          bound to product data fields. The server renders it into a bitmap for OTA push.
         </p>
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/templater-project-list.png" alt="Hanshow ESL Templater — project list showing template projects" style="object-fit:contain;max-height:34vh;">
+        </div>
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/templater-tag-models.png" alt="Hanshow ESL Templater — tag model selection with display sizes" style="object-fit:contain;max-height:34vh;">
+        </div>
+      </div>
+
+      <!-- RIGHT: pipeline + attack implications -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
         <div class="card card-green">
           <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE TEMPLATE PIPELINE</div>
           <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
@@ -728,29 +737,16 @@
             <li>&gt; <strong class="green">Export</strong> &rarr; JSON + image assets in a ZIP</li>
             <li>&gt; <strong class="green">Deploy</strong> to <code>eslworking/users_res/templates/</code></li>
             <li>&gt; <strong class="green">Render</strong> &rarr; server composites product data into bitmap</li>
-            <li>&gt; <strong class="green">Push</strong> &rarr; GZIP &rarr; TLV &rarr; 0x61 fragments &rarr; e-paper refresh</li>
+            <li>&gt; <strong class="green">Push</strong> &rarr; GZIP &rarr; TLV &rarr; 0x61 fragments &rarr; e-paper</li>
           </ul>
         </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">TEMPLATE SIZES (FROM FIRMWARE TABLE)</div>
-          <dl class="kv" style="font-size:17px;">
-            <dt>1.54&rdquo;</dt><dd>152 &times; 152 &mdash; Nebular-154 BWR</dd>
-            <dt>2.13&rdquo;</dt><dd>212 &times; 104 &mdash; Nebular-213 BWRY</dd>
-            <dt>2.66&rdquo;</dt><dd>296 &times; 152 &mdash; Pro-266Q-N BWRY</dd>
-            <dt>4.20&rdquo;</dt><dd>400 &times; 300 &mdash; Nebular-420 BWRY</dd>
-          </dl>
-        </div>
-      </div>
-
-      <!-- RIGHT: attack implications -->
-      <div style="display:flex;flex-direction:column;gap:12px;">
         <div class="card card-red">
           <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">WHAT THIS MEANS FOR AN ATTACKER</div>
           <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
             <li>&gt; Templates are <strong class="red">not signed</strong> &mdash; drop a JSON, change the display</li>
             <li>&gt; Server renders <strong class="red">any bitmap</strong> &mdash; not just price data</li>
             <li>&gt; API pushes templates with <strong class="red">zero auth</strong></li>
-            <li>&gt; We bypassed the template entirely &mdash; raw PNG &rarr; BWRY encoder &rarr; OTA</li>
+            <li>&gt; We bypassed templates entirely &mdash; raw PNG &rarr; BWRY &rarr; OTA</li>
           </ul>
           <div class="divider" style="margin:6px 0;"></div>
           <p style="font-size:17px;color:var(--text);line-height:1.4;">
@@ -758,16 +754,6 @@
             We encode arbitrary images directly into the wire format
             and push them over RF &mdash; no server needed.
           </p>
-        </div>
-        <div class="card">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:6px;">OUR BWRY ENCODER</div>
-          <dl class="kv" style="font-size:17px;">
-            <dt>Input</dt><dd>Any PNG (resized to tag resolution)</dd>
-            <dt>Quantize</dt><dd>Floyd-Steinberg dithering to BWRY palette</dd>
-            <dt>Pack</dt><dd>2bpp bitplanes (black, white, red, yellow)</dd>
-            <dt>Compress</dt><dd>GZIP &rarr; TLV sub-records &rarr; 0x61 fragments</dd>
-            <dt>Deliver</dt><dd>RF content push &mdash; tag renders immediately</dd>
-          </dl>
         </div>
       </div>
 
