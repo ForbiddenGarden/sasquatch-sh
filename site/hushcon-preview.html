@@ -864,6 +864,69 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="slide" id="s9">
+    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
+    <div class="slide-title">Stack Findings</div>
+
+    <p class="mission">
+      We spun up the Docker stack locally and decompiled the JARs.
+      Default credentials, zero authentication, and a telemetry pipeline
+      that reaches back to China.
+    </p>
+
+    <div class="three-col">
+      <div class="card card-red" style="padding:14px 16px;">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">API &amp; CREDENTIALS</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
+          <li>&gt; Zero auth on XML-RPC/REST API</li>
+          <li>&gt; Label mgmt, firmware push, cipher reset &mdash; all open</li>
+          <li>&gt; Path traversal in firmware upload</li>
+          <li>&gt; ShopWeb: <code>admin / admin</code></li>
+          <li>&gt; AP root: <code class="red">root / hanshow-imx6</code></li>
+          <li>&gt; DB: <code>hanshow / 000000</code></li>
+          <li>&gt; FTP: <code>hanshow / hanshow</code></li>
+          <li>&gt; Same root pw across <strong class="red">8+ tenants</strong></li>
+        </ul>
+      </div>
+      <div class="card card-amber" style="padding:14px 16px;">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">CRYPTO FAILURES</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
+          <li>&gt; AES-128-ECB &mdash; no IV, no MAC</li>
+          <li>&gt; Cipher <strong class="amber">optional &amp; off by default</strong></li>
+          <li>&gt; Key from <code>timestamp &gt;&gt; 3</code>, stored next to ciphertext</li>
+          <li>&gt; Integrity: MD5 &rarr; CRC32</li>
+          <li>&gt; No signature verification on OTA</li>
+          <li>&gt; AP SSL opt-in, OpenSSL <span class="red">1.0.2d</span></li>
+        </ul>
+        <div class="divider" style="margin:6px 0;"></div>
+        <p style="font-size:18px;color:var(--text);line-height:1.3;">
+          Grep for <code>Signature</code>, <code>RSA</code>, <code>ECDSA</code>,
+          <code>.verify()</code> &mdash; <strong class="red">zero matches</strong>
+        </p>
+      </div>
+      <div class="card card-red" style="padding:14px 16px;">
+        <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">TELEMETRY &amp; EXFIL</div>
+        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
+          <li>&gt; <code>api.uplink.url</code> &rarr; callbacks to <code class="red">mushiapp.com</code></li>
+          <li>&gt; All tag events forwarded: bind, heartbeat, firmware ACK</li>
+          <li>&gt; Tag images stored on <strong class="red">Xiaomi FDS Beijing</strong>
+            (<code>cnbj1.fds.api.xiaomi.com</code>)</li>
+          <li>&gt; <code class="red">syswatch.hanshowcloud.com</code> &mdash; global fleet dashboard</li>
+          <li>&gt; OAuth secret: <code class="red">&ldquo;secret&rdquo;</code> in public JS</li>
+        </ul>
+        <div class="divider" style="margin:6px 0;"></div>
+        <p style="font-size:18px;color:var(--text);line-height:1.3;">
+          Layered telemetry: AP &rarr; elinker China_Net,
+          server &rarr; mushiapp callbacks,
+          fleet &rarr; syswatch.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
        SLIDE: THE TAG — PRO-266Q-N
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s10a">
@@ -1746,69 +1809,6 @@
             <code>0x97</code> is theoretical; bench tests showed it is non-trivial.
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SLIDE 17: STACK FINDINGS (merged ShopWeb + Backend)
-       ═══════════════════════════════════════════════════════════ -->
-  <div class="slide" id="s9">
-    <div class="eyebrow">ESL-Working / Hanshow Stack</div>
-    <div class="slide-title">Stack Findings</div>
-
-    <p class="mission">
-      We spun up the Docker stack locally and decompiled the JARs.
-      Default credentials, zero authentication, and a telemetry pipeline
-      that reaches back to China.
-    </p>
-
-    <div class="three-col">
-      <div class="card card-red" style="padding:14px 16px;">
-        <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">API &amp; CREDENTIALS</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
-          <li>&gt; Zero auth on XML-RPC/REST API</li>
-          <li>&gt; Label mgmt, firmware push, cipher reset &mdash; all open</li>
-          <li>&gt; Path traversal in firmware upload</li>
-          <li>&gt; ShopWeb: <code>admin / admin</code></li>
-          <li>&gt; AP root: <code class="red">root / hanshow-imx6</code></li>
-          <li>&gt; DB: <code>hanshow / 000000</code></li>
-          <li>&gt; FTP: <code>hanshow / hanshow</code></li>
-          <li>&gt; Same root pw across <strong class="red">8+ tenants</strong></li>
-        </ul>
-      </div>
-      <div class="card card-amber" style="padding:14px 16px;">
-        <div style="font-size:19px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">CRYPTO FAILURES</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
-          <li>&gt; AES-128-ECB &mdash; no IV, no MAC</li>
-          <li>&gt; Cipher <strong class="amber">optional &amp; off by default</strong></li>
-          <li>&gt; Key from <code>timestamp &gt;&gt; 3</code>, stored next to ciphertext</li>
-          <li>&gt; Integrity: MD5 &rarr; CRC32</li>
-          <li>&gt; No signature verification on OTA</li>
-          <li>&gt; AP SSL opt-in, OpenSSL <span class="red">1.0.2d</span></li>
-        </ul>
-        <div class="divider" style="margin:6px 0;"></div>
-        <p style="font-size:18px;color:var(--text);line-height:1.3;">
-          Grep for <code>Signature</code>, <code>RSA</code>, <code>ECDSA</code>,
-          <code>.verify()</code> &mdash; <strong class="red">zero matches</strong>
-        </p>
-      </div>
-      <div class="card card-red" style="padding:14px 16px;">
-        <div style="font-size:19px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">TELEMETRY &amp; EXFIL</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.6;color:var(--text);">
-          <li>&gt; <code>api.uplink.url</code> &rarr; callbacks to <code class="red">mushiapp.com</code></li>
-          <li>&gt; All tag events forwarded: bind, heartbeat, firmware ACK</li>
-          <li>&gt; Tag images stored on <strong class="red">Xiaomi FDS Beijing</strong>
-            (<code>cnbj1.fds.api.xiaomi.com</code>)</li>
-          <li>&gt; <code class="red">syswatch.hanshowcloud.com</code> &mdash; global fleet dashboard</li>
-          <li>&gt; OAuth secret: <code class="red">&ldquo;secret&rdquo;</code> in public JS</li>
-        </ul>
-        <div class="divider" style="margin:6px 0;"></div>
-        <p style="font-size:18px;color:var(--text);line-height:1.3;">
-          Layered telemetry: AP &rarr; elinker China_Net,
-          server &rarr; mushiapp callbacks,
-          fleet &rarr; syswatch.
-        </p>
       </div>
     </div>
   </div>
