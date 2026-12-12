@@ -642,54 +642,45 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
-       SLIDE: PRISMART & SHOPWEB
+       SLIDE: SECURITY AS A SUGGESTION (ShopWeb / PriSmart)
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s7d">
     <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;width:100%;align-items:start;">
 
-      <!-- LEFT: shopweb screenshot + architecture -->
+      <!-- LEFT: shopweb screenshot + lineage -->
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div class="shot-wrap" style="height:auto;border-radius:4px;">
           <img class="shot" src="images/shopweb-dashboard.png" alt="ShopWeb admin dashboard" style="width:100%;max-height:50vh;object-fit:contain;">
         </div>
         <div class="card card-green" style="padding:14px 18px;">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">THE STACK</div>
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:6px;">SAME PRODUCT, TWO NAMES</div>
           <dl class="kv" style="font-size:17px;">
-            <dt>ShopWeb</dt><dd>Vue.js + Spring Boot admin portal &mdash; store/tag/AP management</dd>
-            <dt>PriSmart</dt><dd>REST API for ERP integration &mdash; pricing, product data, templates</dd>
-            <dt>ESL-Working</dt><dd>Java daemon &mdash; HEATP scheduler, AP comms, tag state machine</dd>
-            <dt>MySQL</dt><dd>Shared backend &mdash; creds <code>hanshow/000000</code></dd>
+            <dt>ShopWeb</dt><dd>The original <strong class="green">on-prem</strong> management portal (Vue.js + Spring Boot)</dd>
+            <dt>PriSmart</dt><dd>The same product, re-launched as a <strong class="amber">SaaS</strong> offering</dd>
+            <dt>Under both</dt><dd>ESL-Working daemon + MySQL (<code>hanshow/000000</code>)</dd>
           </dl>
         </div>
       </div>
 
-      <!-- RIGHT: heading + what we found -->
+      <!-- RIGHT: heading + security-optional findings -->
       <div style="display:flex;flex-direction:column;gap:12px;">
         <div style="text-align:right;">
-          <div class="eyebrow" style="text-align:right;">Reverse Engineering</div>
-          <div class="slide-title" style="text-align:right;margin-bottom:0;">PriSmart &amp; ShopWeb</div>
+          <div class="eyebrow" style="text-align:right;">The Management Stack</div>
+          <div class="slide-title" style="text-align:right;margin-bottom:0;">Security as a Suggestion</div>
         </div>
         <p class="mission" style="margin-bottom:0;font-size:20px;">
-          The full middleware stack &mdash; running locally in Docker,
-          decompiled from JARs, every API endpoint mapped.
+          On-prem or SaaS, the lesson is the same: in this stack,
+          authentication is opt-in &mdash; and nobody opted in.
         </p>
         <div class="card card-red" style="padding:14px 18px;">
           <div style="font-size:18px;letter-spacing:0.15em;color:var(--red);margin-bottom:6px;">WHAT WE FOUND</div>
           <ul style="list-style:none;font-size:18px;line-height:1.8;color:var(--text);">
             <li>&gt; ShopWeb admin panel &mdash; default creds <code class="red">admin / admin</code></li>
             <li>&gt; <strong class="red">Hardcoded creds</strong> across the entire stack</li>
-            <li>&gt; PriSmart API accepts <strong class="red">unauthenticated</strong> template + pricing pushes</li>
+            <li>&gt; API accepts <strong class="red">unauthenticated</strong> template + pricing pushes</li>
             <li>&gt; ESL-Working exposes <strong class="red">raw AP control</strong> via TCP</li>
-            <li>&gt; JDBC connection strings with <strong class="red">plaintext passwords</strong></li>
+            <li>&gt; JDBC strings with <strong class="red">plaintext passwords</strong></li>
           </ul>
-        </div>
-        <div class="card card-amber" style="padding:14px 18px;">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">THE DECOMPILATION GOLDMINE</div>
-          <p style="font-size:18px;line-height:1.5;color:var(--text);">
-            Spring Boot JARs decompile almost perfectly. Every HEATP command,
-            every AP protocol handler, every tag state transition &mdash;
-            all readable Java. The firmware RE confirmed what the server code described.
-          </p>
         </div>
       </div>
 
