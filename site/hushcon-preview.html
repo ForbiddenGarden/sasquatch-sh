@@ -973,6 +973,15 @@
             OpenSSL 1.0.2d (<span class="red">2015-era</span>).
           </p>
         </div>
+        <div class="card card-amber" style="padding:14px 18px;">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">CRYPTO MATERIAL (SHARED ACROSS ALL APs)</div>
+          <dl class="kv" style="font-size:17px;">
+            <dt><code>private_key.pem</code></dt><dd>2048-bit RSA &mdash; <strong class="red">identical on every AP</strong></dd>
+            <dt><code>rsa_public.key</code></dt><dd>Firmware signature verification key &mdash; <strong class="red">identical</strong></dd>
+            <dt><code>ap.pem</code></dt><dd>X.509 cert, <code>CN=MAC address</code>, <code>OU=Hanshow</code></dd>
+            <dt><code>truststore.pem</code></dt><dd>CA trust bundle &mdash; ships on every AP</dd>
+          </dl>
+        </div>
       </div>
 
     </div>
@@ -1006,15 +1015,6 @@
             Fallback: <code>wan_config_server_addr</code> (our unit &rarr; <code class="amber">hanshowcloud.net</code>).
             LWM2M/CoAP IoT mgmt also embedded. NTP &rarr; <code class="red">ntp1.aliyun.com</code> / <code>Asia/Shanghai</code>.
           </p>
-        </div>
-        <div class="card card-amber">
-          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:6px;">CRYPTO MATERIAL (SHARED ACROSS ALL APs)</div>
-          <dl class="kv" style="font-size:17px;">
-            <dt><code>private_key.pem</code></dt><dd>2048-bit RSA &mdash; <strong class="red">identical on every AP</strong></dd>
-            <dt><code>rsa_public.key</code></dt><dd>Firmware signature verification key &mdash; <strong class="red">identical</strong></dd>
-            <dt><code>ap.pem</code></dt><dd>X.509 cert, <code>CN=MAC address</code>, <code>OU=Hanshow</code></dd>
-            <dt><code>truststore.pem</code></dt><dd>CA trust bundle &mdash; ships on every AP</dd>
-          </dl>
         </div>
       </div>
 
