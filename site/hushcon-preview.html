@@ -444,58 +444,43 @@
        SLIDE 4: LIVE DEMO (absorbs Target Hardware)
        ═══════════════════════════════════════════════════════════ -->
   <div class="slide" id="s3">
-    <div class="phase-label">Live Demo</div>
-    <div class="slide-title">Shelf to PWN</div>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;width:100%;align-items:start;">
 
-    <div class="two-col" style="align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">DEMO 1 &mdash; NFC TRIGGERED</div>
-        <ol style="list-style:none;font-size:18px;line-height:1.9;color:var(--text);">
-          <li><strong class="amber">1.</strong> Flipper Zero taps the tag (NFC provisioning)</li>
-          <li><strong class="amber">2.</strong> NFC bind triggers RF uplink bursts</li>
-          <li><strong class="amber">3.</strong> Rogue AP catches &amp; echo-acks within 51 ms</li>
-          <li><strong class="amber">4.</strong> Commission exchange &mdash; tag accepts our PAN</li>
-          <li><strong class="amber">5.</strong> Display refresh &mdash; we own the price tag</li>
-        </ol>
+      <!-- LEFT: the pwned tag -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="shot-wrap" style="height:auto;">
+          <img class="shot" src="images/demo-allyourbase-bwry.png" alt="A pwned Pro-266Q-N showing ALL YOUR BASE ARE BELONG TO US in 4-color BWRY" style="object-fit:contain;max-height:62vh;">
+        </div>
+        <div class="shot-cap">Any image, pushed to any in-range tag &mdash; pure RF</div>
       </div>
-      <div class="card card-amber">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">DEMO 2 &mdash; RF IMAGE PUSH</div>
-        <ol style="list-style:none;font-size:18px;line-height:1.9;color:var(--text);">
-          <li><strong class="green">1.</strong> Pick any image from the web portal</li>
-          <li><strong class="green">2.</strong> BWRY encoder &rarr; GZIP TLV payload</li>
-          <li><strong class="green">3.</strong> Multi-pass OTA push over 2.4 GHz GFSK</li>
-          <li><strong class="green">4.</strong> Pure RF &mdash; no NFC, no server, no cloud</li>
-          <li><strong class="green">5.</strong> Any image on any in-range ESL</li>
-        </ol>
-      </div>
-    </div>
 
-    <div class="two-col" style="margin-top:14px;align-items:start;">
-      <div class="card card-green">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">HANSHOWNED AP &mdash; WEB PORTAL</div>
-        <ul style="list-style:none;font-size:19px;line-height:1.7;color:var(--text);">
-          <li>&gt; <strong class="green">ESP32-C3</strong> Wi-Fi &harr; TLSR8258 RF bridge</li>
-          <li>&gt; Tag fleet dashboard &mdash; live status, RSSI, battery, temp</li>
-          <li>&gt; In-browser BWRY image encoder with dithering preview</li>
-          <li>&gt; 1 Hz superframe beacon for sleeping tag acquisition</li>
-          <li>&gt; Job queue &amp; live RF console via WebSocket</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div style="font-size:18px;letter-spacing:0.15em;color:var(--muted);margin-bottom:8px;">HARDWARE</div>
-        <dl class="kv" style="font-size:18px;">
-          <dt>NFC</dt><dd>Flipper Zero + APDU Runner scripts</dd>
-          <dt>Rogue AP</dt><dd>TLSR8258 + ESP32-C3 (HanshownedAP)</dd>
-          <dt>Target</dt><dd>8&times; Nebular Pro-266Q-N (<strong class="amber">TLSR8359 TC32</strong>)</dd>
-          <dt>Display</dt><dd>296 &times; 152 px, 4-color BWRY e-paper</dd>
-          <dt>Auth</dt><dd>AES-128-ECB, default key <strong class="red">0xFF &times; 16</strong></dd>
-          <dt>Stock AP</dt><dd>HS-C09959 (4 &times; CC2640 radios)</dd>
-        </dl>
-        <div class="divider" style="margin:10px 0;"></div>
-        <div style="font-size:18px;color:var(--muted);line-height:1.4;text-align:center;">
-          All running against our own lab hardware &mdash; no store networks involved
+      <!-- RIGHT: heading + two demo flows -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="text-align:right;">
+          <div class="phase-label" style="text-align:right;">Live Demo</div>
+          <div class="slide-title" style="text-align:right;margin-bottom:0;">Shelf to PWN</div>
+        </div>
+        <div class="card card-green">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--green);margin-bottom:8px;">DEMO 1 &mdash; NFC TRIGGERED</div>
+          <ol style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
+            <li><strong class="amber">1.</strong> Flipper taps the tag &rarr; RF uplink fires</li>
+            <li><strong class="amber">2.</strong> Rogue AP echo-acks, commissions the tag</li>
+            <li><strong class="amber">3.</strong> Display refresh &mdash; we own it</li>
+          </ol>
+        </div>
+        <div class="card card-amber">
+          <div style="font-size:18px;letter-spacing:0.15em;color:var(--amber);margin-bottom:8px;">DEMO 2 &mdash; RF IMAGE PUSH</div>
+          <ol style="list-style:none;font-size:19px;line-height:1.8;color:var(--text);">
+            <li><strong class="green">1.</strong> Pick any image in the web portal</li>
+            <li><strong class="green">2.</strong> BWRY encode &rarr; OTA over 2.4 GHz</li>
+            <li><strong class="green">3.</strong> Pure RF &mdash; no NFC, no server, no cloud</li>
+          </ol>
+        </div>
+        <div style="font-size:17px;color:var(--muted);line-height:1.4;text-align:right;">
+          All our own lab hardware &mdash; no store networks involved.
         </div>
       </div>
+
     </div>
   </div>
 
